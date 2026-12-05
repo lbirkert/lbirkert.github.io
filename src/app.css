@@ -92,6 +92,22 @@ a:hover {
   transform: none;
 }
 
+[data-command-text] {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.command-prompt,
+.command-cursor {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.command-prompt.visible,
+.command-cursor.visible {
+  opacity: 1;
+}
+
 .command-cursor {
   display: inline-block;
   width: 2px;
@@ -99,6 +115,9 @@ a:hover {
   margin-left: -0.6em;
   background: currentColor;
   vertical-align: -0.12em;
+}
+
+.command-cursor.visible {
   animation: command-blink 0.8s steps(1, end) infinite;
 }
 

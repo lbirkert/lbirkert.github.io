@@ -4,6 +4,7 @@ type RevealParams = {
 
 export function typeReveal(node: HTMLElement, params: RevealParams) {
   const command = node.querySelector("[data-command-text]") as HTMLElement | null;
+  const prompt = node.querySelector("[data-command-prompt]") as HTMLElement | null;
   const cursor = node.querySelector("[data-command-cursor]") as HTMLElement | null;
   const items = Array.from(node.querySelectorAll("[data-reveal]")) as HTMLElement[];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -22,7 +23,8 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
 
   const showCommand = () => {
     if (command) command.textContent = params.command;
-    if (cursor) cursor.style.opacity = "0";
+    if (prompt) prompt.classList.add("visible");
+    if (cursor) cursor.classList.remove("visible");
   };
 
   const revealItems = () => {
@@ -40,6 +42,8 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
   const play = () => {
     if (played) return;
     played = true;
+    if (prompt) prompt.classList.add("visible");
+    if (cursor) cursor.classList.add("visible");
 
     let index = 0;
     const type = () => {
@@ -47,12 +51,12 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
       index += 1;
 
       if (index <= params.command.length) {
-        timers.push(setTimeout(type, 45 + Math.random() * 70));
+        timers.push(setTimeout(type, 20 + Math.random() * 35));
       } else {
         timers.push(setTimeout(() => {
-          if (cursor) cursor.style.opacity = "0";
+          if (cursor) cursor.classList.remove("visible");
           revealItems();
-        }, 320));
+        }, 220));
       }
     };
 

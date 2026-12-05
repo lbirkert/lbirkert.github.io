@@ -247,7 +247,7 @@
 
   <section id="about" class="about" use:typeReveal={{ command: "cat about.txt" }}>
     <div class="big-head">
-      <p class="command"><span>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
+      <p class="command"><span class="command-prompt" data-command-prompt>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
       <h2 data-reveal>about/</h2>
     </div>
     <div class="about-body" data-reveal>
@@ -335,7 +335,7 @@
 
   <section id="contact" class="contact" use:typeReveal={{ command: "cat contact.txt" }}>
     <div class="big-head">
-      <p class="command"><span>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
+      <p class="command"><span class="command-prompt" data-command-prompt>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
       <h2 data-reveal>contact/</h2>
     </div>
     <p data-reveal>

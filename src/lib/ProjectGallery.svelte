@@ -12,7 +12,7 @@
 </script>
 
 <div class="gallery-head">
-  <p class="command"><span>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
+  <p class="command"><span class="command-prompt" data-command-prompt>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
   {#if level === 1}
     <h1 data-reveal>projects/</h1>
   {:else}
