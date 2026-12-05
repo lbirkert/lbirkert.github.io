@@ -7,6 +7,8 @@ summary: "A video player that draws frames inside a terminal with ANSI colours."
 
 A terminal can draw pixels if you combine 24 bit colour escapes with half block characters. TVideo uses that trick to play a video file without a GUI player.
 
+<img src="/blog/images/tvideo.webp" alt="TVideo rendering a pixelated video frame in a terminal" />
+
 ## Extract the frames
 
 Let ffmpeg do the decoding. Ask it for ten frames per second in a cache directory, then read those PNG files one by one. Checking that ffmpeg exists before shelling out keeps the failure message simple.
