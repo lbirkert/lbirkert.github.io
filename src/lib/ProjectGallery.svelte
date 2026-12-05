@@ -5,7 +5,10 @@
 
   let expanded = false;
 
-  $: visible = expanded ? projects : projects.filter((project) => project.featured);
+  $: featured = projects.filter((project) => project.featured);
+  $: visible = expanded
+    ? [...featured, ...projects.filter((project) => !project.featured)]
+    : featured;
 </script>
 
 <div class="gallery-head">
