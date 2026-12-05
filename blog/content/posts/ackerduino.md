@@ -17,6 +17,8 @@ The physical design has three parts. The foot holds the sensors in the soil, the
 
 <img src="/blog/images/ackerduino-unit.webp" alt="Diagram of an Ackerduino unit with head, pipe and sensors" />
 
+<img src="/blog/images/ackerduino-master-internals.webp" alt="Ackerduino master electronics and batteries inside the case" />
+
 In KiCad the schematic covers both slave and master, with the Wemos, DS18B20, two moisture sensors, an SD card reader, a 3.3 V regulator and the battery connections. The master also takes readings. Several PCB revisions lead up to that schematic, which is normal for a board that has to survive outdoors.
 
 ## Designing the timing model
@@ -45,8 +47,6 @@ Putting the runs together we get a clear picture. Two stations go into the field
 <img src="/blog/images/ackerduino-station.webp" alt="Ackerduino station in a protective bag in the field" />
 
 <img src="/blog/images/ackerduino-temp.webp" alt="Temperature curves from the first field run" />
-
-<img src="/blog/images/ackerduino-soil.webp" alt="Close-up of a soil moisture sensor in the field" />
 
 Both curves bottom out near 05:45 at roughly 14.5 C and peak around 15:30. The sunny station reaches 27.5 C, the shaded one 23 C. The moisture sensors are not calibrated, so the absolute values do not compare. The trend does: warmer soil means less water. This shows that local conditions are measurable even with cheap parts.
 

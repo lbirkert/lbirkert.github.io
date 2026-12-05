@@ -59,7 +59,7 @@ The receiver decodes edges in a `CHANGE` interrupt, which keeps the display and 
 
 The case comes last. A 3D printed enclosure comes out of OnShape. The daughter board gets soldered, the case gets printed and fitted, and the device is assembled and tested before the settings menu goes in.
 
-<img src="/blog/images/dmeasy-case-internals.webp" alt="DMEasy electronics inside the printed case" />
+<img src="/blog/images/dmeasy-field-detail.webp" alt="Field detail from the DMEasy archive" />
 
 <img src="/blog/images/dmeasy-case.webp" alt="Finished orange DMEasy case with display and buttons" />
  It offers four warning modes: normal, incremental, harmonic and silent, plus LCD backlight on or off. The maximum message length goes up and the IR threshold gets tuned for longer range.
