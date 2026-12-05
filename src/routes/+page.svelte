@@ -269,13 +269,13 @@
         <div>
           <strong>Embedded Software Engineer <span class="badge">Current</span></strong>
           <p>rosslight GmbH · Part-time</p>
-          <p>Sep 2025 - Present · Germany</p>
           <p>
             Focus on working with embedded software libraries responsible for
             reliable communication with IoT devices. Work on automation and code
             generation for quicker integration with specifications.
           </p>
           <p>Embedded Devices, C and +3 skills</p>
+          <p>Sep 2025 - Present</p>
         </div>
       </div>
 
@@ -284,13 +284,13 @@
         <div>
           <strong>Mobile Application Developer</strong>
           <p>Würth Group · Part-time</p>
-          <p>Mar 2024 - Jun 2025 · Germany · Hybrid</p>
           <p>
             Responsible for the design, development, and maintenance of mobile
             applications integrated with IoT devices, with a strong focus on
             Bluetooth Low Energy (BLE) communication.
           </p>
           <p>Flutter, Design and +3 skills</p>
+          <p>Mar 2024 - Jun 2025</p>
         </div>
       </div>
 
