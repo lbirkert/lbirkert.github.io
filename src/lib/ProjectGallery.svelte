@@ -40,7 +40,6 @@
           <div class="no-preview">no preview</div>
         {/if}
         <h3>{project.title}</h3>
-        <span class="tag">{project.category}</span>
         <p>{project.summary}</p>
         <span class="read">read post -&gt;</span>
       </a>
@@ -113,10 +112,6 @@
     color: var(--paper);
   }
 
-  .entry:hover img {
-    filter: none;
-  }
-
   .top {
     display: flex;
     justify-content: space-between;
@@ -131,7 +126,6 @@
     aspect-ratio: 16 / 9;
     object-fit: cover;
     border: var(--line) solid var(--ink);
-    filter: grayscale(1) contrast(1.1);
     margin-bottom: 14px;
   }
 
@@ -145,11 +139,6 @@
   h3 {
     font-size: 20px;
     margin-bottom: 10px;
-  }
-
-  .tag {
-    align-self: flex-start;
-    margin-bottom: 12px;
   }
 
   p {

@@ -58,17 +58,6 @@ a:hover {
   color: var(--paper);
 }
 
-.tag {
-  display: inline-block;
-  border: 1px solid var(--ink);
-  padding: 1px 5px;
-  font-size: 10px;
-  line-height: 1.2;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
 @media (prefers-reduced-motion) {
   * {
     animation: none;
