@@ -11,8 +11,6 @@
   let cursorX = 0;
   let cursorY = 0;
   let cursorHeight = 0;
-  let selectionX = -8;
-  let selectionY = 0;
   let selectionWidth = 0;
   let selectionHeight = 0;
   let titleEl: HTMLHeadingElement;
@@ -58,28 +56,20 @@
   async function measureSelection() {
     await tick();
     const typed = titleEl.querySelector(".word.a .typed") as HTMLElement | null;
-    if (!typed) return { x: -8, y: 0, width: 0, height: 0 };
+    if (!typed) return { width: 0, height: 0 };
 
     const node = typed.firstChild as Text | null;
-    if (!node) return { x: -8, y: 0, width: 0, height: 0 };
+    if (!node) return { width: 0, height: 0 };
 
     const range = document.createRange();
     range.selectNodeContents(node);
     const rect = range.getBoundingClientRect();
     const wordRect = typed.getBoundingClientRect();
-    const titleRect = titleEl.getBoundingClientRect();
 
-    return {
-      x: rect.left - titleRect.left - 8,
-      y: wordRect.top - titleRect.top,
-      width: rect.width + 16,
-      height: wordRect.height
-    };
+    return { width: rect.width + 16, height: wordRect.height };
   }
 
-  function setSelection(marker: { x: number; y: number; width: number; height: number }) {
-    selectionX = marker.x;
-    selectionY = marker.y;
+  function setSelection(marker: { width: number; height: number }) {
     selectionWidth = marker.width;
     selectionHeight = marker.height;
   }
@@ -233,7 +223,7 @@
       <span
         class="selection"
         aria-hidden="true"
-        style={`left: ${selectionX}px; top: ${selectionY}px; width: ${selectionWidth}px; height: ${selectionHeight}px;`}
+        style={`width: ${selectionWidth}px; height: ${selectionHeight}px;`}
       ></span>
     </h1>
 
@@ -438,8 +428,8 @@
 
   .selection {
     position: absolute;
-    left: -8px;
-    top: 0;
+    left: -0.35%;
+    top: 3%;
     width: 0;
     height: 100%;
     background: var(--ink);
