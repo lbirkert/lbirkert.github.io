@@ -341,7 +341,7 @@
       Feel free to reach out in any way you like.
     </p>
     <p data-reveal><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
-    <p data-reveal><a href="https://discord.gg/Cq2UpzeTnm">discord</a></p>
+    <p data-reveal><a href="https://discord.com/invite/Cq2UpzeTnm">discord.com/invite/Cq2UpzeTnm</a></p>
     <p data-reveal><a href="https://de.linkedin.com/in/lbirkert">linkedin.com/in/lbirkert</a></p>
     <p data-reveal><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
   </section>
