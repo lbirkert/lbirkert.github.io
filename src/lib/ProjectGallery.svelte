@@ -68,16 +68,6 @@
     color: var(--paper);
   }
 
-  .command {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 10px;
-  }
-
-  .command span {
-    margin-right: 6px;
-  }
-
   h1,
   h2 {
     font-size: clamp(44px, 9vw, 86px);
