@@ -7,7 +7,7 @@ summary: "A digital pager with encrypted infrared messages and a 3D printed case
 
 <img src="/blog/images/dmeasy.webp" alt="DMEasy case render" />
 
-A pager that anyone can trigger is useless. This guide builds a digital alert receiver that responds only to its own base station, so nobody can flood the person carrying it with false alarms.
+A pager that anyone can trigger is useless. DMEasy is a digital alert receiver that responds only to its own base station, so nobody can flood the person carrying it with false alarms.
 
 ## Start with the requirements
 

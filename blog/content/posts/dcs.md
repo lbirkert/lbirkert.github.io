@@ -7,7 +7,7 @@ summary: "A school robot that carries loads alone or coupled to another unit, an
 
 <img src="/blog/images/dcs.webp" alt="DCS G0 unit seen from above" />
 
-Can a group of small robots coordinate over one radio network and carry a load together? This guide walks through the specification, hardware, firmware and analysis behind DCS.
+Can a group of small robots coordinate over one radio network and carry a load together? DCS works through the specification, hardware, firmware and analysis around that question.
 
 ## Write the rules first
 

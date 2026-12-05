@@ -5,7 +5,7 @@ category: "Game dev"
 summary: "A Bevy game jam game about brewing potions and getting employee of the month back."
 ---
 
-A failed stock trader needs a new job. The listing says laboratory assistant, the employer turns out to be an alchemist, and the work is brewing potions. This guide walks through how that game loop is built in Bevy.
+A failed stock trader needs a new job. The listing says laboratory assistant, the employer turns out to be an alchemist, and the work is brewing potions. The Alchemist Assistant turns that into a game loop built in Bevy.
 
 ## Set up the engine
 

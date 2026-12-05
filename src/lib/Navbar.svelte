@@ -18,7 +18,6 @@
     top: 0;
     z-index: 100;
     background: var(--paper);
-    border-bottom: var(--line) solid var(--ink);
     display: flex;
     align-items: center;
     justify-content: space-between;

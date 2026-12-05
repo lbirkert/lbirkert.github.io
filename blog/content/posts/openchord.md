@@ -5,7 +5,7 @@ category: "Web app"
 summary: "An offline first app for importing PDF song sheets and transposing them."
 ---
 
-Singing a song in another key should not require printing a new sheet. This guide builds an offline first app that imports a PDF, reads the chords and redraws the page in a new key.
+Singing a song in another key should not require printing a new sheet. OpenChord imports a PDF, reads the chords and redraws the page in a new key. Everything stays in the browser.
 
 ## Start with local storage
 

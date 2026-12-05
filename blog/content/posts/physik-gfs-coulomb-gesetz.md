@@ -5,7 +5,7 @@ category: "School project"
 summary: "A Manim starting point for a physics presentation about Coulomb's law."
 ---
 
-A physics presentation about Coulomb's law does not have to be a slide deck. This guide sets up a Manim animation instead. The repository holds the environment and a scene to start from.
+A physics presentation about Coulomb's law does not have to be a slide deck. Manim makes it possible to build the explanation as an animation. This repo holds the environment and a scene to start from.
 
 ## Set up the environment
 

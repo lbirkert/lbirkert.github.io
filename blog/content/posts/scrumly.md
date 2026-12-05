@@ -5,7 +5,7 @@ category: "Web app"
 summary: "A small self hostable SCRUM board for teams without a GitHub account."
 ---
 
-Some teams work together without living in GitHub. This guide builds a self hostable SCRUM board with one shared password, small enough to start using in an afternoon.
+Some teams work together without living in GitHub. Scrumly is a self hostable SCRUM board with one shared password, small enough to start using in an afternoon.
 
 ## Define the data first
 

@@ -5,7 +5,7 @@ category: "Systems"
 summary: "An asynchronous Minecraft reverse proxy in Zig for several servers on one IP."
 ---
 
-Several Minecraft servers behind one IP address is a routing problem. This guide builds a proxy that reads the hostname from the client handshake and forwards the connection to the matching local server.
+Several Minecraft servers behind one IP address is a routing problem. ZMC reads the hostname from the client handshake and forwards the connection to the matching local server.
 
 ## Parse the handshake
 

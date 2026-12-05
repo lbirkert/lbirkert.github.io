@@ -5,7 +5,7 @@ category: "Rust backend"
 summary: "A chunked HTTP upload backend in Rust with embeds, hashing and a small REST API."
 ---
 
-Uploading a large file in one request is fragile. This guide builds a backend that splits an upload into chunks, hashes the result and hands back a stable file id.
+Uploading a large file in one request is fragile. KekUpload Server splits an upload into chunks, hashes the result and hands back a stable file id.
 
 ## Start with shared state
 

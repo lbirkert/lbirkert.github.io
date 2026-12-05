@@ -92,11 +92,15 @@
   .hero {
     --content: min(900px, 92vw);
     position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
     min-height: clamp(280px, 36vw, 420px);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: clamp(60px, 10vw, 120px) 0 clamp(40px, 6vw, 70px);
+    padding: clamp(60px, 10vw, 120px) calc((100vw - var(--content)) / 2)
+      clamp(40px, 6vw, 70px);
+    background: #fff8dc;
   }
 
   .title-stage {

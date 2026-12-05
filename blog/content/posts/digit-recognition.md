@@ -5,7 +5,7 @@ category: "Machine learning"
 summary: "A digit classifier trained with numpy and backpropagation, no ML framework."
 ---
 
-Backpropagation is much easier to trust after writing it once by hand. This guide builds a digit classifier with only numpy and math, so every step from weight initialization to the gradient update sits in one file.
+Backpropagation is much easier to trust after writing it once by hand. digit-recognition trains a digit classifier with only numpy and math, so every step from weight initialization to the gradient update sits in one file.
 
 ## Define the network
 

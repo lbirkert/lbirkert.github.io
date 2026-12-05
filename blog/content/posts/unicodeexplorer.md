@@ -7,7 +7,7 @@ summary: "An almost infinite scroller through every Unicode code point."
 
 <img src="/blog/images/unicodeexplorer.webp" alt="UnicodeExplorer preview" />
 
-There are 65,535 Unicode code points, and most of them never get seen. This guide builds a page that scrolls through all of them and copies a character on click. No build step, no dependency.
+There are 65,535 Unicode code points, and most of them never get seen. UnicodeExplorer is a page that scrolls through all of them and copies a character on click. No build step, no dependency.
 
 ## Create cells on demand
 

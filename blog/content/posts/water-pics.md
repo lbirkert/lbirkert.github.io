@@ -7,7 +7,7 @@ summary: "Controlling irrigation valves with water pressure instead of batteries
 
 <img src="/blog/images/water-pics.webp" alt="Water-PICS at the Jugend forscht booth" />
 
-Remote irrigation valves normally need a battery or a separate water line. A better question is whether the water pressure itself can carry the command, and whether a controller can replace the person who used to set each pressure by hand. This guide walks through how that system is put together.
+Remote irrigation valves normally need a battery or a separate water line. A better question is whether the water pressure itself can carry the command, and whether a controller can replace the person who used to set each pressure by hand. Water-PICS explores that idea.
 
 ## Start with the valve behavior
 

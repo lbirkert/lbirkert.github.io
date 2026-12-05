@@ -5,7 +5,7 @@ category: "Arduino library"
 summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 ---
 
-`delay()` freezes the whole sketch. This guide builds a tiny scheduler that lets a sketch wait without stopping the display, buttons or sensors. One call in `loop()` runs every pending job.
+`delay()` freezes the whole sketch. The fix is a tiny scheduler that lets a sketch wait without stopping the display, buttons or sensors. One call in `loop()` runs every pending job.
 
 ## Start with the event loop
 
