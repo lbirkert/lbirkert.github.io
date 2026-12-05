@@ -96,7 +96,7 @@ a:hover {
   display: inline-block;
   width: 2px;
   height: 1em;
-  margin-left: 2px;
+  margin-left: -0.6em;
   background: currentColor;
   vertical-align: -0.12em;
   animation: command-blink 0.8s steps(1, end) infinite;
