@@ -1,34 +1,86 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { onMount, tick } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
 
   const word = "LUCAS BIRKERT";
   let typed = 0;
-  let phase: "waiting" | "typing" | "highlight" = "waiting";
+  let phase: "waiting" | "typing" | "moving" | "selecting" = "waiting";
+  let cursorX = 0;
+  let selectionWidth = 0;
+  let titleEl: HTMLHeadingElement;
 
-  $: done = phase === "highlight";
+  async function measure(index: number) {
+    await tick();
+    if (!titleEl) return;
+
+    const node = Array.from(titleEl.childNodes).find(
+      (child) => child.nodeType === 3 && child.textContent?.trim()
+    ) as Text | undefined;
+    if (!node) return;
+
+    const range = document.createRange();
+    const position = Math.min(index, node.textContent?.length ?? 0);
+    range.setStart(node, position);
+    range.collapse(true);
+
+    const rect = range.getBoundingClientRect();
+    cursorX = rect.left - titleEl.getBoundingClientRect().left;
+  }
 
   onMount(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      typed = word.length;
-      phase = "highlight";
-      return;
-    }
+    const timers: ReturnType<typeof setTimeout>[] = [];
+    const hero = document.querySelector(".hero") as HTMLElement | null;
 
-    let timer: ReturnType<typeof setTimeout>;
-
-    const type = () => {
-      typed += 1;
-
-      if (typed < word.length) {
-        timer = setTimeout(type, 45 + Math.random() * 110);
-      } else {
-        timer = setTimeout(() => (phase = "highlight"), 420);
-      }
+    const updateNav = () => {
+      const inHero = hero ? hero.getBoundingClientRect().bottom > 0 : false;
+      document.documentElement.style.setProperty(
+        "--nav-bg",
+        inHero ? "#fff66c" : "#fff"
+      );
     };
 
-    timer = setTimeout(type, 550);
-    return () => clearTimeout(timer);
+    updateNav();
+    window.addEventListener("scroll", updateNav, { passive: true });
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      typed = word.length;
+      phase = "selecting";
+      measure(5).then(() => (selectionWidth = cursorX + 18));
+    } else {
+      measure(0);
+
+      const type = async () => {
+        typed += 1;
+        await measure(typed);
+
+        if (typed < word.length) {
+          timers.push(setTimeout(type, 45 + Math.random() * 110));
+        } else {
+          timers.push(
+            setTimeout(async () => {
+              phase = "moving";
+              await measure(5);
+              timers.push(
+                setTimeout(() => {
+                  phase = "selecting";
+                  selectionWidth = cursorX + 18;
+                }, 420)
+              );
+            }, 280)
+          );
+        }
+      };
+
+      timers.push(setTimeout(type, 550));
+    }
+
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("scroll", updateNav);
+      document.documentElement.style.removeProperty("--nav-bg");
+    };
   });
 </script>
 
@@ -39,40 +91,81 @@
 <main>
   <span id="top"></span>
 
-  <header class="hero" class:done>
-    <h1 class="title" class:highlight={done} aria-label="Lucas Birkert">
-      {word.slice(0, typed)}
+  <header class="hero">
+    <h1
+      class="title"
+      class:selecting={phase === "selecting"}
+      bind:this={titleEl}
+      aria-label="Lucas Birkert"
+      style={`--selection-width: ${selectionWidth}px;`}
+    >
+      {word.slice(0, typed)}<span
+        class="cursor"
+        class:blink={phase === "waiting" || phase === "moving"}
+        class:hidden={phase === "selecting"}
+        style={`left: ${cursorX}px;`}
+        aria-hidden="true"
+      ></span><span class="selection" aria-hidden="true"></span>
     </h1>
 
-    <div class="extras">
+    <div class="extras" class:visible={phase === "selecting"}>
       <p class="tagline">Design Good Software Solutions</p>
       <div class="socials">
         <a href="https://github.com/lbirkert">github</a>
+        <a href="https://de.linkedin.com/in/lbirkert">linkedin</a>
         <a href="https://discord.gg/Cq2UpzeTnm">discord</a>
         <a href="mailto:lucasbirkert@gmail.com">email</a>
       </div>
     </div>
   </header>
 
+  <div class="curve" aria-hidden="true">
+    <svg viewBox="0 0 900 60" preserveAspectRatio="none">
+      <path d="M0 30 C 150 2 300 58 450 30 S 750 2 900 30" />
+    </svg>
+  </div>
+
   <section id="about" class="about">
-    <div class="section-head">
-      <h2>about</h2>
+    <div class="big-head">
+      <p class="command"><span>$</span> cat about.txt</p>
+      <h2>about/</h2>
     </div>
-    <p>
-      I started teaching myself programming in 2020. Most of my projects are web
-      apps or embedded systems, with a few detours into games and low level code.
-    </p>
+    <div class="about-body">
+      <img src="/lucas_1x.webp" alt="Lucas Birkert" />
+      <p>
+        Hi, I am Lucas and I love building stuff. My main focus is web
+        development, but I keep drifting into embedded systems, robotics and low
+        level code. I like projects that have to work outside a tutorial:
+        sensors in a field, a game jam build, a small tool that fixes an
+        annoyance. Most of what I make starts with a question and ends with
+        something I can show.
+      </p>
+    </div>
   </section>
+
+  <div class="curve" aria-hidden="true">
+    <svg viewBox="0 0 900 60" preserveAspectRatio="none">
+      <path d="M0 30 C 150 58 300 2 450 30 S 750 58 900 30" />
+    </svg>
+  </div>
 
   <section id="projects" class="gallery">
     <ProjectGallery level={2} />
   </section>
 
+  <div class="curve" aria-hidden="true">
+    <svg viewBox="0 0 900 60" preserveAspectRatio="none">
+      <path d="M0 30 C 150 2 300 58 450 30 S 750 2 900 30" />
+    </svg>
+  </div>
+
   <section id="contact" class="contact">
-    <div class="section-head">
-      <h2>contact</h2>
+    <div class="big-head">
+      <p class="command"><span>$</span> cat contact.txt</p>
+      <h2>contact/</h2>
     </div>
     <p><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
+    <p><a href="https://de.linkedin.com/in/lbirkert">linkedin.com/in/lbirkert</a></p>
     <p><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
   </section>
 </main>
@@ -103,7 +196,6 @@
 
   .title {
     position: relative;
-    isolation: isolate;
     display: block;
     width: 100%;
     margin: 0;
@@ -116,41 +208,37 @@
     white-space: nowrap;
   }
 
-  .title::after {
-    content: "";
-    display: inline-block;
+  .cursor {
+    position: absolute;
+    top: 0;
     width: 3px;
-    height: 0.95em;
-    margin-left: 0.06em;
-    vertical-align: -0.12em;
+    height: 100%;
     background: var(--ink);
+    transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease;
+  }
+
+  .cursor.blink {
     animation: blink 0.8s steps(1, end) infinite;
   }
 
-  .title.highlight {
-    color: var(--ink);
-    isolation: auto;
+  .cursor.hidden {
+    opacity: 0;
   }
 
-  .title.highlight::before {
-    content: "";
+  .selection {
     position: absolute;
     left: 0;
     top: 0;
-    width: 38.5%;
+    width: 0;
     height: 100%;
     background: #fff66c;
     mix-blend-mode: difference;
     pointer-events: none;
+    transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .title.highlight::after {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    margin-left: 0;
-    background: #fff66c;
+  .selecting .selection {
+    width: var(--selection-width);
   }
 
   @keyframes blink {
@@ -164,7 +252,7 @@
     transition: opacity 0.4s ease;
   }
 
-  .done .extras {
+  .extras.visible {
     opacity: 1;
   }
 
@@ -180,27 +268,68 @@
     font-size: 13px;
   }
 
+  .curve {
+    width: 100%;
+    height: 56px;
+    overflow: hidden;
+  }
+
+  .curve svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .curve path {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+  }
+
   .about,
   .gallery,
   .contact {
-    padding: 54px 0 60px;
+    padding: 90px 0 110px;
   }
 
-  .contact {
-    padding-bottom: 90px;
+  .big-head {
+    margin-bottom: 28px;
   }
 
-  .section-head {
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    border-bottom: var(--line) solid var(--ink);
-    padding-bottom: 6px;
-    margin-bottom: 18px;
+  .command {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
   }
 
-  .section-head h2 {
-    font-size: 26px;
+  .command span {
+    margin-right: 6px;
+  }
+
+  .big-head h2 {
+    font-size: clamp(44px, 9vw, 86px);
+    letter-spacing: -0.06em;
+  }
+
+  .about-body {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 28px;
+    align-items: start;
+  }
+
+  .about-body img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border: var(--line) solid var(--ink);
+    filter: grayscale(1) contrast(1.1);
+  }
+
+  .about-body p {
+    font-size: 16px;
+    line-height: 1.6;
   }
 
   .contact p {
@@ -208,13 +337,23 @@
     margin-bottom: 6px;
   }
 
-  @media (prefers-reduced-motion) {
-    .title::after {
-      animation: none;
+  @media (max-width: 640px) {
+    .about-body {
+      grid-template-columns: 1fr;
     }
 
+    .about-body img {
+      width: 140px;
+      height: 140px;
+    }
+  }
+
+  @media (prefers-reduced-motion) {
+    .cursor,
+    .selection,
     .extras {
       transition: none;
+      animation: none;
     }
   }
 </style>

@@ -17,7 +17,7 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: var(--paper);
+    background: var(--nav-bg, var(--paper));
     display: flex;
     align-items: center;
     justify-content: space-between;
