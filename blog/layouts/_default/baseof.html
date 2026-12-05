@@ -25,6 +25,11 @@
     </script>
     <script>
       document.querySelectorAll(".prose pre").forEach((block) => {
+        const wrapper = document.createElement("div");
+        wrapper.className = "code-wrap";
+        block.parentNode.insertBefore(wrapper, block);
+        wrapper.appendChild(block);
+
         const button = document.createElement("button");
         button.type = "button";
         button.className = "copy-code";
@@ -44,7 +49,7 @@
           setTimeout(() => (button.textContent = "copy"), 1200);
         });
 
-        block.appendChild(button);
+        wrapper.appendChild(button);
       });
     </script>
   </body>

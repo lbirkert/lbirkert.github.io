@@ -318,20 +318,25 @@ a:hover {
   padding: 2px 5px;
 }
 
-.prose pre {
+.code-wrap {
   position: relative;
+  margin-bottom: 22px;
+}
+
+.prose pre {
   border: var(--line) solid var(--ink);
   overflow-x: auto;
   padding: 16px;
-  margin-bottom: 22px;
+  margin-bottom: 0;
 }
 
 .copy-code {
   position: absolute;
   top: 8px;
   right: 8px;
+  z-index: 2;
   border: 1px solid var(--ink);
-  background: var(--paper);
+  background: transparent;
   color: var(--ink);
   padding: 2px 6px;
   font-family: var(--mono);
