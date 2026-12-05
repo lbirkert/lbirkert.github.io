@@ -10,39 +10,30 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
 
   let timers: ReturnType<typeof setTimeout>[] = [];
 
+  const ordered = [...items].sort((a, b) => {
+    const aRect = a.getBoundingClientRect();
+    const bRect = b.getBoundingClientRect();
+    return aRect.top + aRect.height / 2 - (bRect.top + bRect.height / 2);
+  });
+
+  ordered.forEach((item, index) => {
+    item.style.setProperty("--reveal-index", String(index));
+  });
+
   const showCommand = () => {
     if (command) command.textContent = params.command;
     if (cursor) cursor.style.opacity = "0";
   };
 
   const revealItems = () => {
-    const sectionRect = node.getBoundingClientRect();
-    const center = sectionRect.top + sectionRect.height / 2;
-
-    items.forEach((item) => {
-      const rect = item.getBoundingClientRect();
-      const offset = rect.top + rect.height / 2 - center;
-      const delay = Math.max(0, Math.min(700, offset * 0.35));
-
-      item.style.transition = `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`;
-      item.style.opacity = "1";
-      item.style.transform = "none";
-    });
-  };
-
-  const prepare = () => {
-    items.forEach((item) => {
-      item.style.opacity = "0";
-      item.style.transform = "translateY(14px)";
-    });
+    items.forEach((item) => item.classList.add("revealed"));
   };
 
   if (reduced) {
     showCommand();
+    revealItems();
     return {};
   }
-
-  prepare();
 
   let played = false;
 
@@ -56,12 +47,12 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
       index += 1;
 
       if (index <= params.command.length) {
-        timers.push(setTimeout(type, 35 + Math.random() * 60));
+        timers.push(setTimeout(type, 45 + Math.random() * 70));
       } else {
         timers.push(setTimeout(() => {
           if (cursor) cursor.style.opacity = "0";
           revealItems();
-        }, 220));
+        }, 320));
       }
     };
 
@@ -70,12 +61,21 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
 
   const observer = new IntersectionObserver(
     (entries) => {
-      if (entries.some((entry) => entry.isIntersecting)) {
+      const entry = entries[0];
+      if (!entry || !entry.isIntersecting || played) return;
+
+      const viewportHeight = window.innerHeight;
+      const visibleHeight = Math.min(entry.intersectionRect.height, viewportHeight);
+      const ready =
+        entry.intersectionRatio >= 0.75 ||
+        visibleHeight >= viewportHeight * 0.75;
+
+      if (ready) {
         play();
         observer.disconnect();
       }
     },
-    { threshold: 0.75 }
+    { threshold: Array.from({ length: 101 }, (_, index) => index / 100) }
   );
 
   observer.observe(node);
