@@ -3,6 +3,7 @@ export type WaveOptions = {
   layers: number;
   time: number;
   speed: number;
+  density: number;
   width: number;
   height: number;
 };
@@ -10,7 +11,7 @@ export type WaveOptions = {
 type Point = [number, number];
 
 function curveSegments(options: WaveOptions): string {
-  const { layer, layers, time, speed, width, height } = options;
+  const { layer, layers, time, speed, density, width, height } = options;
   const phase = (layer / Math.max(1, layers)) * Math.PI * 2;
   const layerSpeed = speed * (0.55 + layer * 0.16);
   const amplitude = height * 0.2 * (0.8 + layer * 0.16);
@@ -18,7 +19,7 @@ function curveSegments(options: WaveOptions): string {
     height * (0.34 + layer * 0.1) +
     Math.sin(time * layerSpeed * 0.6 + phase) * height * 0.07;
 
-  const segments = 8;
+  const segments = Math.max(4, Math.round(8 * density));
   const points: Point[] = [];
 
   for (let i = 0; i <= segments; i += 1) {

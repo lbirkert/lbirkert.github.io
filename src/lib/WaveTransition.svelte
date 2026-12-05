@@ -17,11 +17,15 @@
   let fillPaths: (SVGPathElement | null)[] = [];
   let linePath: SVGPathElement | null = null;
 
-  const options = (layer: number, time: number): WaveOptions => ({
+  const densityForWidth = () =>
+    root ? Math.min(2.5, Math.max(0.5, root.clientWidth / 1250)) : 1;
+
+  const options = (layer: number, time: number, density = 1): WaveOptions => ({
     layer,
     layers: colors.length,
     time,
     speed,
+    density,
     width: viewWidth,
     height: viewHeight
   });
@@ -29,17 +33,20 @@
   onMount(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const draw = (time: number) => {
+    const draw = (time: number, density: number) => {
       fillPaths.forEach((path, layer) => {
-        if (path) path.setAttribute("d", waveFillPath(options(layer, time)));
+        if (path) path.setAttribute("d", waveFillPath(options(layer, time, density)));
       });
       if (linePath && stroke) {
-        linePath.setAttribute("d", waveLinePath(options(colors.length - 1, time)));
+        linePath.setAttribute(
+          "d",
+          waveLinePath(options(colors.length - 1, time, density))
+        );
       }
     };
 
     if (reduced) {
-      draw(0);
+      draw(0, densityForWidth());
       return;
     }
 
@@ -84,7 +91,7 @@
 
       timeCursor += delta * (1 + boost * intensity * 2.5);
 
-      if (visible) draw(timeCursor);
+      if (visible) draw(timeCursor, densityForWidth());
 
       frame = requestAnimationFrame(tick);
     };
@@ -113,7 +120,7 @@
         bind:this={fillPaths[i]}
         fill={color}
         opacity={0.35 + (i / Math.max(1, colors.length - 1)) * 0.65}
-        d={waveFillPath(options(i, 0))}
+        d={waveFillPath(options(i, 0, 1))}
       />
     {/each}
 
@@ -122,7 +129,7 @@
         class="stroke"
         bind:this={linePath}
         stroke={stroke}
-        d={waveLinePath(options(colors.length - 1, 0))}
+        d={waveLinePath(options(colors.length - 1, 0, 1))}
       />
     {/if}
   </svg>

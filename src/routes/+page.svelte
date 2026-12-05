@@ -15,8 +15,6 @@
   let selectionWidth = 0;
   let selectionHeight = 0;
   let titleEl: HTMLHeadingElement;
-  let typedAEl: HTMLSpanElement;
-  let typedBEl: HTMLSpanElement;
 
   type Marker = { x: number; y: number; height: number };
 
@@ -25,18 +23,21 @@
     if (!titleEl) return { x: 0, y: 0, height: 0 };
 
     const inA = index <= 5;
-    const target = inA ? typedAEl : typedBEl;
-    if (!target) return { x: 0, y: 0, height: 0 };
+    const word = titleEl.querySelector(inA ? ".word.a" : ".word.b") as HTMLElement | null;
+    if (!word) return { x: 0, y: 0, height: 0 };
 
+    const typed = word.querySelector(".typed") as HTMLElement | null;
     const titleRect = titleEl.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-    const y = targetRect.top - titleRect.top;
-    const height = targetRect.height;
+    const wordRect = word.getBoundingClientRect();
+    const fontSize = parseFloat(getComputedStyle(titleEl).fontSize) || 100;
+    const y = wordRect.top - titleRect.top;
+    const height = wordRect.height || fontSize * 0.9;
+    const base = wordRect.left - titleRect.left;
     const local = inA ? Math.min(index, 5) : Math.min(index - 6, 7);
-    const node = target.firstChild as Text | null;
+    const node = typed?.firstChild as Text | null;
 
     if (!node || local === 0 || !node.textContent) {
-      return { x: targetRect.left - titleRect.left, y, height };
+      return { x: base, y, height };
     }
 
     const range = document.createRange();
@@ -44,7 +45,7 @@
     range.collapse(true);
 
     const rect = range.getBoundingClientRect();
-    return { x: rect.left - titleRect.left, y, height };
+    return { x: rect.left - titleRect.left || base, y, height };
   }
 
   function placeCursor(marker: Marker) {
@@ -157,14 +158,14 @@
   <span id="top"></span>
 
   <header class="hero">
-    <h1 class="title" class:selecting={phase === "selecting"} aria-label="Lucas Birkert">
+    <h1 class="title" class:selecting={phase === "selecting"} bind:this={titleEl} aria-label="Lucas Birkert">
       <span class="word a">
         <span class="ghost">LUCAS</span>
-        <span class="typed" bind:this={typedAEl}>{word.slice(0, Math.min(typed, 5))}</span>
+        <span class="typed">{word.slice(0, Math.min(typed, 5))}</span>
       </span>
       <span class="word b">
         <span class="ghost">BIRKERT</span>
-        <span class="typed" bind:this={typedBEl}>{typed > 5 ? word.slice(6, typed) : ""}</span>
+        <span class="typed">{typed > 5 ? word.slice(6, typed) : ""}</span>
       </span>
       <span
         class="cursor"
@@ -219,7 +220,7 @@
       <h3>positions</h3>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/rosslight-square.svg" alt="rosslight GmbH" />
+        <img class="cv-logo rosslight" src="/logos/rosslight-square.svg" alt="rosslight GmbH" />
         <div>
           <strong>Embedded Software Engineer <span class="badge">Current</span></strong>
           <p>rosslight GmbH · Part-time</p>
@@ -293,6 +294,10 @@
       <p class="command"><span>$</span> cat contact.txt</p>
       <h2>contact/</h2>
     </div>
+    <p>
+      I love chatting about ergonomic software and efficiency. Feel free to reach
+      out in any way you like.
+    </p>
     <p><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
     <p><a href="https://de.linkedin.com/in/lbirkert">linkedin.com/in/lbirkert</a></p>
     <p><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
@@ -326,6 +331,7 @@
     position: relative;
     display: flex;
     flex-wrap: wrap;
+    justify-content: space-between;
     width: 100%;
     margin: 0;
     color: var(--ink);
@@ -342,8 +348,12 @@
     display: block;
   }
 
+  .word.a {
+    width: 44%;
+  }
+
   .word.b {
-    margin-left: -0.03em;
+    width: 56%;
   }
 
   .ghost {
@@ -380,14 +390,13 @@
     top: 0;
     width: 0;
     height: 100%;
-    background: #ffff20;
-    mix-blend-mode: difference;
+    background: var(--ink);
     pointer-events: none;
     transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .selecting .selection {
-    width: var(--selection-width);
+  .selecting .word.a .typed {
+    color: #ffff20;
   }
 
   @keyframes blink {
@@ -520,6 +529,10 @@
     padding: 4px;
   }
 
+  .cv-logo.rosslight {
+    background: #3d475a;
+  }
+
   .badge {
     display: inline-block;
     border: 1px solid currentColor;
@@ -554,12 +567,18 @@
       font-size: clamp(52px, 14vw, 88px);
     }
 
+    .word.a,
     .word.b {
-      margin-left: 0;
+      width: 100%;
     }
 
     .about-body {
       grid-template-columns: 1fr;
+    }
+
+    .cv-item {
+      grid-template-columns: 1fr;
+      gap: 14px;
     }
 
     .about-body img {

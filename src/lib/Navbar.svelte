@@ -43,7 +43,8 @@
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    padding: 10px 20px;
+    height: 44px;
+    padding: 0 20px;
     font-size: 13px;
   }
 
@@ -56,18 +57,9 @@
     color: var(--nav-fg, var(--ink));
   }
 
-  .brand .name {
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-  }
-
   .brand:hover {
     background: transparent;
     color: var(--nav-fg, var(--ink));
-  }
-
-  .brand:hover .name {
-    border-bottom-color: var(--nav-fg, var(--ink));
   }
 
   .brand img {
@@ -83,6 +75,8 @@
 
   .burger {
     display: none;
+    position: relative;
+    z-index: 100;
     width: 32px;
     height: 32px;
     padding: 2px;
@@ -142,6 +136,7 @@
   @media (max-width: 560px) {
     nav {
       flex-wrap: wrap;
+      height: auto;
       padding: 10px 14px;
     }
 
@@ -151,14 +146,27 @@
 
     ul {
       display: none;
-      width: 100%;
-      flex-direction: column;
-      gap: 10px;
-      padding: 8px 0 4px;
     }
 
     ul.open {
+      position: fixed;
+      inset: 0;
+      z-index: 99;
       display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      width: 100vw;
+      height: 100vh;
+      padding: 0;
+      background: var(--nav-bg, var(--paper));
+      color: var(--nav-fg, var(--ink));
+    }
+
+    ul.open a {
+      font-size: 34px;
+      font-weight: 700;
     }
   }
 </style>

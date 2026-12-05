@@ -3,10 +3,40 @@
     <img src="{{ "brand/logo/svg/logo_mark.svg" | relURL }}" alt="" />
     <span>Lucas Birkert</span>
   </a>
-  <nav>
+
+  <button class="burger" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
+    <svg viewBox="0 0 28 28" aria-hidden="true">
+      <path d="M4 9 H24" />
+      <path d="M4 14 H24" />
+      <path d="M4 19 H24" />
+    </svg>
+  </button>
+
+  <nav id="main-nav">
     <a href="/#about">about</a>
     <a href="/#projects">projects</a>
     <a href="/#contact">contact</a>
-    <a class="active" href="/blog/">blog</a>
+    <a href="/blog/">blog</a>
   </nav>
 </header>
+
+<script>
+  const toggle = document.getElementById("menu-toggle");
+  const nav = document.getElementById("main-nav");
+
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => {
+      const open = nav.classList.toggle("open");
+      toggle.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    });
+
+    nav.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        nav.classList.remove("open");
+        toggle.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  }
+</script>
