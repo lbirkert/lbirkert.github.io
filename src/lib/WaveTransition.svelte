@@ -17,14 +17,11 @@
   let fillPaths: (SVGPathElement | null)[] = [];
   let linePath: SVGPathElement | null = null;
 
-  const options = (layer: number, time: number, boost: number, scrollOffset: number): WaveOptions => ({
+  const options = (layer: number, time: number): WaveOptions => ({
     layer,
     layers: colors.length,
     time,
-    boost,
-    scrollOffset,
     speed,
-    intensity,
     width: viewWidth,
     height: viewHeight
   });
@@ -32,20 +29,17 @@
   onMount(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const draw = (time: number, boost: number, scrollOffset: number) => {
+    const draw = (time: number) => {
       fillPaths.forEach((path, layer) => {
-        if (path) path.setAttribute("d", waveFillPath(options(layer, time, boost, scrollOffset)));
+        if (path) path.setAttribute("d", waveFillPath(options(layer, time)));
       });
       if (linePath && stroke) {
-        linePath.setAttribute(
-          "d",
-          waveLinePath(options(colors.length - 1, time, boost, scrollOffset))
-        );
+        linePath.setAttribute("d", waveLinePath(options(colors.length - 1, time)));
       }
     };
 
     if (reduced) {
-      draw(0, 0, 0);
+      draw(0);
       return;
     }
 
@@ -70,10 +64,7 @@
       const elapsed = Math.max(16, now - lastTime);
       const velocity = Math.abs(delta) / elapsed;
 
-      targetBoost =
-        delta >= 0
-          ? Math.min(1, velocity * 18)
-          : -Math.min(0.5, velocity * 12);
+      targetBoost = Math.min(1, velocity * 18);
 
       lastY = y;
       lastTime = now;
@@ -82,13 +73,18 @@
     if (scrollResponsive) window.addEventListener("scroll", onScroll, { passive: true });
 
     let frame = 0;
+    let timeCursor = 0;
+    let lastFrame = performance.now();
 
     const tick = (now: number) => {
+      const delta = Math.min(0.05, (now - lastFrame) / 1000);
+      lastFrame = now;
+
       targetBoost *= 0.94;
       boost += (targetBoost - boost) * 0.08;
+      timeCursor += delta * (1 + boost * intensity * 2.5);
 
-      const scrollOffset = scrollResponsive ? window.scrollY * 0.0006 : 0;
-      if (visible) draw(now / 1000, boost, scrollOffset);
+      if (visible) draw(timeCursor);
 
       frame = requestAnimationFrame(tick);
     };
@@ -116,7 +112,7 @@
         bind:this={fillPaths[i]}
         fill={color}
         opacity={0.35 + (i / Math.max(1, colors.length - 1)) * 0.65}
-        d={waveFillPath(options(i, 0, 0, 0))}
+        d={waveFillPath(options(i, 0))}
       />
     {/each}
 
@@ -125,7 +121,7 @@
         class="stroke"
         bind:this={linePath}
         stroke={stroke}
-        d={waveLinePath(options(colors.length - 1, 0, 0, 0))}
+        d={waveLinePath(options(colors.length - 1, 0))}
       />
     {/if}
   </svg>

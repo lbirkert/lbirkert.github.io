@@ -3,12 +3,9 @@
 
   export let level: 1 | 2 = 1;
 
-  let sort: "featured" | "date" = "featured";
+  let expanded = false;
 
-  $: visible =
-    sort === "date"
-      ? [...projects].sort((a, b) => b.date.localeCompare(a.date))
-      : projects.filter((project) => project.featured);
+  $: visible = expanded ? projects : projects.filter((project) => project.featured);
 </script>
 
 <div class="gallery-head">
@@ -18,12 +15,6 @@
   {:else}
     <h2>projects/</h2>
   {/if}
-  <div class="sort">
-    <button class:active={sort === "featured"} on:click={() => (sort = "featured")}>
-      featured
-    </button>
-    <button class:active={sort === "date"} on:click={() => (sort = "date")}>all</button>
-  </div>
 </div>
 
 <ul>
@@ -47,30 +38,30 @@
   {/each}
 </ul>
 
+<button class="more" on:click={() => (expanded = !expanded)}>
+  {expanded ? "show less" : "show more"}
+</button>
+
 <style>
   .gallery-head {
     margin-bottom: 36px;
   }
 
-  .sort {
-    display: flex;
-    gap: 8px;
-    margin-top: 14px;
-  }
-
-  .sort button {
+  .more {
+    display: block;
+    margin: 28px 0 0;
     border: 1px solid var(--ink);
     background: var(--paper);
     color: var(--ink);
-    padding: 3px 8px;
+    padding: 6px 12px;
     font-family: var(--mono);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
     text-transform: uppercase;
     cursor: pointer;
   }
 
-  .sort button.active {
+  .more:hover {
     background: var(--ink);
     color: var(--paper);
   }

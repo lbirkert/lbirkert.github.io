@@ -195,7 +195,7 @@
       </div>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/wuerth-square.png" alt="Würth Group" />
+        <img class="cv-logo" src="/logos/wuerth.svg" alt="Würth Group" />
         <div>
           <strong>Mobile Application Developer</strong>
           <p>Würth Group · Part-time</p>
@@ -206,16 +206,6 @@
             Bluetooth Low Energy (BLE) communication.
           </p>
           <p>Flutter, Design and +3 skills</p>
-        </div>
-      </div>
-
-      <div class="cv-item">
-        <span class="cv-placeholder" aria-hidden="true"></span>
-        <div>
-          <strong>Web Developer</strong>
-          <p>Freelance · Freelance</p>
-          <p>Apr 2022 - Mar 2024 · 2 yrs · Germany</p>
-          <p>Svelte, JavaScript and +3 skills</p>
         </div>
       </div>
 
@@ -231,7 +221,7 @@
       </div>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/ganerben-square.jpg" alt="Ganerben Gymnasium Künzelsau" />
+        <img class="cv-logo ganerben" src="/logos/ganerben-square.jpg" alt="Ganerben Gymnasium Künzelsau" />
         <div>
           <strong>Ganerben Gymnasium Künzelsau</strong>
           <p>Abitur</p>
@@ -257,7 +247,6 @@
     height={90}
     speed={0.8}
     intensity={1.1}
-    stroke="#000"
   />
 
   <section id="contact" class="contact">
@@ -340,7 +329,7 @@
 
   .selection {
     position: absolute;
-    left: -10px;
+    left: -8px;
     top: 0;
     width: 0;
     height: 100%;
@@ -471,15 +460,17 @@
     padding: 20px 0;
   }
 
-  .cv-logo,
-  .cv-placeholder {
+  .cv-logo {
     display: block;
-    width: 48px;
-    height: 48px;
+    width: auto;
+    height: 40px;
+    max-width: 120px;
     object-fit: contain;
-    border: 1px solid currentColor;
-    padding: 5px;
-    filter: brightness(0) invert(1);
+  }
+
+  .cv-logo.ganerben {
+    background: #fff;
+    padding: 4px;
   }
 
   .badge {

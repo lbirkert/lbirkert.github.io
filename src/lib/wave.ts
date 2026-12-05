@@ -2,10 +2,7 @@ export type WaveOptions = {
   layer: number;
   layers: number;
   time: number;
-  boost: number;
-  scrollOffset: number;
   speed: number;
-  intensity: number;
   width: number;
   height: number;
 };
@@ -13,24 +10,21 @@ export type WaveOptions = {
 type Point = [number, number];
 
 function curveSegments(options: WaveOptions): string {
-  const { layer, layers, time, boost, scrollOffset, speed, intensity, width, height } = options;
+  const { layer, layers, time, speed, width, height } = options;
   const phase = (layer / Math.max(1, layers)) * Math.PI * 2;
   const layerSpeed = speed * (0.55 + layer * 0.16);
-  const amplitude =
-    height * 0.2 * (0.8 + layer * 0.16) * (1 + boost * intensity * 0.8);
+  const amplitude = height * 0.2 * (0.8 + layer * 0.16);
   const baseline =
     height * (0.34 + layer * 0.1) +
     Math.sin(time * layerSpeed * 0.6 + phase) * height * 0.07;
 
-  const segments = 6;
+  const segments = 8;
   const points: Point[] = [];
 
   for (let i = 0; i <= segments; i += 1) {
     const x = (i / segments) * width;
-    const primary = Math.sin(
-      i * 0.85 + time * layerSpeed + phase + scrollOffset * (0.6 + layer * 0.12)
-    );
-    const secondary = Math.sin(i * 0.45 - time * layerSpeed * 0.55 + phase * 1.7);
+    const primary = Math.sin(i * 1.275 + time * layerSpeed + phase);
+    const secondary = Math.sin(i * 0.675 - time * layerSpeed * 0.55 + phase * 1.7);
     const y = baseline + (primary + secondary * 0.35) * amplitude;
     points.push([x, y]);
   }
