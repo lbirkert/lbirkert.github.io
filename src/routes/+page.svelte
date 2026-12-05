@@ -12,13 +12,22 @@
 <main>
   <header class="hero">
     <h1>Lucas Birkert</h1>
-    <p>Software for the web and microcontrollers. Write-ups on the blog.</p>
     <div class="actions">
-      <a class="button" href="#work">work</a>
+      <a class="button" href="#about">about</a>
       <a class="button" href="/projects">projects</a>
       <a class="button" href="/blog/">blog</a>
     </div>
   </header>
+
+  <section id="about" class="about">
+    <div class="section-head">
+      <h2>about</h2>
+    </div>
+    <p>
+      I started teaching myself programming in 2020. Most of my projects are web
+      apps or embedded systems, with a few detours into games and low level code.
+    </p>
+  </section>
 
   <section id="work">
     <div class="section-head">
@@ -58,16 +67,20 @@
     margin-bottom: 22px;
   }
 
-  p {
-    max-width: 54ch;
-    font-size: 15px;
-    margin-bottom: 26px;
-  }
-
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+  }
+
+  .about {
+    padding: 54px 0 60px;
+  }
+
+  .about p {
+    max-width: 60ch;
+    margin-top: 18px;
+    font-size: 15px;
   }
 
   section#work {
