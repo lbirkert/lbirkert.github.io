@@ -141,7 +141,7 @@
     </h1>
 
     <div class="extras" class:visible={phase === "selecting"}>
-      <p class="tagline">Design Good Software Solutions</p>
+      <p class="tagline">Designing Good Software Solutions</p>
       <div class="socials">
         <a href="https://github.com/lbirkert">github</a>
         <a href="https://de.linkedin.com/in/lbirkert">linkedin</a>
@@ -175,12 +175,12 @@
     </div>
 
     <div class="cv">
-      <h3>kurzlebenslauf</h3>
+      <h3>positions</h3>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/rosslight.webp" alt="rosslight GmbH" />
+        <img class="cv-logo" src="/logos/rosslight-square.svg" alt="rosslight GmbH" />
         <div>
-          <strong>Embedded Software Engineer</strong>
+          <strong>Embedded Software Engineer <span class="badge">Current</span></strong>
           <p>rosslight GmbH · Part-time</p>
           <p>Sep 2025 - Present · 1 yr 4 mos · Germany</p>
           <p>
@@ -193,7 +193,7 @@
       </div>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/wuerth.svg" alt="Würth Group" />
+        <img class="cv-logo" src="/logos/wuerth-square.png" alt="Würth Group" />
         <div>
           <strong>Mobile Application Developer</strong>
           <p>Würth Group · Part-time</p>
@@ -220,7 +220,7 @@
       <h4>education</h4>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/tud.svg" alt="Technische Universität Dresden" />
+        <img class="cv-logo" src="/logos/tud-square.svg" alt="Technische Universität Dresden" />
         <div>
           <strong>Technische Universität Dresden</strong>
           <p>Master's Degree, Computer Engineering</p>
@@ -229,7 +229,7 @@
       </div>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/ganerben.jpg" alt="Ganerben Gymnasium Künzelsau" />
+        <img class="cv-logo" src="/logos/ganerben-square.jpg" alt="Ganerben Gymnasium Künzelsau" />
         <div>
           <strong>Ganerben Gymnasium Künzelsau</strong>
           <p>Abitur</p>
@@ -501,10 +501,23 @@
   .cv-logo,
   .cv-placeholder {
     display: block;
-    width: 60px;
-    height: 40px;
+    width: 48px;
+    height: 48px;
     object-fit: contain;
+    border: 1px solid currentColor;
+    padding: 5px;
     filter: brightness(0) invert(1);
+  }
+
+  .badge {
+    display: inline-block;
+    border: 1px solid currentColor;
+    padding: 1px 5px;
+    margin-left: 6px;
+    font-size: 10px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    vertical-align: middle;
   }
 
   .cv-item strong {

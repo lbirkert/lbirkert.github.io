@@ -5,7 +5,7 @@
   </a>
 
   <ul>
-    <li><a href="/#top">about</a></li>
+    <li><a href="/#about">about</a></li>
     <li><a href="/#projects">projects</a></li>
     <li><a href="/#contact">contact</a></li>
     <li><a href="/blog/">blog</a></li>
