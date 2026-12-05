@@ -21,8 +21,8 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
 
     items.forEach((item) => {
       const rect = item.getBoundingClientRect();
-      const distance = Math.abs(rect.top + rect.height / 2 - center);
-      const delay = Math.min(700, distance * 0.35);
+      const offset = rect.top + rect.height / 2 - center;
+      const delay = Math.max(0, Math.min(700, offset * 0.35));
 
       item.style.transition = `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`;
       item.style.opacity = "1";
