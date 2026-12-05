@@ -7,11 +7,11 @@ summary: "A school robot that carries loads alone or coupled to another unit, an
 
 <img src="/blog/images/dcs.webp" alt="DCS G0 unit seen from above" />
 
-Can a group of small robots coordinate over one radio network and carry a load together? DCS works through the specification, hardware, firmware and analysis around that question.
+Can a group of small robots coordinate over one radio network and carry a load together? Let's follow that question through the specification, hardware, firmware and analysis behind DCS.
 
 <img src="/blog/images/dcs-jufo.webp" alt="DCS team at Jugend forscht with two robot units" />
 
-## Writing the rules first
+## The rules come first
 
 Definitions come before code. A DCS unit is one robot, a group is a colony, and the first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower. Logging, a hardware stop and a warning light are nice to have.
 
@@ -29,7 +29,7 @@ The correction that comes out of those runs is simple. A lookup table maps a wan
   navg_r_pw = copysign(navg_cf_get(&navg_r_cf, abs(navg_r)), navg_r);
 ```
 
-Once the numbers make sense, split the firmware into `comm`, `navg`, `gyro`, `flsh` and `logg`, with one header pulling them together.
+Once the numbers make sense, the firmware splits into `comm`, `navg`, `gyro`, `flsh` and `logg`, with one header pulling them together.
 
 ## Tracking position
 
@@ -44,7 +44,7 @@ flowchart LR
   N --> L[Logging]
 {{< /mermaid >}}
 
-For dead reckoning integrate the differential drive equations. `R` is the wheel radius, `L` the distance between the wheels, and `wL` and `wR` the angular speeds.
+Dead reckoning comes from integrating the differential drive equations. `R` is the wheel radius, `L` the distance between the wheels, and `wL` and `wR` the angular speeds.
 
 ```
 x_dot = R / 2 * (wL + wR) * cos(theta)
@@ -52,13 +52,13 @@ y_dot = R / 2 * (wL + wR) * sin(theta)
 theta_dot = R / L * (wL - wR)
 ```
 
-To check the estimate, place ArUco markers on the floor and on the vehicle. Record the run with a camera and compare the measured path with the calculated one.
+To check the estimate, ArUco markers go on the floor and on the vehicle. A camera records the run and the measured path gets compared with the calculated one.
 
 <img src="/blog/images/dcs-tracking.webp" alt="Camera setup with ArUco markers used to track the robot" />
 
 ## Logging what happens
 
-Every message has a scope such as `COMM` or `NAVG`, a level, a timestamp and a short description. Send messages over serial USB and into a ring buffer on an 8 MByte flash chip. Old messages make room for new ones.
+Every message has a scope such as `COMM` or `NAVG`, a level, a timestamp and a short description. Messages go over serial USB and into a ring buffer on an 8 MByte flash chip. Old messages make room for new ones.
 
 <img src="/blog/images/dcs-flash.webp" alt="Hand drawn diagram of the flash memory layout" />
 

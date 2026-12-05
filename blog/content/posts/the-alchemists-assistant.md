@@ -11,7 +11,7 @@ A failed stock trader needs a new job. The listing says laboratory assistant, th
 
 ## Setting up the engine
 
-Bevy 0.20, avian3d and the `bevy_new_2d` template form the base. Models arrive and a small test scene proves glTF loading works. Physics goes into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.
+Let's start with the engine. Bevy 0.20, avian3d and the `bevy_new_2d` template form the base. Models arrive and a small test scene proves glTF loading works. First, physics goes into player movement, because a game about carrying ingredients needs someone who can walk to the stations.
 
 ```toml
 bevy = { version = "0.20", default-features = false, features = [
@@ -27,7 +27,7 @@ bevy = { version = "0.20", default-features = false, features = [
 
 ## Building the inventory
 
-The scene setup moves into Blender and an inventory arrives. When physics raycasting behaves badly, mesh picking becomes a workable replacement for item pickup and placing. Merge fallout shows up as picking breaks while another change fixes an item that only deletes its mesh entity.
+With movement in place, the scene setup moves into Blender and an inventory arrives. When physics raycasting behaves badly, mesh picking becomes a workable replacement for item pickup and placing. Merge fallout shows up as picking breaks while another change fixes an item that only deletes its mesh entity.
 
 Each item state knows which station processes it next.
 
@@ -45,7 +45,7 @@ impl ItemState {
 
 ## Adding recipes
 
-Recipe generation follows. Stations become interactable, the mortar animates and items move through washed, sliced, ground and fine ground states. Unlock stations and potion types as the player earns money.
+Recipe generation follows. Stations become interactable, the mortar animates and items move through washed, sliced, ground and fine ground states. Stations and potion types unlock as the player earns money.
 
 The recipe text turns the current state into an instruction the player can follow.
 
@@ -64,7 +64,7 @@ fn steps_description(state: &ItemState, is_washed: bool) -> &'static str {
 }
 ```
 
-A race condition can appear between labelling a potion and picking it up. The ordering becomes explicit, with a comment so nobody removes it later.
+You may think the ordering is obvious, but a race condition can appear between labelling a potion and picking it up. The ordering becomes explicit, with a comment so nobody removes it later.
 
 ## Making it feel like a game
 

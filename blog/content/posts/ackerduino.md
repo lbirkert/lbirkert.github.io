@@ -7,7 +7,7 @@ summary: "Cheap soil monitoring stations that share measurements over a mesh net
 
 <img src="/blog/images/ackerduino.webp" alt="Ackerduino stations in the field" />
 
-A whole field rarely has the same soil everywhere. Treating it as one uniform area wastes water and hides local differences. Ackerduino is a low cost sensor network that asks what changes in the soil from one spot to another.
+A whole field rarely has the same soil everywhere. You may think one sensor can speak for all of it, but actually that view wastes water and hides local differences. Ackerduino is a low cost sensor network that asks what changes in the soil from one spot to another.
 
 ## Starting with the station
 

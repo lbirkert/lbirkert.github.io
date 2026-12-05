@@ -5,11 +5,11 @@ category: "Rust backend"
 summary: "A chunked HTTP upload backend in Rust with embeds, hashing and a small REST API."
 ---
 
-Uploading a large file in one request is fragile. KekUpload Server splits an upload into chunks, hashes the result and hands back a stable file id.
+Uploading a large file in one request is fragile. Let's see how KekUpload Server handles it: the upload splits into chunks, the result gets hashed and a stable file id comes back.
 
 ## Starting with shared state
 
-Active uploads live in a mutex protected map. Everything else is paths and a database pool.
+First, we have to look at the shared state. Active uploads live in a mutex protected map. Everything else is paths and a database pool.
 
 ```rust
 let state = UploadState {
@@ -25,11 +25,11 @@ let state = UploadState {
 };
 ```
 
-A connection pool is there from the start. Handing a single database connection around will fail as soon as two uploads overlap.
+A connection pool is there from the start. You may think a single database connection would do, but actually that fails as soon as two uploads overlap.
 
 ## Building the upload lifecycle
 
-The route trio comes next. A stream id is created, chunks go into a temporary file while SHA-1 runs, and the hash is verified before the file moves and the database row is written.
+To continue we have to look at the route trio. A stream id is created, chunks go into a temporary file while SHA-1 runs, and the hash is verified before the file moves and the database row is written.
 
 ```rust
 if file_hash.eq(&hash) {
@@ -49,9 +49,9 @@ if file_hash.eq(&hash) {
 
 The hash does real work. It validates the completed upload and becomes the storage name at the same time, so duplicate content collapses to one file.
 
-## Adding downloads and embeds
+## Downloads and embeds
 
-Reading files back is next. A download route looks up the id, builds a filename from hash and extension, and returns the file as an attachment. A chunked variant uses a stream adapter that seeks to an offset and reads at most a fixed number of bytes. That is what lets a client resume or fetch a file in parts.
+Reading files back comes next. A download route looks up the id, builds a filename from hash and extension, and returns the file as an attachment. A chunked variant uses a stream adapter that seeks to an offset and reads at most a fixed number of bytes. That is what lets a client resume or fetch a file in parts.
 
 ```rust
 pub fn new_chunked_read(
@@ -69,11 +69,11 @@ pub fn new_chunked_read(
 }
 ```
 
-An embed route completes the API. Expect error handling to get messy before it gets clean; that usually means the error enum grew faster than the callers.
+An embed route completes the API. Error handling tends to get messy before it gets clean; that usually means the error enum grew faster than the callers.
 
 ## Where this leaves us
 
-The server is usable through a Svelte client, a C# CLI and TypeScript and C# libraries. It needs Rust nightly and PostgreSQL, with Docker support for deployment. The useful pattern here is simple: start with one upload route, then add the next route only when the previous one is trusted.
+The server is usable through a Svelte client, a C# CLI and TypeScript and C# libraries. It needs Rust nightly and PostgreSQL, with Docker support for deployment. The useful pattern here is simple: one upload route comes first, and the next route arrives only once the previous one is trusted.
 
 ## Links
 

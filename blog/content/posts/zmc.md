@@ -7,9 +7,9 @@ summary: "An asynchronous Minecraft reverse proxy in Zig for several servers on 
 
 Several Minecraft servers behind one IP address is a routing problem. ZMC reads the hostname from the client handshake and forwards the connection to the matching local server.
 
-## Parsing the handshake
+## The handshake parser
 
-Minecraft sends the hostname in the handshake packet. Read packet id, protocol version and hostname with `readVarInt`, then look up the hostname in a config map. An optional fallback gateway catches unknown hosts instead of dropping the connection.
+First, we have to look at the handshake. Minecraft sends the hostname in the handshake packet. The parser reads packet id, protocol version and hostname with `readVarInt`, then looks up the hostname in a config map. An optional fallback gateway catches unknown hosts instead of dropping the connection.
 
 ```zig
     const gateway = config.gateways.get(hostname) orelse
@@ -27,7 +27,7 @@ The config is a ZON file. Each gateway has a hostname, an upstream address and a
 
 ## Pumping bytes in both directions
 
-Once the upstream socket is open, move bytes between client and server. A zero length receive means one side closed.
+Once the upstream socket is open, bytes move between client and server. A zero length receive means one side closed.
 
 ```zig
 fn pipe(src: Socket, dest: Socket) !void {
@@ -45,7 +45,7 @@ Asynchronous I/O from zig-network lets one process handle concurrent players wit
 
 The build system takes most of the effort. Zig's package manager changes quickly. A vendored dependency becomes a submodule, then a pinned tarball in `build.zig.zon`. API names move from `std.build.Pkg` to modules, and `install` becomes `installArtifact`. A strict port setting also matters: silently incrementing the port after a bind failure is a good way to run the proxy on the wrong port without noticing.
 
-Nightly CI for Linux, macOS and Windows catches those breaks early. The README still mentions cloning recursively, which no longer matches the setup, so read it with that in mind.
+Nightly CI for Linux, macOS and Windows catches those breaks early. The README still mentions cloning recursively, a leftover from the older setup.
 
 ## Links
 

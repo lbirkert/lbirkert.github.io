@@ -7,13 +7,13 @@ summary: "A digital pager with encrypted infrared messages and a 3D printed case
 
 <img src="/blog/images/dmeasy.webp" alt="DMEasy case render" />
 
-A pager that anyone can trigger is useless. DMEasy is a digital alert receiver that responds only to its own base station, so nobody can flood the person carrying it with false alarms.
+A pager that anyone can trigger is useless. You may think any alert is better than none, but actually a stream of false alarms is worse. DMEasy is a digital alert receiver that responds only to its own base station, so nobody can flood the person carrying it with false alarms.
 
 ## Starting with the requirements
 
 A real DME sits on the table first. It is robust, sealed, has four buttons, a backlit LCD and a clip. The receiver has to alert the user, check that a message is real and reject repeated messages. Resistance to jamming and decent range are nice to have.
 
-Split the work: one side handles the circuit and menu plan, the other writes the program. Get the IR sender and receiver examples running first, then build the parts list and the protocol log. That order keeps the hardware and software from blocking each other.
+The work splits in two: one side handles the circuit and menu plan, the other writes the program. The IR sender and receiver examples run first, then the parts list and the protocol log come together. That order keeps the hardware and software from blocking each other.
 
 ## Building the first prototype
 
@@ -57,12 +57,13 @@ The receiver decodes edges in a `CHANGE` interrupt, which keeps the display and 
 
 ## Finishing the device
 
-The case comes last. A 3D printed enclosure comes out of OnShape. The daughter board gets soldered, the case gets printed and fitted, and the device is assembled and tested before the settings menu goes in.
+The case comes last. A 3D printed enclosure comes out of OnShape. The daughter board gets soldered, the case gets printed and fitted, and the device is assembled and tested before the settings menu arrives.
 
 <img src="/blog/images/dmeasy-field-detail.webp" alt="Field detail from the DMEasy archive" />
 
 <img src="/blog/images/dmeasy-case.webp" alt="Finished orange DMEasy case with display and buttons" />
- It offers four warning modes: normal, incremental, harmonic and silent, plus LCD backlight on or off. The maximum message length goes up and the IR threshold gets tuned for longer range.
+
+Four warning modes come next: normal, incremental, harmonic and silent, plus LCD backlight on or off. The maximum message length goes up and the IR threshold gets tuned for longer range.
 
 One issue stays open in both sketches: the TAN counter lives in RAM. Power cycling the receiver resets it. More transmit power or LoRa and asymmetric keys are ideas for later.
 

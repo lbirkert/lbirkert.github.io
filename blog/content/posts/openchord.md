@@ -5,15 +5,15 @@ category: "Web app"
 summary: "An offline first app for importing PDF song sheets and transposing them."
 ---
 
-Singing a song in another key should not require printing a new sheet. OpenChord imports a PDF, reads the chords and redraws the page in a new key. Everything stays in the browser.
+Singing a song in another key should not require printing a new sheet. Let's look at OpenChord: it imports a PDF, reads the chords and redraws the page in a new key. Everything stays in the browser.
 
 <img src="/blog/images/openchord.webp" alt="OpenChord song settings with key and capo controls" />
 
 ## Starting with local storage
 
-SvelteKit and bun form the base. The imported sheets go into IndexedDB so there is no account and no server holding the music. Drag and drop import, a key selector and sortable lists form the first usable version, and PDF parsing stays in its own module so it can be replaced later.
+First, we have to look at local storage. SvelteKit and bun form the base. The imported sheets go into IndexedDB so there is no account and no server holding the music. Drag and drop import, a key selector and sortable lists form the first usable version, and PDF parsing stays in its own module so it can be replaced later.
 
-The first parser targets a specific song sheet format. That is fine for a starting point, but the next step is to extract text from the PDF and convert chords into Nashville numbers, then redraw the page with pdf-lib.
+The first parser targets a specific song sheet format. That is fine for a starting point, but to continue we have to look at extracting text from the PDF, converting chords into Nashville numbers and redrawing the page with pdf-lib.
 
 ## Transposing the key
 
@@ -33,9 +33,9 @@ const transposeKey = meta.capo == 0 ? meta.key :
 
 ## Handling parser churn
 
-A dependency decision will probably change. A heavy PDF library goes out as bloat, a lighter one gets tried, then the original comes back once real sheets expose the gaps. Both parsers can end up in the file with a TODO about cleaning it up later. That is not failure, it is evidence that the test set grew.
+You may think a dependency decision is settled, but actually it will probably change. A heavy PDF library goes out as bloat, a lighter one gets tried, then the original comes back once real sheets expose the gaps. Both parsers can end up in the file with a TODO about cleaning it up later. That is not failure, it is evidence that the test set grew.
 
-Fix chord analysis, allow sheets that are not in Nashville format and merge words that the PDF splits apart. Hand tuned limits such as `MAX_Y_DIFF = 10` and `MAX_X_DIFF = 1` are fine as long as the debug log stays until the behavior is trusted.
+Chord analysis gets fixed, sheets that are not in Nashville format are allowed, and words that the PDF splits apart get merged. Hand tuned limits such as `MAX_Y_DIFF = 10` and `MAX_X_DIFF = 1` are fine as long as the debug log stays until the behavior is trusted.
 
 ## Handling browsers and renames
 
@@ -47,7 +47,7 @@ A rename is never only a rename. When OpenSong becomes OpenChord, the IndexedDB 
 const OLD_DB = 'OpenSong2';
 ```
 
-Leftovers in `package.json`, shared state and old links are normal. Track them separately instead of blocking the release.
+Leftovers in `package.json`, shared state and old links are normal. They get tracked separately instead of blocking the release.
 
 ## Links
 

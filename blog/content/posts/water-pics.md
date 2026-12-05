@@ -9,9 +9,9 @@ summary: "Controlling irrigation valves with water pressure instead of batteries
 
 Remote irrigation valves normally need a battery or a separate water line. A better question is whether the water pressure itself can carry the command, and whether a controller can replace the person who used to set each pressure by hand. Water-PICS explores that idea.
 
-## Starting with the valve behavior
+## The valve behavior
 
-The starting point is what already exists. Pressure-dependent through-flow valves open and close inside an adjustable pressure band. Example bands sit around 1.5 to 1.8, 2.0 to 2.2, 2.4 to 2.6 and 2.8 to 3.0 bar. What is missing is a pressure management system that produces those different pressures automatically.
+First, we have to look at what already exists. Pressure-dependent through-flow valves open and close inside an adjustable pressure band. Example bands sit around 1.5 to 1.8, 2.0 to 2.2, 2.4 to 2.6 and 2.8 to 3.0 bar. What is missing is a pressure management system that produces those different pressures automatically.
 
 The next step is a functional model. A valve opens at a threshold pressure. Opening causes a pressure drop, which can push the line below the threshold and close the valve again. That repeats, and the model calls it oscillating. Closing produces a spike the same size as the drop. Smoothing the signal gives a mean curve to work with.
 
@@ -23,7 +23,7 @@ Four modes describe the whole behavior. Idle waits. Below 0.5 bar the system flo
 
 ## Detecting the valve events
 
-The hard part is reading valve events out of noisy pressure data. The last 200 samples stay in the microcontroller and split at the centre. A least squares fit gives the average slope in each window, which is a first order Savitzky-Golay derivative. The window width is bounded by the valve pressure drop divided by the average ramp rate.
+You may think a threshold is easy to spot, but the hard part is reading valve events out of noisy pressure data. The last 200 samples stay in the microcontroller and split at the centre. A least squares fit gives the average slope in each window, which is a first order Savitzky-Golay derivative. The window width is bounded by the valve pressure drop divided by the average ramp rate.
 
 ```python
 w = int(0.05 * fs)                     # window length from T_window <= dP/pdot

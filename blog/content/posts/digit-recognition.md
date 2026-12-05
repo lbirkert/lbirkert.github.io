@@ -9,7 +9,7 @@ Backpropagation is much easier to trust after writing it once by hand. digit-rec
 
 ## Defining the network
 
-Load MNIST from CSV files tracked with Git LFS. Scale the pixels, turn labels into one hot vectors and build a network with 28 by 28 inputs, two hidden layers of ten nodes and an output layer of ten digits.
+MNIST comes from CSV files tracked with Git LFS. The pixels get scaled, labels turn into one hot vectors, and the network takes shape with 28 by 28 inputs, two hidden layers of ten nodes and an output layer of ten digits.
 
 Weight initialization follows Le Cun's scale rule.
 
@@ -43,7 +43,7 @@ A matplotlib window shows test images and predictions while the model learns. Th
 
 ## Checking what the number means
 
-That number needs a closer look. The validation set is built from the training data.
+You may think 96% settles the question, but actually that number needs a closer look. The validation set is built from the training data.
 
 ```python
 train_v = list(zip(train_x, train_y))

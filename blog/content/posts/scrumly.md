@@ -5,19 +5,19 @@ category: "Web app"
 summary: "A small self hostable SCRUM board for teams without a GitHub account."
 ---
 
-Some teams work together without living in GitHub. Scrumly is a self hostable SCRUM board with one shared password, small enough to start using in an afternoon.
+Some teams work together without living in GitHub. Let's look at Scrumly: a self hostable SCRUM board with one shared password, small enough to start using in an afternoon.
 
-## Defining the data first
+## Data first
 
-Markdown specs come first for Comment, Login, Member, Project, Role, Team and Issue. Prisma follows, the login field gets a unique constraint and the login and issue routes arrive. The template demo pages go away so the app has only one purpose.
+First, we have to look at the data. Markdown specs come first for Comment, Login, Member, Project, Role, Team and Issue. Prisma follows, the login field gets a unique constraint and the login and issue routes arrive. The template demo pages go away so the app has only one purpose.
 
-## Adding collaboration layers
+## Collaboration layers
 
-The board becomes useful for a team when comments arrive and reopen and close work without JavaScript. A scrum board, a markdown renderer, member invites, avatars, a random generator and a loading indicator follow. The goal is to remove the need to send an email for every small update.
+To continue we have to look at collaboration. The board becomes useful for a team when comments arrive and reopen and close work without JavaScript. A scrum board, a markdown renderer, member invites, avatars, a random generator and a loading indicator follow. The goal is to remove the need to send an email for every small update.
 
 ## Rewriting the model when it strains
 
-The task model is next. Composite keys keep tasks tied to their project.
+The task model is next. You may think the first pass holds, but actually composite keys are needed to keep tasks tied to their project.
 
 ```prisma
 model Scrum {
@@ -56,11 +56,11 @@ export async function system(
 }
 ```
 
-Task import and a converter for the old format follow, then snapshots. Expect practical fixes along the way: a 500 on SSR code, an assignment bug, and a done state changing without a real change. This shows what happens when a data model grows faster than its UI.
+Task import and a converter for the old format follow, then snapshots. Practical fixes arrive along the way: a 500 on SSR code, an assignment bug, and a done state changing without a real change. This shows what happens when a data model grows faster than its UI.
 
 ## Polishing and renaming
 
-An experimental light theme arrives with white mode fixes, a member page, mobile padding, a removed tab bar and a fullscreen scrum view. When the old project name no longer fits, the package gets renamed, the old page title goes away and logos arrive. Logging and a fresh README finish the maintenance pass.
+Finally, an experimental light theme arrives with white mode fixes, a member page, mobile padding, a removed tab bar and a fullscreen scrum view. When the old project name no longer fits, the package gets renamed, the old page title goes away and logos arrive. Logging and a fresh README finish the maintenance pass.
 
 ## Links
 

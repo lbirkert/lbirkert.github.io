@@ -5,7 +5,7 @@ category: "Arduino library"
 summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 ---
 
-`delay()` freezes the whole sketch. The fix is a tiny scheduler that lets a sketch wait without stopping the display, buttons or sensors. One call in `loop()` runs every pending job.
+`delay()` freezes the whole sketch. You may think a pause affects only one job, but actually it takes the display, buttons and sensors with it. A tiny scheduler is the fix: a sketch can wait without stopping any of them. One call in `loop()` runs every pending job.
 
 ## Starting with the event loop
 
@@ -31,7 +31,7 @@ Removing the job before running the callback matters. A callback that schedules 
 
 Returning an id from every scheduled job comes next. With an id, `clearDelay` or `clearPulseIn` can remove a job before it runs. That pushes the single header into separate `delay.h`, `pulsein.h` and `id.h` files. A ring buffer holds ids and the counter starts at one so zero can act as a sentinel.
 
-The pool size settings live in the main header. Defaults of one keep RAM use predictable on small boards.
+First, we have to look at memory. The pool size settings live in the main header, and defaults of one keep RAM use predictable on small boards.
 
 ## Listening to pins
 

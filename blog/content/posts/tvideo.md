@@ -11,7 +11,7 @@ A terminal can draw pixels if you combine 24 bit colour escapes with half block 
 
 ## Extracting the frames
 
-Let ffmpeg do the decoding. Ask it for ten frames per second in a cache directory, then read those PNG files one by one. Checking that ffmpeg exists before shelling out keeps the failure message simple.
+ffmpeg handles the decoding. First it produces ten frames per second in a cache directory, then those PNG files get read one by one. Checking that ffmpeg exists before shelling out keeps the failure message simple.
 
 ```c
     if(system("ffmpeg -version") != 32512) {
@@ -36,7 +36,7 @@ Each PNG gets read with libpng. Every tenth row and every fifteenth pixel is sam
                     }
 ```
 
-Frame names are built by hand from `int_to_str`.
+The remaining pieces are small. Frame names are built by hand from `int_to_str`.
 
 ```c
 char* int_to_str(int i) {
@@ -50,7 +50,7 @@ char* int_to_str(int i) {
 
 A short sleep between frames sets the playback rate. When the numbered PNGs run out, the cache is deleted. On Windows the program sets the console to UTF-8 with `chcp 65001` and bundles a libpng DLL. CMake links libpng and generates a header with build information.
 
-The rough edges are part of the design: fixed sampling strides assume three bytes per pixel, buffers are sized with fixed estimates, and the generated git header only contains `N/A`. It is still a complete, buildable program and a good way to see what escape codes can do.
+You may think the rough edges are bugs, but they are part of the design: fixed sampling strides assume three bytes per pixel, buffers are sized with fixed estimates, and the generated git header only contains `N/A`. It is still a complete, buildable program and a good way to see what escape codes can do.
 
 ## Links
 
