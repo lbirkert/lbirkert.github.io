@@ -80,6 +80,22 @@ a:hover {
   color: var(--paper);
 }
 
+.command-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: currentColor;
+  vertical-align: -0.12em;
+  animation: command-blink 0.8s steps(1, end) infinite;
+}
+
+@keyframes command-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion) {
   * {
     animation: none;

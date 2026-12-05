@@ -63,7 +63,7 @@
 
     const onScroll = () => {
       const y = window.scrollY;
-      scrollTime += Math.abs(y - lastY) * 0.002;
+      scrollTime += Math.abs(y - lastY) * 0.006;
       lastY = y;
     };
 
@@ -128,6 +128,7 @@
     width: 100%;
     overflow: hidden;
     pointer-events: none;
+    transform: translateY(-2px);
   }
 
   .wave.full-bleed {

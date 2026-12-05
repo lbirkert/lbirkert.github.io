@@ -12,17 +12,17 @@
 </script>
 
 <div class="gallery-head">
-  <p class="command"><span>$</span> ls projects/</p>
+  <p class="command"><span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
   {#if level === 1}
-    <h1>projects/</h1>
+    <h1 data-reveal>projects/</h1>
   {:else}
-    <h2>projects/</h2>
+    <h2 data-reveal>projects/</h2>
   {/if}
 </div>
 
 <ul>
   {#each visible as project, i}
-    <li>
+    <li data-reveal>
       <a class="entry" href={project.href}>
         <div class="top">
           <span>{String(i + 1).padStart(2, "0")}</span>
@@ -41,7 +41,7 @@
   {/each}
 </ul>
 
-<button class="more" on:click={() => (expanded = !expanded)}>
+<button class="more" data-reveal on:click={() => (expanded = !expanded)}>
   {expanded ? "show less" : "show more"}
 </button>
 

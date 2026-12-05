@@ -2,6 +2,7 @@
   import { onMount, tick } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
   import WaveTransition from "$lib/WaveTransition.svelte";
+  import { typeReveal } from "$lib/reveal";
 
   const word = "LUCAS BIRKERT";
   const titleGap = 0;
@@ -244,12 +245,12 @@
     speed={0.7}
   />
 
-  <section id="about" class="about">
+  <section id="about" class="about" use:typeReveal={{ command: "$ cat about.txt" }}>
     <div class="big-head">
-      <p class="command"><span>$</span> cat about.txt</p>
-      <h2>about/</h2>
+      <p class="command"><span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
+      <h2 data-reveal>about/</h2>
     </div>
-    <div class="about-body">
+    <div class="about-body" data-reveal>
       <img src="/profile.webp" alt="Lucas Birkert" />
       <p>
         Hi, I am Lucas and I love building stuff.<br />
@@ -261,7 +262,7 @@
       </p>
     </div>
 
-    <div class="cv">
+    <div class="cv" data-reveal>
       <h3>positions</h3>
 
       <div class="cv-item">
@@ -322,7 +323,7 @@
     speed={0.9}
   />
 
-  <section id="projects" class="gallery">
+  <section id="projects" class="gallery" use:typeReveal={{ command: "$ ls projects/" }}>
     <ProjectGallery level={2} />
   </section>
 
@@ -332,19 +333,19 @@
     speed={0.8}
   />
 
-  <section id="contact" class="contact">
+  <section id="contact" class="contact" use:typeReveal={{ command: "$ cat contact.txt" }}>
     <div class="big-head">
-      <p class="command"><span>$</span> cat contact.txt</p>
-      <h2>contact/</h2>
+      <p class="command"><span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
+      <h2 data-reveal>contact/</h2>
     </div>
-    <p>
+    <p data-reveal>
       I love chatting about ergonomic software and efficiency. Feel free to reach
       out in any way you like.
     </p>
-    <p><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
-    <p><a href="https://discord.gg/Cq2UpzeTnm">discord</a></p>
-    <p><a href="https://de.linkedin.com/in/lbirkert">linkedin.com/in/lbirkert</a></p>
-    <p><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
+    <p data-reveal><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
+    <p data-reveal><a href="https://discord.gg/Cq2UpzeTnm">discord</a></p>
+    <p data-reveal><a href="https://de.linkedin.com/in/lbirkert">linkedin.com/in/lbirkert</a></p>
+    <p data-reveal><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
   </section>
 </main>
 
