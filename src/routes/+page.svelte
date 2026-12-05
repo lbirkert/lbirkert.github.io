@@ -231,9 +231,9 @@
     <div class="extras" class:visible={phase === "selecting"}>
       <p class="tagline">Designing Good Software Solutions</p>
       <div class="socials">
+        <a href="/blog/">blog</a>
         <a href="https://github.com/lbirkert">github</a>
         <a href="https://de.linkedin.com/in/lbirkert">linkedin</a>
-        <a href="https://discord.gg/Cq2UpzeTnm">discord</a>
         <a href="mailto:lucasbirkert@gmail.com">email</a>
       </div>
     </div>
