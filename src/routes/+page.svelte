@@ -337,8 +337,8 @@
       <h2 data-reveal>contact/</h2>
     </div>
     <p data-reveal>
-      I love chatting about ergonomic software and efficiency. Feel free to reach
-      out in any way you like.
+      I love chatting about ergonomic software and efficiency.<br />
+      Feel free to reach out in any way you like.
     </p>
     <p data-reveal><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
     <p data-reveal><a href="https://discord.gg/Cq2UpzeTnm">discord</a></p>
