@@ -2,16 +2,30 @@
   import { onMount } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
 
-  let done = false;
+  const word = "LUCAS BIRKERT";
+  let typed = 0;
+  let phase: "typing" | "highlight" = "typing";
+
+  $: lucasProgress = Math.min(typed, 5) / 5;
+  $: birkertProgress = Math.max(0, Math.min(typed - 6, 7)) / 7;
+  $: done = typed === word.length;
 
   onMount(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      done = true;
+      typed = word.length;
+      phase = "highlight";
       return;
     }
 
-    const timer = setTimeout(() => (done = true), 60);
-    return () => clearTimeout(timer);
+    const interval = setInterval(() => {
+      typed += 1;
+      if (typed >= word.length) {
+        clearInterval(interval);
+        setTimeout(() => (phase = "highlight"), 320);
+      }
+    }, 75);
+
+    return () => clearInterval(interval);
   });
 </script>
 
@@ -22,11 +36,15 @@
 <main>
   <span id="top"></span>
 
-  <header class="hero" class:done>
-    <h1 class="title-stage" aria-label="Lucas Birkert">
+  <header class="hero" class:done class:highlight={phase === "highlight"}>
+    <h1
+      class="title-stage"
+      aria-label="Lucas Birkert"
+      style={`--a-progress: ${lucasProgress}; --b-progress: ${birkertProgress};`}
+    >
+      <span class="caret" aria-hidden="true"></span>
       <span class="slot a">
         <span class="mask">
-          <span class="logo-rect" aria-hidden="true"></span>
           <svg viewBox="0 0 444 150" aria-hidden="true" focusable="false">
             <text x="-14" y="120" textLength="444" lengthAdjust="spacingAndGlyphs">
               LUCAS
@@ -36,7 +54,6 @@
       </span>
       <span class="slot b">
         <span class="mask">
-          <span class="logo-rect" aria-hidden="true"></span>
           <svg viewBox="0 0 564 150" aria-hidden="true" focusable="false">
             <text x="-14" y="120" textLength="564" lengthAdjust="spacingAndGlyphs">
               BIRKERT
@@ -100,38 +117,49 @@
     justify-content: flex-end;
     padding: clamp(60px, 10vw, 120px) calc((100vw - var(--content)) / 2)
       clamp(40px, 6vw, 70px);
-    background: #fff8dc;
+    background: #fff66c;
   }
 
   .title-stage {
     display: flex;
     gap: 2%;
+    position: relative;
     width: 100%;
     margin: 0;
-    padding-left: 0;
+  }
+
+  .caret {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 3px;
+    height: 100%;
+    background: var(--ink);
+    opacity: 0;
+  }
+
+  .highlight .caret {
+    opacity: 1;
+    animation: blink 0.9s steps(1, end) infinite;
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0;
+    }
   }
 
   .slot {
     display: block;
     position: relative;
-    transition: width 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .slot.a {
-    width: 28px;
+    width: calc(43% * var(--a-progress));
   }
 
   .slot.b {
-    width: 62px;
-    transition-delay: 0.18s;
-  }
-
-  .hero.done .slot.a {
-    width: 43%;
-  }
-
-  .hero.done .slot.b {
-    width: 55%;
+    width: calc(55% * var(--b-progress));
   }
 
   .mask {
@@ -167,31 +195,17 @@
     fill: var(--ink);
   }
 
-  .logo-rect {
-    position: absolute;
-    left: 0;
-    top: 0;
-    display: block;
-    height: 100%;
+  .highlight .slot.a .mask {
     background: var(--ink);
-    transition: opacity 0.35s ease;
   }
 
-  .slot.a .logo-rect {
-    width: 28px;
-  }
-
-  .slot.b .logo-rect {
-    width: 62px;
-  }
-
-  .hero.done .logo-rect {
-    opacity: 0;
+  .highlight .slot.a text {
+    fill: #fff66c;
   }
 
   .extras {
     opacity: 0;
-    transition: opacity 0.4s ease 0.7s;
+    transition: opacity 0.4s ease 0.2s;
   }
 
   .hero.done .extras {
@@ -239,9 +253,10 @@
   }
 
   @media (prefers-reduced-motion) {
-    .title-stage,
-    .slot,
-    .logo-rect,
+    .caret {
+      animation: none;
+    }
+
     .extras {
       transition: none;
     }
