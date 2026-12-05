@@ -1,14 +1,27 @@
-# <a href="https://lbirkert.com">lbirkert.com</a>
+# Lucas Birkert
 
-[![Publish to github pages](https://github.com/lbirkert/lbirkert.github.io/actions/workflows/publish.yml/badge.svg)](https://github.com/lbirkert/lbirkert.github.io/actions/workflows/publish.yml)
+Portfolio and project write-ups at [lbirkert.github.io](https://lbirkert.github.io).
 
-<br>
+The portfolio is a SvelteKit site built with the static adapter. The blog is a Hugo site in `blog/` and is published at `/blog/`.
 
-This is the personal website and portofolio of Lucas Birkert. It is
-licensed under the MIT License and was built using SvelteKit.
+## Development
 
-<br>
+```bash
+npm install
+npm run dev
+```
 
-<hr>
+For the blog:
 
-[LICENSE](LICENSE) | &copy; [Lucas Birkert](https://lbirkert.com) 2023
+```bash
+cd blog
+hugo server
+```
+
+Write new posts as Markdown files in `blog/content/posts/`.
+
+## Deployment
+
+Pushes to `main` build both sites and deploy them to GitHub Pages. Hugo writes into `build/blog`, so keep the SvelteKit build before the Hugo build.
+
+Licensed under the MIT License.

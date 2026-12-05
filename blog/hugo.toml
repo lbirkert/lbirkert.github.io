@@ -1,0 +1,11 @@
+baseURL = "https://lbirkert.github.io/blog/"
+languageCode = "en-us"
+title = "Lucas Birkert / Blog"
+publishDir = "../build/blog"
+disableKinds = ["section", "taxonomy", "taxonomyTerm"]
+
+[params]
+  description = "Write-ups about the projects I built."
+
+[markup.goldmark.renderer]
+  unsafe = true

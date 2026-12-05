@@ -1,0 +1,11 @@
+{{ define "main" }}
+<main class="wrap post">
+  <a class="back" href="/blog/">All posts</a>
+  <h1>{{ .Title }}</h1>
+  <div class="meta post-meta">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <span>{{ .Params.category }}</span>
+  </div>
+  <article class="prose">{{ .Content }}</article>
+</main>
+{{ end }}

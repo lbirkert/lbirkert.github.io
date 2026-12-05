@@ -4,3 +4,5 @@ build/
 
 
 bun.lockb
+
+.hugo_build.lock

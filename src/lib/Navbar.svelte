@@ -1,130 +1,98 @@
-<script>
-  import Fa from "svelte-fa";
-  import { faCode, faPhone } from "@fortawesome/free-solid-svg-icons";
-  import { page } from "$app/stores";
+<nav>
+  <a class="brand" href="/" aria-label="Home">
+    <span class="mark">LB</span>
+    <span class="name">Lucas Birkert</span>
+  </a>
 
-  let scrollY = 0,
-    innerHeight = 0,
-    innerWidth = 0;
-  $: isRoot = $page.url.pathname == "/";
-</script>
-
-<svelte:window bind:scrollY bind:innerHeight bind:innerWidth />
-
-<nav
-  class:detach={scrollY > (isRoot ? innerHeight + innerWidth * 0.2 : 0)}
-  class:root={isRoot}
->
-  <div>
-    <!--TODO: logo from hero to navbar-->
-    <a class="logo" href="/">
-      <img src="/brand/logo/png/logo_light_square_x64.png" alt="Logo" />
-      <h1>Lucas Birkert</h1>
-      <p>Web & Software Development</p>
-    </a>
-    <ul aria-label="links">
-      <li>
-        <a href="/#projects">
-          <Fa icon={faCode} />
-          Projects</a
-        >
-      </li>
-      <li>
-        <a href="/contact#top">
-          <Fa icon={faPhone} />
-          Contact</a
-        >
-      </li>
-    </ul>
-  </div>
+  <ul>
+    <li><a href="/#work">Work</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="https://github.com/lbirkert">GitHub</a></li>
+  </ul>
 </nav>
 
 <style>
-  .logo h1 {
-    font-weight: bold;
-    margin: 0;
-    line-height: 1;
-    font-size: 20px;
-    margin-right: 8px;
-  }
-
-  .logo p {
-    font-size: 16px;
-    line-height: 1;
-  }
-
-  .logo img {
-    height: 20px;
-    width: 20px;
-  }
-
   nav {
-    width: 100vw;
-    position: fixed;
+    position: sticky;
     top: 0;
-    left: 0;
     z-index: 100;
-    transition: background-color 0.3s ease, box-shadow 0.3s ease;
-    background-color: var(--brand-background);
-    background: none;
-  }
-
-  nav.root {
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-  }
-
-  nav.detach {
-    background-color: var(--brand-background-secondary);
-    box-shadow: 5px 5px 50px 5px rgba(0, 0, 0, 0.3);
-    pointer-events: auto;
-    opacity: 1;
-  }
-
-  nav div {
+    background: var(--paper);
+    border-bottom: var(--line) solid var(--ink);
     display: flex;
-    width: 90%;
-    max-width: 850px;
-    margin: auto;
-    padding: 15px 0;
-  }
-
-  nav ul {
-    flex: 1;
-    display: flex;
-    justify-content: right;
     align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 12px 24px;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 0;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -0.03em;
+    text-transform: uppercase;
+  }
+
+  .mark {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: var(--mono);
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+
+  .brand:hover .mark {
+    background: var(--paper);
+    color: var(--ink);
+    outline: var(--line) solid var(--ink);
+  }
+
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 22px;
     list-style: none;
-    column-gap: 40px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
   }
 
-  @media (max-width: 800px) {
-    .logo p {
-      display: none;
+  a {
+    border: 0;
+  }
+
+  ul a {
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  ul a:hover {
+    background: transparent;
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  @media (max-width: 620px) {
+    nav {
+      flex-wrap: wrap;
+      padding: 12px 16px;
     }
-  }
 
-  @media (max-width: 550px) {
-    .logo h1 {
-      display: none;
+    ul {
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
     }
-  }
-
-  nav a {
-    color: var(--brand-secondary);
-    text-decoration: none;
-    transition: color 0.3s ease;
-    display: flex;
-    align-items: center;
-    column-gap: 10px;
-  }
-
-  nav a h1 {
-    margin-bottom: 0;
-  }
-
-  nav a:hover {
-    color: var(--brand-primary);
   }
 </style>

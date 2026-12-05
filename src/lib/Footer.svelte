@@ -1,57 +1,50 @@
-<script lang="ts">
-  import { page } from "$app/stores";
-
-  $: isRoot = $page.url.pathname == "/";
-</script>
-
-<footer class:root={isRoot}>
-  <div>
-    <img src="/brand/logo/svg/logo_dark_square.svg" alt="logo" />
-    <p>
-      Lucas Birkert is a passionate web and software developer who has started
-      teaching himself programming in 2020. Since then he has grown to finish
-      numerous projects in the web, software, mobile and automation branche.
-    </p>
-  </div>
-  <br />
-  <br />
-  <br />
-  <p>
-    &copy; <strong>Lucas Birkert</strong> 2023 | <a href="/imprint">Imprint</a>
-  </p>
+<footer>
+  <span>&copy; 2026 Lucas Birkert</span>
+  <ul>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/contact">Contact</a></li>
+    <li><a href="/imprint">Imprint</a></li>
+    <li><a href="https://github.com/lbirkert">GitHub</a></li>
+  </ul>
 </footer>
 
 <style>
   footer {
-    background-color: var(--brand-background-secondary);
-    padding: 30px 20px;
-    padding-top: 60px;
-    text-align: center;
-  }
-
-  footer.root {
-    border-top: 2px solid rgba(200, 200, 200, 0.08);
-  }
-
-  div {
+    margin-top: auto;
+    border-top: var(--line) solid var(--ink);
     display: flex;
+    justify-content: space-between;
     align-items: center;
-    margin: auto;
-    max-width: 525px;
-    text-align: left;
-    column-gap: 40px;
-    row-gap: 40px;
+    gap: 16px;
+    padding: 20px 24px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
   }
 
-  img {
-    height: 110px;
+  ul {
+    display: flex;
+    gap: 18px;
+    list-style: none;
   }
 
-  @media (max-width: 650px) {
-    div {
+  a {
+    border: 0;
+    border-bottom: 2px solid transparent;
+  }
+
+  a:hover {
+    background: transparent;
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  @media (max-width: 520px) {
+    footer {
       flex-direction: column;
-      text-align: center;
-      max-width: 500px;
+      align-items: flex-start;
     }
   }
 </style>
