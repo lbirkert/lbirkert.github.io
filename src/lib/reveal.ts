@@ -27,15 +27,24 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
     if (cursor) cursor.classList.remove("visible");
   };
 
-  const revealItems = () => {
-    items.forEach((item) => item.classList.add("revealed"));
-  };
-
   if (reduced) {
     showCommand();
-    revealItems();
+    items.forEach((item) => item.classList.add("revealed"));
     return {};
   }
+
+  const itemObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("revealed");
+        itemObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.2 }
+  );
+
+  items.forEach((item) => itemObserver.observe(item));
 
   let played = false;
 
@@ -55,7 +64,6 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
       } else {
         timers.push(setTimeout(() => {
           if (cursor) cursor.classList.remove("visible");
-          revealItems();
         }, 220));
       }
     };
@@ -63,7 +71,7 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
     type();
   };
 
-  const observer = new IntersectionObserver(
+  const sectionObserver = new IntersectionObserver(
     (entries) => {
       const entry = entries[0];
       if (!entry || !entry.isIntersecting || played) return;
@@ -76,13 +84,13 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
 
       if (ready) {
         play();
-        observer.disconnect();
+        sectionObserver.disconnect();
       }
     },
     { threshold: Array.from({ length: 101 }, (_, index) => index / 100) }
   );
 
-  observer.observe(node);
+  sectionObserver.observe(node);
 
   return {
     update(next: RevealParams) {
@@ -90,7 +98,8 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
     },
     destroy() {
       timers.forEach(clearTimeout);
-      observer.disconnect();
+      itemObserver.disconnect();
+      sectionObserver.disconnect();
     }
   };
 }
