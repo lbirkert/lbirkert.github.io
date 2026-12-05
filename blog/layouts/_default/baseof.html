@@ -5,10 +5,10 @@
     {{ partial "header.html" . }}
     {{ block "main" . }}{{ end }}
     {{ partial "footer.html" . }}
-    <script type="module">
-      import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
+    <script src="{{ "mermaid.min.js" | relURL }}"></script>
+    <script>
       mermaid.initialize({
-        startOnLoad: true,
+        startOnLoad: false,
         theme: "base",
         themeVariables: {
           primaryColor: "#fff",
@@ -21,6 +21,7 @@
           fontSize: "14px"
         }
       });
+      mermaid.run();
     </script>
   </body>
 </html>
