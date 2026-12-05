@@ -5,11 +5,22 @@ category: "School project"
 summary: "A Manim starting point for a physics presentation about Coulomb's law."
 ---
 
-A physics presentation about Coulomb's law does not have to be a slide deck. The idea here is to build the explanation as a Manim animation. This repo holds the environment for that, and for now the starting point rather than the finished explanation.
+A physics presentation about Coulomb's law does not have to be a slide deck. This guide sets up a Manim animation instead. The repository holds the environment and a scene to start from.
 
-## 16 November 2024: one commit
+## Set up the environment
 
-Let's look at what lands in the initial commit. There are four files: a `.gitignore` for `.venv`, `.vscode` and `media`, a German README with virtual environment commands, a pinned requirements list and a five line scene.
+Begin with an isolated Python environment so pinned packages do not collide with a global install.
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+```
+
+The requirements file is a raw pip freeze with Manim 0.18.1, numpy 1.26.4, scipy 1.13.1, pycairo and a few macOS only packages. It keeps the environment stable, even if the list is not the cleanest one to hand to someone else.
+
+## Write a scene
+
+A Manim scene is a class with a `construct` method. Start with the smallest possible animation to prove the pipeline works.
 
 ```python
 from manim import Scene, Write, Text
@@ -19,18 +30,9 @@ class MyScene(Scene):
         self.play(Write(Text("Hello World!")))
 ```
 
-The setup is deliberately reproducible.
-
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -r requirements.txt
-```
-
-The requirements file is a raw pip freeze with Manim 0.18.1, numpy 1.26.4, scipy 1.13.1, pycairo and a few macOS only packages. It keeps the environment stable, even if it is not the cleanest list to hand to someone else.
-
 ## What is still missing
 
-Let's now focus on the gap between the scaffold and the presentation. There is no render command in the README, no description of the physics content and no scene beyond the placeholder. The commit history stops here. The next step is clear: turn the Hello World scene into the derivation that the presentation needs.
+Let's now focus on the gap between the scaffold and the presentation. There is no render command in the README, no description of the physics content and no scene beyond the placeholder. The next step is to turn this into the derivation the presentation needs.
 
 ## Links
 

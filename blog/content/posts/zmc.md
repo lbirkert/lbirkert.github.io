@@ -5,11 +5,29 @@ category: "Systems"
 summary: "An asynchronous Minecraft reverse proxy in Zig for several servers on one IP."
 ---
 
-Several Minecraft servers behind one IP address is a routing problem. ZMC reads the hostname from the client handshake and forwards the connection to the matching local server. It is an asynchronous reverse proxy in Zig.
+Several Minecraft servers behind one IP address is a routing problem. This guide builds a proxy that reads the hostname from the client handshake and forwards the connection to the matching local server.
 
-## 5 February 2023: the proxy in one commit
+## Parse the handshake
 
-Let's start with the initial commit. The event loop, handshake parsing, ZON config parser, build files and three example configs all land together. `handshake()` reads packet id, protocol version and hostname through `readVarInt`. Two `pipe()` calls move bytes in both directions. A zero length receive closes the connection.
+Minecraft sends the hostname in the handshake packet. Read packet id, protocol version and hostname with `readVarInt`, then look up the hostname in a config map. An optional fallback gateway catches unknown hosts instead of dropping the connection.
+
+```zig
+    const gateway = config.gateways.get(hostname) orelse
+        (config.fallback orelse return error.GatewayNotFound);
+```
+
+The config is a ZON file. Each gateway has a hostname, an upstream address and an upstream port.
+
+```zon
+    .fallback = .{
+        .address = "localhost",
+        .port = 25566,
+    },
+```
+
+## Pump bytes in both directions
+
+Once the upstream socket is open, move bytes between client and server. A zero length receive means one side closed.
 
 ```zig
 fn pipe(src: Socket, dest: Socket) !void {
@@ -21,31 +39,13 @@ fn pipe(src: Socket, dest: Socket) !void {
 }
 ```
 
-zig-network is committed as raw source in the same commit, even though a `.gitmodules` file exists. Two later commits remove it and add it back as a submodule. That is two commits to store the same dependency in a different way.
+Asynchronous I/O from zig-network lets one process handle concurrent players without a thread per connection.
 
-## 9 February: fallback and CI
+## Keep the build alive
 
-Next step is a fallback gateway for hostnames that are not in the config.
+The hard part is not the proxy logic, it is the build system. Zig's package manager changes quickly. A vendored dependency becomes a submodule, then a pinned tarball in `build.zig.zon`. API names move from `std.build.Pkg` to modules, and `install` becomes `installArtifact`. A strict port setting also matters: silently incrementing the port after a bind failure is a good way to run the proxy on the wrong port without noticing.
 
-```zig
-    const gateway = config.gateways.get(hostname) orelse
-        (config.fallback orelse return error.GatewayNotFound);
-```
-
-```zon
-    .fallback = .{
-        .address = "localhost",
-        .port = 25566,
-    },
-```
-
-The listening port becomes strict the same day. The old code silently incremented the port when binding failed, which is a good way to run a proxy on the wrong port without noticing. Nightly CI for Linux, macOS and Windows follows, then a correction of the branch trigger from `master` to `main`.
-
-## February to April: chasing the Zig build system
-
-The dependency moves from submodule to a pinned tarball in `build.zig.zon`. A cache workaround appears in CI and is reverted the same day. In March and April the code follows upstream API changes: `std.build.Pkg` goes away, then `install` becomes `installArtifact` and `run` becomes `addRunArtifact`. Most of the work is keeping a moving language and its package manager happy.
-
-The last functional commit is in April. A June commit only fixes badge and license URLs after the repository moves from KekOnTheWorld to lbirkert. The README still says to clone with `--recursive`, which no longer matches the setup. This shows how a small tool can age through its build system rather than its logic.
+Nightly CI for Linux, macOS and Windows catches those breaks early. The README still mentions cloning recursively, which no longer matches the setup, so read it with that in mind.
 
 ## Links
 

@@ -7,15 +7,11 @@ summary: "An almost infinite scroller through every Unicode code point."
 
 <img src="/blog/images/unicodeexplorer.webp" alt="UnicodeExplorer preview" />
 
-There are 65,535 Unicode code points, and most of them never get seen. UnicodeExplorer is a page that scrolls through all of them and copies a character on click. No build step, no dependency.
+There are 65,535 Unicode code points, and most of them never get seen. This guide builds a page that scrolls through all of them and copies a character on click. No build step, no dependency.
 
-## October 2022: a static one pager
+## Create cells on demand
 
-Let's start with the first commit on 31 October 2022. It adds `index.html`, `css/index.css`, `js/index.js`, a README and a license. The page is dark themed with ASCII art branding and a header linking back to the site and the source. A background commit follows the same day. After that the project mostly sleeps until 2023.
-
-## August 2023: the renderer rewrite
-
-Next step is replacing the old page grid with row based virtualization. `PAGE_SIZE`, `PAGE_COUNT` and `PAGE_WIDTH` give way to a fixed cell size. Only rows near the viewport get rendered.
+Do not render 65,535 elements at once. Use a fixed cell size and render only the rows near the viewport. Padding rows at the start and end keeps the scrollbar stable while the DOM stays small.
 
 ```js
 const CELL_WIDTH = 44;
@@ -27,7 +23,7 @@ const START_PADDING = 5;
 const END_PADDING = 5;
 ```
 
-Each cell is created on demand. A valid code point becomes a character that copies itself to the clipboard. Everything outside the range becomes an empty cell.
+Each cell is created when it is needed. A valid code point becomes a character that copies itself to the clipboard. Everything outside the range becomes an empty cell.
 
 ```js
 function createCell(pos) {
@@ -43,7 +39,11 @@ function createCell(pos) {
 }
 ```
 
-The same day the links change from KekOnTheWorld to lbirkert, the content is centered, bugs are fixed, the header blur goes away and the mobile header is repaired. On 2 August aria labels, alt text and a larger cell size follow. The last commit in August 2024 only fixes the source link. This shows how a small page can stay useful with very little upkeep.
+## Make it usable
+
+A larger cell size makes the characters easier to hit. Aria labels and alt text make the page usable with a screen reader. Center the content, remove the header blur and fix the mobile header. Those details turn a demo into something worth leaving open.
+
+This shows how far a static page can go with a small amount of JavaScript and no framework.
 
 ## Links
 

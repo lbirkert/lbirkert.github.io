@@ -5,11 +5,11 @@ category: "Game dev"
 summary: "A Bevy game jam game about brewing potions and getting employee of the month back."
 ---
 
-A failed stock trader needs a new job. The listing says laboratory assistant, the employer turns out to be an alchemist, and the work is brewing potions. The Alchemist Assistant turns that setup into a nine day Bevy Game Jam game by Faervan and Lucas Birkert. Playable builds ship at the end.
+A failed stock trader needs a new job. The listing says laboratory assistant, the employer turns out to be an alchemist, and the work is brewing potions. This guide walks through how that game loop is built in Bevy.
 
-## Day one: a scene that moves
+## Set up the engine
 
-Let's start on 1 November with Bevy 0.20, avian3d and the `bevy_new_2d` template. The first commits add models and a simple test scene to prove glTF loading works. Physics goes into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.
+Start with Bevy 0.20, avian3d and the `bevy_new_2d` template. Import models and build a small test scene to prove glTF loading works. Put physics into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.
 
 ```toml
 bevy = { version = "0.20", default-features = false, features = [
@@ -23,11 +23,11 @@ bevy = { version = "0.20", default-features = false, features = [
 ] }
 ```
 
-## Day two: picking things up
+## Build the inventory
 
-Next step is moving the scene setup into Blender and adding an inventory. Physics raycasting behaves badly, so mesh picking takes over for item pickup and placing. Merge fixes dominate this part of the log: one commit fixes mesh picking broken by merges, another fixes an item that only deletes its mesh entity.
+Move the scene setup into Blender and add an inventory. When physics raycasting behaves badly, mesh picking is a workable replacement for item pickup and placing. Watch out for merge fallout: picking can break while another change fixes an item that only deletes its mesh entity.
 
-The item state grows from a single flag into a small state machine. Each state knows which station it belongs to.
+Each item state knows which station processes it next.
 
 ```rust
 impl ItemState {
@@ -41,11 +41,11 @@ impl ItemState {
 }
 ```
 
-## Days three to five: recipes and potions
+## Add recipes
 
-Now the game layer, a main menu, a paused menu and a settings screen arrive. A simple HUD follows. Recipe generation, an interactable mortar and station processing come next. Items become washed, sliced, ground or fine ground, and stations unlock as the player earns money.
+Next step is recipe generation. Make stations interactable, animate the mortar and let items move through washed, sliced, ground and fine ground states. Unlock stations and potion types as the player earns money.
 
-The recipe text is where the loop becomes readable. The code turns the current item state into an instruction the player can follow.
+The recipe text turns the current state into an instruction the player can follow.
 
 ```rust
 fn steps_description(state: &ItemState, is_washed: bool) -> &'static str {
@@ -62,11 +62,13 @@ fn steps_description(state: &ItemState, is_washed: bool) -> &'static str {
 }
 ```
 
-During this stretch a race condition appears between labelling a potion and picking it up. The fix is explicit ordering in `potion.rs`, and the comment still warns to be careful.
+A race condition can appear between labelling a potion and picking it up. Make the ordering explicit, and leave a comment so nobody removes it later.
 
-## Days six to nine: making it feel like a game
+## Make it feel like a game
 
-On 6 November the NPC walks and speaks. A clock, a calendar, a potion report and a scoreboard arrive over the next two days, followed by a basic ending and sleeping. CI gets added, then disabled because the jam deadline is closer than the build time. On 9 November the intro scene lands, the transition into the game is cleaned up, sounds go in and a critical gameplay bug is fixed during final testing.
+Add the game layer, a main menu, a paused menu, a settings screen and a small HUD. Give the NPC a walk animation and speech text. A clock, a calendar, a potion report and a scoreboard turn the loop into a day at work. Finish with a basic ending, sleeping, an intro scene and sounds.
+
+CI is useful during development, but a jam deadline can make build time more expensive than the checks are worth. Disabling it for the final push is a tradeoff, not an oversight.
 
 ## Links
 

@@ -5,19 +5,17 @@ category: "Web app"
 summary: "An offline first app for importing PDF song sheets and transposing them."
 ---
 
-Singing a song in another key should not require printing a new sheet. OpenChord imports a PDF, reads the chords and redraws the page in a new key. Everything stays in the browser, so there is no account and no server holding the music.
+Singing a song in another key should not require printing a new sheet. This guide builds an offline first app that imports a PDF, reads the chords and redraws the page in a new key.
 
-## March 2025: the first version
+## Start with local storage
 
-Let's start on 9 March with a SvelteKit and bun app called OpenSong. Drag and drop import, a key selector, sortable lists and IndexedDB storage are in the first commit. The PDF code sits in `sheet.ts`, `patcher.ts` and `pool.ts`. The patcher header says it is for a Songselect or CCLI sheet, which tells us how specific the first version is.
+Use SvelteKit and bun. Put the imported sheets in IndexedDB so there is no account and no server holding the music. Drag and drop import, a key selector and sortable lists form the first usable version. Keep PDF parsing in its own module so it can be replaced later.
 
-The next day most of that gets thrown away. `analyze.ts` extracts text from the PDF, `chord.ts` converts chords to Nashville numbers and `patch.ts` overwrites the page with pdf-lib. A deploy workflow, a spinner and the PWA pieces follow, and the first release goes out.
+The first parser targets a specific song sheet format. That is fine for a starting point, but the next step is to extract text from the PDF and convert chords into Nashville numbers, then redraw the page with pdf-lib.
 
-## The dependency switch
+## Transpose the key
 
-On 10 March mupdf is removed as bloat and analysis moves to pdfjs-dist only. Fourteen days later that decision is reversed and mupdf comes back. The file still opens with a TODO about refactoring back to mupdf, and both parsers are imported. That is the kind of decision which only makes sense after trying real sheets.
-
-The transposition math itself is small. A helper wraps the key index, and the capo value picks the new key.
+Keep the transposition math small and separate from the UI. A helper wraps the key index, and the capo value picks the new key.
 
 ```ts
 export function modKeyIdx(keyIdx: number) {
@@ -31,21 +29,23 @@ const transposeKey = meta.capo == 0 ? meta.key :
     parseKey(capoKeys[modKeyIdx(meta.key[0] - meta.capo)])!;
 ```
 
-## Browser bugs and a new name
+## Expect parser churn
 
-Between 10 and 13 March most commits are fixes. Mobile Chrome overflows, Safari breaks the key selector, file imports fail in Chrome, and the PWA manifest has wrong icon and URL paths. A manifest gets added, icons and paths get fixed, a background blur goes away and the layout becomes responsive. One commit puts the viewport meta tag back with the note "idk", which is honest.
+A dependency decision will probably change. Remove a heavy PDF library as bloat, try a lighter one, then bring the original back once real sheets expose the gaps. Both parsers can end up in the file with a TODO about cleaning it up later. That is not failure, it is evidence that the test set grew.
 
-On 11 March the project becomes OpenChord to avoid confusion. The IndexedDB name changes from `OpenSong2` to `OpenChord`, and a one time migration goes in.
+Fix chord analysis, allow sheets that are not in Nashville format and merge words that the PDF splits apart. Hand tuned limits such as `MAX_Y_DIFF = 10` and `MAX_X_DIFF = 1` are fine as long as the debug log stays until the behavior is trusted.
+
+## Handle browsers and renames
+
+Mobile Chrome overflow, Safari select widgets, Chrome file imports and PWA manifest paths all need attention. Add the manifest, fix icons and paths, make the layout responsive and keep the viewport meta tag.
+
+A rename is never only a rename. When OpenSong becomes OpenChord, the IndexedDB name changes and a one time migration copies old data.
 
 ```ts
 const OLD_DB = 'OpenSong2';
 ```
 
-Some leftovers stay: `package.json` still says `opensong`, shared state is still `openSongState`, and a few links keep the old path. This shows that a rename is never only a rename.
-
-## Making real sheets work
-
-Later in March chord analysis is fixed, sheets outside Nashville format are allowed and words split by the PDF are merged. `_mergeClose` uses hand tuned limits, `MAX_Y_DIFF = 10` and `MAX_X_DIFF = 1`, and still has a debug log. The deploy workflow gets its last update in May 2026.
+Leftovers in `package.json`, shared state and old links are normal. Track them separately instead of blocking the release.
 
 ## Links
 

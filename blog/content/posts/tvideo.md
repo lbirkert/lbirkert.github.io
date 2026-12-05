@@ -5,23 +5,21 @@ category: "Systems"
 summary: "A video player that draws frames inside a terminal with ANSI colours."
 ---
 
-Can a terminal play a video? TVideo is a small C program that extracts frames with ffmpeg, reads the PNGs with libpng and paints them with 24 bit ANSI colour escapes. There is no GUI and no real player, just a terminal full of half blocks.
+A terminal can draw pixels if you combine 24 bit colour escapes with half block characters. TVideo uses that trick to play a video file without a GUI player.
 
-## 6 November 2021: a placeholder
+## Extract the frames
 
-Let's start with the first commit. It contains only a README with one line: `# TVideo`. Nothing else exists yet.
-
-## 7 November: everything lands at once
-
-Next step is the whole program and its build files in one commit. CMake finds libpng, globs the sources and generates `include/git.h` from `git rev-parse` and `git describe`. A Windows libpng DLL is bundled next to it. The README gains the usage line.
-
-The program checks for ffmpeg with a shell call. The test looks for exit code 32512, which is 127 shifted by eight bits, meaning the shell could not find the command.
+Let ffmpeg do the decoding. Ask it for ten frames per second in a cache directory, then read those PNG files one by one. Checking that ffmpeg exists before shelling out keeps the failure message simple.
 
 ```c
     if(system("ffmpeg -version") != 32512) {
 ```
 
-If ffmpeg is there, ten frames per second go into `.cache`. Each PNG is read with libpng, sampled every tenth row and every fifteenth pixel, and printed as a half block. The top half takes the foreground colour, the bottom half the background colour.
+The odd looking exit code is 127 shifted by eight bits, which is what the shell returns when a command is not found.
+
+## Paint a frame
+
+Read each PNG with libpng. Sample every tenth row and every fifteenth pixel, then print a half block. The top half takes the foreground colour, the bottom half the background colour.
 
 ```c
                     for (j = 0; j < height; j+=10) {
@@ -36,7 +34,7 @@ If ffmpeg is there, ten frames per second go into `.cache`. Each PNG is read wit
                     }
 ```
 
-A 100 ms sleep sets the playback rate, and the cache is deleted when the frames run out. Frame names are built by hand from `int_to_str`.
+Frame names are built by hand from `int_to_str`.
 
 ```c
 char* int_to_str(int i) {
@@ -46,9 +44,11 @@ char* int_to_str(int i) {
 }
 ```
 
-## What stays rough
+## Play and clean up
 
-There are no follow up commits. The sampling strides assume three bytes per pixel, buffers are sized with fixed estimates, Windows forces UTF-8 with `chcp 65001`, and the committed `git.h` only contains `N/A`. The program is still complete and buildable, which is enough for a small experiment with escape codes.
+A short sleep between frames sets the playback rate. When the numbered PNGs run out, the cache is deleted. On Windows the program sets the console to UTF-8 with `chcp 65001` and bundles a libpng DLL. CMake links libpng and generates a header with build information.
+
+The rough edges are part of the design: fixed sampling strides assume three bytes per pixel, buffers are sized with fixed estimates, and the generated git header only contains `N/A`. It is still a complete, buildable program and a good way to see what escape codes can do.
 
 ## Links
 

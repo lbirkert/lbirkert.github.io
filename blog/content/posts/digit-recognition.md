@@ -5,11 +5,11 @@ category: "Machine learning"
 summary: "A digit classifier trained with numpy and backpropagation, no ML framework."
 ---
 
-Backpropagation is much easier to trust after writing it once by hand. digit-recognition trains a digit classifier with only numpy and math, so every step from weight initialization to the gradient update sits in one file.
+Backpropagation is much easier to trust after writing it once by hand. This guide builds a digit classifier with only numpy and math, so every step from weight initialization to the gradient update sits in one file.
 
-## 29 June 2024: one file, one afternoon
+## Define the network
 
-Let's start with the initial commit. `main.py` loads MNIST from CSV files tracked with Git LFS, scales pixels and turns labels into one hot vectors. The network has an input layer of 28 by 28 pixels, two hidden layers of ten nodes and an output layer of ten digits.
+Load MNIST from CSV files tracked with Git LFS. Scale the pixels, turn labels into one hot vectors and build a network with 28 by 28 inputs, two hidden layers of ten nodes and an output layer of ten digits.
 
 Weight initialization follows Le Cun's scale rule.
 
@@ -24,7 +24,9 @@ def init_layer(nodes):
     structure.append(nodes)
 ```
 
-Training is stochastic. A batch is sampled, forward propagation runs, gradients are collected and one update goes in.
+## Train with stochastic updates
+
+Sample a batch, run forward propagation, collect gradients and apply one update. Hidden layers use ReLU, the output uses softmax and the loss is mean squared error.
 
 ```python
     for (x, y) in random.sample(train_v, SAMPLE_SIZE):
@@ -37,22 +39,22 @@ Training is stochastic. A batch is sampled, forward propagation runs, gradients 
         controls[i] += (LEARNING_RATE / SAMPLE_SIZE) * gradient
 ```
 
-A matplotlib window shows test images and predictions while the model learns. The README from the first commit already claims about 96% accuracy.
+A matplotlib window shows test images and predictions while the model learns. The reported accuracy lands around 96%.
 
-## What the code actually measures
+## Check what the number means
 
-Let's now focus on what the reported number really means. A problem shows up when revisiting the file. The validation set is built from the training data.
+Let's now focus on what that number actually measures. The validation set is built from the training data.
 
 ```python
 train_v = list(zip(train_x, train_y))
 test_v = list(zip(train_x, train_y))
 ```
 
-The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than softmax, while the loss is mean squared error. The committed `pyvenv.cfg` even carries an old absolute project path. None of that makes the exercise useless, but it changes how the number reads: this is a from scratch learning project, not a benchmark.
+The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than softmax, while the loss is mean squared error. The committed virtual environment config carries an old absolute path. None of that makes the exercise useless, but it changes how the number reads: this is a from scratch learning project, not a benchmark.
 
-## July 2024: the README gets all the attention
+## Finish the documentation
 
-Next step is the paperwork. The LICENSE arrives the day after the code. On 17 July six README only commits follow. The heading is renamed, separators are added, the license text moves, the copyright line changes and the sections become bullet lists. The typo "pleas" survives for a while, and the footer still says All Rights Reserved while the body says MIT. The learning is in the code from the first commit, and the documentation catches up slowly.
+Next step is the paperwork. Add the license, rename the heading, add separators, move the license text, change the copyright line and rewrite the sections as bullet lists. Small typos survive, which is normal for documentation that follows the code instead of leading it.
 
 ## Links
 

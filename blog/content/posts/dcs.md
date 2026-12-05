@@ -7,17 +7,17 @@ summary: "A school robot that carries loads alone or coupled to another unit, an
 
 <img src="/blog/images/dcs.webp" alt="DCS G0 unit seen from above" />
 
-Can a group of small robots coordinate over one radio network and carry a load together? DCS is the school project where Lucas Birkert, Tu-Phong Le and Finn Drescher work on that question. It starts as a specification and ends with one driving unit and a library the rest of the team can use.
+Can a group of small robots coordinate over one radio network and carry a load together? This guide walks through the specification, hardware, firmware and analysis behind DCS.
 
-## November 2023: writing the rules first
+## Write the rules first
 
-Let's begin with the G0 documentation from 15 November 2023. It defines the vocabulary before any code exists. A DCS unit is one robot. A group is a colony. The first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower, and logging, a hardware stop and a warning light are nice to have.
+Begin with definitions before code. A DCS unit is one robot, a group is a colony, and the first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower. Logging, a hardware stop and a warning light are nice to have.
 
-The body is round on purpose. The unit turns in place, so a round outline does not change while it rotates and the navigation sensors always face forward. The load tray stays still while the chassis turns. That detail makes coupling possible later.
+The body is round on purpose. The unit turns in place, so a round outline does not change while it rotates and the navigation sensors always face forward. The load tray stays still while the chassis turns, which is what makes coupling possible later.
 
-## February 2024: measuring motors
+## Measure the motors
 
-Next step is measurement, not a library. `kekw.ino` carries the version string `E17-02-2024`. It steps motor power from 10 to 255 and prints power and speed for each wheel. Two days later `pw_sp`, `sp_err` and `dzk` appear with matching Python plotters that read the serial stream.
+Next step is measurement, not a library. Write a sketch that steps motor power from 10 to 255 and prints power and speed for each wheel. Add separate harnesses for power versus speed, speed error and correction, with Python scripts that read the serial stream and plot it.
 
 The correction that comes out of those runs is simple. A lookup table maps a wanted speed to a PWM value for each wheel.
 
@@ -27,9 +27,9 @@ The correction that comes out of those runs is simple. A lookup table maps a wan
   navg_r_pw = copysign(navg_cf_get(&navg_r_cf, abs(navg_r)), navg_r);
 ```
 
-On 29 February everything lands as one initial commit. The library is split into `comm`, `navg`, `gyro`, `flsh` and `logg`, with `DCSG0_TURTL.h` pulling them together.
+Once the numbers make sense, split the firmware into `comm`, `navg`, `gyro`, `flsh` and `logg`, with one header pulling them together.
 
-## Navigation and tracking
+## Track position
 
 Let's now focus on position. Wheel sensors, a gyro and ultrasound sensors feed the controller. The wheel data keeps both motors at the same speed. The gyro and ultrasound readings correct the path when they disagree with the estimate.
 
@@ -42,7 +42,7 @@ flowchart LR
   N --> L[Logging]
 {{< /mermaid >}}
 
-For dead reckoning the differential drive equations are integrated. `R` is the wheel radius, `L` the distance between the wheels, and `wL` and `wR` the angular speeds.
+For dead reckoning integrate the differential drive equations. `R` is the wheel radius, `L` the distance between the wheels, and `wL` and `wR` the angular speeds.
 
 ```
 x_dot = R / 2 * (wL + wR) * cos(theta)
@@ -50,21 +50,21 @@ y_dot = R / 2 * (wL + wR) * sin(theta)
 theta_dot = R / L * (wL - wR)
 ```
 
-To check the estimate, ArUco markers go on the floor and on the vehicle. A camera records the run, and the measured path is compared with the path the software calculates.
+To check the estimate, place ArUco markers on the floor and on the vehicle. Record the run with a camera and compare the measured path with the calculated one.
 
 <img src="/blog/images/dcs-tracking.webp" alt="Camera setup with ArUco markers used to track the robot" />
 
-## Logging
+## Log what happens
 
-Every message has a scope such as `COMM` or `NAVG`, a level, a timestamp and a short description. Messages go over serial USB and into a ring buffer on an 8 MByte flash chip. Old messages make room for new ones.
+Every message has a scope such as `COMM` or `NAVG`, a level, a timestamp and a short description. Send messages over serial USB and into a ring buffer on an 8 MByte flash chip. Old messages make room for new ones.
 
 <img src="/blog/images/dcs-flash.webp" alt="Hand drawn diagram of the flash memory layout" />
 
 The drawing splits the flash into a logging section and a cache section. The cache holds data that is too large for the Arduino RAM. The flash write code still has a TODO about an underflow, which is the kind of thing that shows up after the first long run.
 
-## Where it stands
+## Where this leaves us
 
-The written paper describes one assembled and mobile unit. The radio link and full navigation sensor set still need work, and a second unit is the next step before coupling can be tested. The written paper, the analysis and the OnShape drawing are in the archive.
+One assembled unit can drive. The radio link and full navigation sensor set still need work, and a second unit is the next step before coupling can be tested.
 
 ## Links
 

@@ -27,8 +27,8 @@
       <span class="slot a">
         <span class="mask">
           <span class="logo-rect" aria-hidden="true"></span>
-          <svg viewBox="0 0 430 150" aria-hidden="true" focusable="false">
-            <text x="0" y="120" textLength="430" lengthAdjust="spacingAndGlyphs">
+          <svg viewBox="0 0 444 150" aria-hidden="true" focusable="false">
+            <text x="-14" y="120" textLength="444" lengthAdjust="spacingAndGlyphs">
               LUCAS
             </text>
           </svg>
@@ -37,8 +37,8 @@
       <span class="slot b">
         <span class="mask">
           <span class="logo-rect" aria-hidden="true"></span>
-          <svg viewBox="0 0 550 150" aria-hidden="true" focusable="false">
-            <text x="0" y="120" textLength="550" lengthAdjust="spacingAndGlyphs">
+          <svg viewBox="0 0 564 150" aria-hidden="true" focusable="false">
+            <text x="-14" y="120" textLength="564" lengthAdjust="spacingAndGlyphs">
               BIRKERT
             </text>
           </svg>
@@ -166,21 +166,19 @@
   .logo-rect {
     position: absolute;
     left: 0;
-    top: 50%;
-    transform: translateY(-50%);
+    top: 0;
     display: block;
+    height: 100%;
     background: var(--ink);
     transition: opacity 0.35s ease;
   }
 
   .slot.a .logo-rect {
     width: 28px;
-    height: 72px;
   }
 
   .slot.b .logo-rect {
     width: 62px;
-    height: 72px;
   }
 
   .hero.done .logo-rect {

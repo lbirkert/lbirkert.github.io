@@ -5,17 +5,11 @@ category: "Arduino library"
 summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 ---
 
-`delay()` freezes the whole sketch. The idea behind asyncino is to wait for half a second while the display and buttons keep working. One call in `loop()` runs every pending job.
+`delay()` freezes the whole sketch. This guide builds a tiny scheduler that lets a sketch wait without stopping the display, buttons or sensors. One call in `loop()` runs every pending job.
 
-## 30 September 2023: one big header
+## Start with the event loop
 
-Let's start with the first commit. A single 189 line `src/asyncino.h` holds `delay`, `delayMicroseconds`, `pulseIn`, `pulseInLong`, two fixed size pools and the `asyncino()` loop. Examples cover an ultrasonic sensor and a repeating interval. The library is version 0.0.1.
-
-The same day a gitignore arrives, examples get tidied and `README` becomes `README.md`. The file is deleted and re-added before it settles, then edited four more times. A version bump to 0.0.2 and an arduino-lint workflow follow, later tightened to strict compliance.
-
-## 1 October: IDs force a refactor
-
-Next step is cancellable jobs, which breaks the single header idea. The code splits into `delay.h`, `pulsein.h` and `id.h`. Every scheduled job returns an `AId`, and `clearDelay` or `clearPulseIn` can remove one before it runs.
+Keep a fixed size pool of jobs. Each job stores a timestamp and a callback. On every `asyncino()` call, walk the pool and run the jobs whose time has passed.
 
 ```c
   for (int i = 0; i < asyncino_delay_len; i++) {
@@ -31,11 +25,17 @@ Next step is cancellable jobs, which breaks the single header idea. The code spl
   }
 ```
 
-A clear example, SPDX headers and default pool size macros follow. The ID pool size changes from the sum of the pools plus one to just the sum, and the counter starts at one so zero can act as a sentinel.
+Removing the job before running the callback matters. A callback that schedules another delay will otherwise overwrite the entry it is running from.
 
-## 2 October: listening to pins
+## Add cancellable jobs
 
-The `ASYNCINO_LISTEN` feature adds `src/listen.h`, a debounce example and a loop in `asyncino()` that checks watched pins. The mode logic is small enough to read at a glance.
+Next step is returning an id from every scheduled job. With an id, `clearDelay` or `clearPulseIn` can remove a job before it runs. That pushes the single header into separate `delay.h`, `pulsein.h` and `id.h` files. Use a ring buffer for ids and start the counter at one so zero can act as a sentinel.
+
+The pool size settings live in the main header. Defaults of one keep RAM use predictable on small boards.
+
+## Listen to pins
+
+Let's now focus on pin changes. A listener stores the last pin value and compares it with the current one. The mode decides which transitions count.
 
 ```c
 bool listenShouldTrigger(int type, int last, int current) {
@@ -54,9 +54,11 @@ bool listenShouldTrigger(int type, int last, int current) {
 }
 ```
 
-The last commit fixes the debounce example. It stores the returned delay ID, because before that `clearDelay(delayId)` could never cancel anything. This shows how easy it is to miss an API detail when the example ignores a return value.
+A debounce example uses a delay job to ignore a second transition. Make sure the example stores the returned delay id, otherwise `clearDelay(delayId)` can never cancel anything. That is an easy API detail to miss.
 
-Two rough edges stay. The ID ring buffer has a modulo after an early return, so it never wraps, and the safety bounds checks are optional and off by default. With sensible pool sizes, the library still does what the examples promise.
+## What to watch
+
+Two rough edges remain. The id ring buffer has a modulo after an early return, so the read index never wraps, and the safety bounds checks are optional and off by default. With sensible pool sizes the library still does what the examples promise.
 
 ## Links
 
