@@ -30,7 +30,7 @@ The requirements file is a raw pip freeze with Manim 0.18.1, numpy 1.26.4, scipy
 
 ## What is still missing
 
-There is no render command in the README, no description of the physics content and no scene beyond the placeholder. The commit history stops here. The next step is clear: turn the Hello World scene into the derivation that the presentation needs.
+Let's now focus on the gap between the scaffold and the presentation. There is no render command in the README, no description of the physics content and no scene beyond the placeholder. The commit history stops here. The next step is clear: turn the Hello World scene into the derivation that the presentation needs.
 
 ## Links
 

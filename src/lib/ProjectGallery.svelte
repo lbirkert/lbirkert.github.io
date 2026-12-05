@@ -32,7 +32,7 @@
       <a class="entry" href={project.href}>
         <div class="top">
           <span>{String(i + 1).padStart(2, "0")}</span>
-          <span>{project.year}</span>
+          <span>{project.date.slice(0, 7)}</span>
         </div>
         {#if project.image}
           <img src={project.image} alt="Preview of {project.title}" />

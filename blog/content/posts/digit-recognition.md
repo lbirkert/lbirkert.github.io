@@ -41,7 +41,7 @@ A matplotlib window shows test images and predictions while the model learns. Th
 
 ## What the code actually measures
 
-A problem shows up when revisiting the file. The validation set is built from the training data.
+Let's now focus on what the reported number really means. A problem shows up when revisiting the file. The validation set is built from the training data.
 
 ```python
 train_v = list(zip(train_x, train_y))
@@ -52,7 +52,7 @@ The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than 
 
 ## July 2024: the README gets all the attention
 
-The LICENSE arrives the day after the code. On 17 July six README only commits follow. The heading is renamed, separators are added, the license text moves, the copyright line changes and the sections become bullet lists. The typo "pleas" survives for a while, and the footer still says All Rights Reserved while the body says MIT. The learning is in the code from the first commit, and the documentation catches up slowly.
+Next step is the paperwork. The LICENSE arrives the day after the code. On 17 July six README only commits follow. The heading is renamed, separators are added, the license text moves, the copyright line changes and the sections become bullet lists. The typo "pleas" survives for a while, and the footer still says All Rights Reserved while the body says MIT. The learning is in the code from the first commit, and the documentation catches up slowly.
 
 ## Links
 
