@@ -29,13 +29,13 @@ Removing the job before running the callback matters. A callback that schedules 
 
 ## Adding cancellable jobs
 
-Next step is returning an id from every scheduled job. With an id, `clearDelay` or `clearPulseIn` can remove a job before it runs. That pushes the single header into separate `delay.h`, `pulsein.h` and `id.h` files. Use a ring buffer for ids and start the counter at one so zero can act as a sentinel.
+Returning an id from every scheduled job comes next. With an id, `clearDelay` or `clearPulseIn` can remove a job before it runs. That pushes the single header into separate `delay.h`, `pulsein.h` and `id.h` files. A ring buffer holds ids and the counter starts at one so zero can act as a sentinel.
 
 The pool size settings live in the main header. Defaults of one keep RAM use predictable on small boards.
 
 ## Listening to pins
 
-Let's now focus on pin changes. A listener stores the last pin value and compares it with the current one. The mode decides which transitions count.
+Pin changes are the next piece. A listener stores the last pin value and compares it with the current one. The mode decides which transitions count.
 
 ```c
 bool listenShouldTrigger(int type, int last, int current) {

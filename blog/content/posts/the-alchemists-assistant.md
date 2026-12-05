@@ -11,7 +11,7 @@ A failed stock trader needs a new job. The listing says laboratory assistant, th
 
 ## Setting up the engine
 
-Start with Bevy 0.20, avian3d and the `bevy_new_2d` template. Import models and build a small test scene to prove glTF loading works. Put physics into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.
+Bevy 0.20, avian3d and the `bevy_new_2d` template form the base. Models arrive and a small test scene proves glTF loading works. Physics goes into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.
 
 ```toml
 bevy = { version = "0.20", default-features = false, features = [
@@ -45,7 +45,7 @@ impl ItemState {
 
 ## Adding recipes
 
-Next step is recipe generation. Make stations interactable, animate the mortar and let items move through washed, sliced, ground and fine ground states. Unlock stations and potion types as the player earns money.
+Recipe generation follows. Stations become interactable, the mortar animates and items move through washed, sliced, ground and fine ground states. Unlock stations and potion types as the player earns money.
 
 The recipe text turns the current state into an instruction the player can follow.
 
@@ -64,7 +64,7 @@ fn steps_description(state: &ItemState, is_washed: bool) -> &'static str {
 }
 ```
 
-A race condition can appear between labelling a potion and picking it up. Make the ordering explicit, and leave a comment so nobody removes it later.
+A race condition can appear between labelling a potion and picking it up. The ordering becomes explicit, with a comment so nobody removes it later.
 
 ## Making it feel like a game
 

@@ -11,17 +11,17 @@ A pager that anyone can trigger is useless. DMEasy is a digital alert receiver t
 
 ## Starting with the requirements
 
-Let's begin with a real DME on the table. It is robust, sealed, has four buttons, a backlit LCD and a clip. The receiver has to alert the user, check that a message is real and reject repeated messages. Resistance to jamming and decent range are nice to have.
+A real DME sits on the table first. It is robust, sealed, has four buttons, a backlit LCD and a clip. The receiver has to alert the user, check that a message is real and reject repeated messages. Resistance to jamming and decent range are nice to have.
 
 Split the work: one side handles the circuit and menu plan, the other writes the program. Get the IR sender and receiver examples running first, then build the parts list and the protocol log. That order keeps the hardware and software from blocking each other.
 
 ## Building the first prototype
 
-Next step is a breadboard prototype. The first working version sends messages, encrypts them with AES-128, protects against replay with a transaction number, drives a buzzer and LED and shows the text on an LCD. Debug on real hardware until the program runs.
+A breadboard prototype follows. The first working version sends messages, encrypts them with AES-128, protects against replay with a transaction number, drives a buzzer and LED and shows the text on an LCD. Debugging happens on real hardware until the program runs.
 
 ## Adding the security layer
 
-Let's now focus on how the packet is built. The sender uses an incrementing TAN, the message and a CRC, then encrypts the whole thing.
+The packet has a few layers. The sender uses an incrementing TAN, the message and a CRC, then encrypts the whole thing.
 
 ```cpp
 tan_counter++;
@@ -57,7 +57,7 @@ The receiver decodes edges in a `CHANGE` interrupt, which keeps the display and 
 
 ## Finishing the device
 
-Now the case. A 3D printed enclosure comes out of OnShape. Solder the daughter board, print and fit the case, assemble and test the device, then add the settings menu. It offers four warning modes: normal, incremental, harmonic and silent, plus LCD backlight on or off. Raise the maximum message length and tune the IR threshold for longer range.
+The case comes last. A 3D printed enclosure comes out of OnShape. The daughter board gets soldered, the case gets printed and fitted, and the device is assembled and tested before the settings menu goes in. It offers four warning modes: normal, incremental, harmonic and silent, plus LCD backlight on or off. The maximum message length goes up and the IR threshold gets tuned for longer range.
 
 One issue stays open in both sketches: the TAN counter lives in RAM. Power cycling the receiver resets it. More transmit power or LoRa and asymmetric keys are ideas for later.
 

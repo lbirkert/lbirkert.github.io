@@ -11,7 +11,7 @@ Can a group of small robots coordinate over one radio network and carry a load t
 
 ## Writing the rules first
 
-Begin with definitions before code. A DCS unit is one robot, a group is a colony, and the first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower. Logging, a hardware stop and a warning light are nice to have.
+Definitions come before code. A DCS unit is one robot, a group is a colony, and the first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower. Logging, a hardware stop and a warning light are nice to have.
 
 The body is round on purpose. The unit turns in place, so a round outline does not change while it rotates and the navigation sensors always face forward. The load tray stays still while the chassis turns, which is what makes coupling possible later.
 
@@ -31,7 +31,7 @@ Once the numbers make sense, split the firmware into `comm`, `navg`, `gyro`, `fl
 
 ## Tracking position
 
-Let's now focus on position. Wheel sensors, a gyro and ultrasound sensors feed the controller. The wheel data keeps both motors at the same speed. The gyro and ultrasound readings correct the path when they disagree with the estimate.
+Position is the next piece. Wheel sensors, a gyro and ultrasound sensors feed the controller. The wheel data keeps both motors at the same speed. The gyro and ultrasound readings correct the path when they disagree with the estimate.
 
 {{< mermaid >}}
 flowchart LR

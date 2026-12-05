@@ -11,19 +11,19 @@ Remote irrigation valves normally need a battery or a separate water line. A bet
 
 ## Starting with the valve behavior
 
-Let's begin with what already exists. Pressure-dependent through-flow valves open and close inside an adjustable pressure band. Example bands sit around 1.5 to 1.8, 2.0 to 2.2, 2.4 to 2.6 and 2.8 to 3.0 bar. What is missing is a pressure management system that produces those different pressures automatically.
+The starting point is what already exists. Pressure-dependent through-flow valves open and close inside an adjustable pressure band. Example bands sit around 1.5 to 1.8, 2.0 to 2.2, 2.4 to 2.6 and 2.8 to 3.0 bar. What is missing is a pressure management system that produces those different pressures automatically.
 
 The next step is a functional model. A valve opens at a threshold pressure. Opening causes a pressure drop, which can push the line below the threshold and close the valve again. That repeats, and the model calls it oscillating. Closing produces a spike the same size as the drop. Smoothing the signal gives a mean curve to work with.
 
 ## Assembling the system
 
-Now put together the parts: a build-up valve, two pressure sensors, a release valve and a control unit. The build-up valve opens in short pulses to raise pressure slowly. The sensors watch input and output pressure. The release valve drops the line pressure when a cycle ends.
+Now let's put together the parts: a build-up valve, two pressure sensors, a release valve and a control unit. The build-up valve opens in short pulses to raise pressure slowly. The sensors watch input and output pressure. The release valve drops the line pressure when a cycle ends.
 
 Four modes describe the whole behavior. Idle waits. Below 0.5 bar the system floods the line. On a timer it calibrates by releasing pressure, ramping it up and recording when valves open and close. Irrigation holds the line inside the band of the target valve.
 
 ## Detecting the valve events
 
-Let's now focus on the hard part: reading valve events out of noisy pressure data. Keep the last 200 samples in the microcontroller and split them at the centre. A least squares fit gives the average slope in each window, which is a first order Savitzky-Golay derivative. The window width is bounded by the valve pressure drop divided by the average ramp rate.
+The hard part is reading valve events out of noisy pressure data. The last 200 samples stay in the microcontroller and split at the centre. A least squares fit gives the average slope in each window, which is a first order Savitzky-Golay derivative. The window width is bounded by the valve pressure drop divided by the average ramp rate.
 
 ```python
 w = int(0.05 * fs)                     # window length from T_window <= dP/pdot
@@ -45,7 +45,7 @@ A pressure jump means a valve closed. A slope change means one starts or finishe
 
 ## Validating with a simulation
 
-Write the detector in Python with numpy and matplotlib. Simulate three valves with 0.05 bar drops and bands of 1.4 to 1.6, 1.8 to 2.4 and 2.6 to 3.0 bar. Ramp the input at 0.1 bar per second, sample at 200 Hz, and add 0.05 bar random noise plus 0.01 bar at 100 Hz.
+The detector lives in Python with numpy and matplotlib. Three valves with 0.05 bar drops and bands of 1.4 to 1.6, 1.8 to 2.4 and 2.6 to 3.0 bar run on a 0.1 bar per second ramp at 200 Hz, with 0.05 bar random noise plus 0.01 bar at 100 Hz.
 
 Run it a thousand times. The mean absolute error comes out around 0.026 bar for threshold and closing pressure and 0.003 bar for the pressure drop. In under 0.5% of runs one valve is missed, which explains the higher RMSE. Halving the noise roughly halves the error. This shows that the detector can work with imperfect measurements.
 

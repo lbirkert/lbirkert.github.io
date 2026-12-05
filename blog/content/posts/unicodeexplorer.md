@@ -11,7 +11,7 @@ There are 65,535 Unicode code points, and most of them never get seen. UnicodeEx
 
 ## Creating cells on demand
 
-Do not render 65,535 elements at once. Use a fixed cell size and render only the rows near the viewport. Padding rows at the start and end keeps the scrollbar stable while the DOM stays small.
+Rendering 65,535 elements at once would be wasteful. A fixed cell size and row-based rendering keep only the rows near the viewport in the DOM. Padding rows at the start and end keeps the scrollbar stable while the DOM stays small.
 
 ```js
 const CELL_WIDTH = 44;
@@ -41,7 +41,7 @@ function createCell(pos) {
 
 ## Making it usable
 
-A larger cell size makes the characters easier to hit. Aria labels and alt text make the page usable with a screen reader. Center the content, remove the header blur and fix the mobile header. Those details turn a demo into something worth leaving open.
+A larger cell size makes the characters easier to hit. Aria labels and alt text make the page usable with a screen reader. The content gets centered, the header blur goes away and the mobile header gets fixed. Those details turn a demo into something worth leaving open.
 
 This shows how far a static page can go with a small amount of JavaScript and no framework.
 

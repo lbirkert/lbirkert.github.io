@@ -25,11 +25,11 @@ let state = UploadState {
 };
 ```
 
-Use a connection pool from the start. Handing a single database connection around will fail as soon as two uploads overlap.
+A connection pool is there from the start. Handing a single database connection around will fail as soon as two uploads overlap.
 
 ## Building the upload lifecycle
 
-Next step is the route trio. Create a stream id, write chunks into a temporary file while SHA-1 runs, then verify the hash before moving the file and writing a database row.
+The route trio comes next. A stream id is created, chunks go into a temporary file while SHA-1 runs, and the hash is verified before the file moves and the database row is written.
 
 ```rust
 if file_hash.eq(&hash) {
@@ -51,7 +51,7 @@ The hash does real work. It validates the completed upload and becomes the stora
 
 ## Adding downloads and embeds
 
-Let's now focus on reading files back. A download route looks up the id, builds a filename from hash and extension, and returns the file as an attachment. A chunked variant uses a stream adapter that seeks to an offset and reads at most a fixed number of bytes. That is what lets a client resume or fetch a file in parts.
+Reading files back is next. A download route looks up the id, builds a filename from hash and extension, and returns the file as an attachment. A chunked variant uses a stream adapter that seeks to an offset and reads at most a fixed number of bytes. That is what lets a client resume or fetch a file in parts.
 
 ```rust
 pub fn new_chunked_read(

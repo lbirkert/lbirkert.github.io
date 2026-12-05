@@ -11,7 +11,7 @@ A whole field rarely has the same soil everywhere. Treating it as one uniform ar
 
 ## Starting with the station
 
-Let's begin with the hardware. Each station is a Wemos D1 Mini with an ESP8266 and painlessMesh for the radio. A DS18B20 in an IP68 steel housing measures temperature, and a capacitive probe measures moisture. pH and conductivity sensors cost too much for this build, so they stay out.
+Now let's put together the hardware. Each station is a Wemos D1 Mini with an ESP8266 and painlessMesh for the radio. A DS18B20 in an IP68 steel housing measures temperature, and a capacitive probe measures moisture. pH and conductivity sensors cost too much for this build, so they stay out.
 
 The physical design has three parts. The foot holds the sensors in the soil, the head holds the controller and three AA cells, and a PVC pipe connects them. The higher head improves WiFi and makes the station easier to see before a tractor reaches it.
 
@@ -21,7 +21,7 @@ In KiCad the schematic covers both slave and master, with the Wemos, DS18B20, tw
 
 ## Designing the timing model
 
-Next step is the duty cycle. The station spends most of its time in deep sleep. It wakes, reads the sensors into RTC memory, which survives sleep, and sleeps again. After a set number of readings it joins the mesh for an exchange window, sends the batch to the master and receives a new capture instruction. That instruction carries the measurement interval, the batch size, the exchange window and a timestamp.
+The duty cycle follows from the hardware. The station spends most of its time in deep sleep. It wakes, reads the sensors into RTC memory, which survives sleep, and sleeps again. After a set number of readings it joins the mesh for an exchange window, sends the batch to the master and receives a new capture instruction. That instruction carries the measurement interval, the batch size, the exchange window and a timestamp.
 
 <img src="/blog/images/ackerduino-states.webp" alt="State diagram showing capture, deep sleep and exchange modes" />
 
@@ -40,7 +40,7 @@ Every station has to wake inside the same exchange window. Subtracting the time 
 
 ## Reading the field data
 
-Let's now focus on what the measurements show. Put two stations in the field, one in full sun and one in half shade, with 30 second intervals and an exchange every 20 readings. Run for about 50 hours.
+Putting the runs together we get a clear picture. Two stations go into the field, one in full sun and one in half shade, with 30 second intervals and an exchange every 20 readings. The run lasts about 50 hours.
 
 <img src="/blog/images/ackerduino-temp.webp" alt="Temperature curves from the first field run" />
 
@@ -50,7 +50,7 @@ A run with three stations reveals the next set of problems. The master runs out 
 
 ## Budgeting the runtime
 
-Put numbers on the power budget. A CASSY unit in series with the battery pack measures about 7 mA in sleep, 25 mA while reading and 87 mA while sending. Reading takes 2 seconds and sending 15.
+The power budget comes next. A CASSY unit in series with the battery pack measures about 7 mA in sleep, 25 mA while reading and 87 mA while sending. Reading takes 2 seconds and sending 15.
 
 ```python
 Q = 87*15 + 25*40 + 7*545          # mA*s = 6120 mAs = 1.7 mAh

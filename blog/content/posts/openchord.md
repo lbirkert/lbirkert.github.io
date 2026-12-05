@@ -11,13 +11,13 @@ Singing a song in another key should not require printing a new sheet. OpenChord
 
 ## Starting with local storage
 
-Use SvelteKit and bun. Put the imported sheets in IndexedDB so there is no account and no server holding the music. Drag and drop import, a key selector and sortable lists form the first usable version. Keep PDF parsing in its own module so it can be replaced later.
+SvelteKit and bun form the base. The imported sheets go into IndexedDB so there is no account and no server holding the music. Drag and drop import, a key selector and sortable lists form the first usable version, and PDF parsing stays in its own module so it can be replaced later.
 
 The first parser targets a specific song sheet format. That is fine for a starting point, but the next step is to extract text from the PDF and convert chords into Nashville numbers, then redraw the page with pdf-lib.
 
 ## Transposing the key
 
-Keep the transposition math small and separate from the UI. A helper wraps the key index, and the capo value picks the new key.
+The transposition math stays small and separate from the UI. A helper wraps the key index, and the capo value picks the new key.
 
 ```ts
 export function modKeyIdx(keyIdx: number) {
@@ -39,7 +39,7 @@ Fix chord analysis, allow sheets that are not in Nashville format and merge word
 
 ## Handling browsers and renames
 
-Mobile Chrome overflow, Safari select widgets, Chrome file imports and PWA manifest paths all need attention. Add the manifest, fix icons and paths, make the layout responsive and keep the viewport meta tag.
+Mobile Chrome overflow, Safari select widgets, Chrome file imports and PWA manifest paths all need attention. The manifest arrives, icons and paths get fixed, the layout becomes responsive and the viewport meta tag stays in place.
 
 A rename is never only a rename. When OpenSong becomes OpenChord, the IndexedDB name changes and a one time migration copies old data.
 

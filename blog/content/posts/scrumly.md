@@ -9,15 +9,15 @@ Some teams work together without living in GitHub. Scrumly is a self hostable SC
 
 ## Defining the data first
 
-Begin with markdown specs for Comment, Login, Member, Project, Role, Team and Issue. Then initialize Prisma, give the login field a unique constraint and build the login and issue routes. Delete the template demo pages so the app has only one purpose.
+Markdown specs come first for Comment, Login, Member, Project, Role, Team and Issue. Prisma follows, the login field gets a unique constraint and the login and issue routes arrive. The template demo pages go away so the app has only one purpose.
 
 ## Adding collaboration layers
 
-Next step is making the board useful for a team. Add comments, then make reopen and close work without JavaScript. A scrum board, a markdown renderer, member invites, avatars, a random generator and a loading indicator follow. The goal is to remove the need to send an email for every small update.
+The board becomes useful for a team when comments arrive and reopen and close work without JavaScript. A scrum board, a markdown renderer, member invites, avatars, a random generator and a loading indicator follow. The goal is to remove the need to send an email for every small update.
 
 ## Rewriting the model when it strains
 
-Let's now focus on the task model. Composite keys keep tasks tied to their project.
+The task model is next. Composite keys keep tasks tied to their project.
 
 ```prisma
 model Scrum {

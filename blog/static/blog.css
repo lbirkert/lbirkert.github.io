@@ -329,13 +329,7 @@ a:hover {
 
 .prose pre code {
   background: transparent !important;
-  color: var(--ink) !important;
   padding: 0;
-}
-
-.prose pre span {
-  color: var(--ink) !important;
-  font-weight: 400 !important;
 }
 
 .prose img {

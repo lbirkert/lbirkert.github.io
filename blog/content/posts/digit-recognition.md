@@ -43,7 +43,7 @@ A matplotlib window shows test images and predictions while the model learns. Th
 
 ## Checking what the number means
 
-Let's now focus on what that number actually measures. The validation set is built from the training data.
+That number needs a closer look. The validation set is built from the training data.
 
 ```python
 train_v = list(zip(train_x, train_y))
@@ -54,7 +54,7 @@ The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than 
 
 ## Finishing the documentation
 
-Next step is the paperwork. Add the license, rename the heading, add separators, move the license text, change the copyright line and rewrite the sections as bullet lists. Small typos survive, which is normal for documentation that follows the code instead of leading it.
+The paperwork follows the code. Add the license, rename the heading, add separators, move the license text, change the copyright line and rewrite the sections as bullet lists. Small typos survive, which is normal for documentation that follows the code instead of leading it.
 
 ## Links
 
