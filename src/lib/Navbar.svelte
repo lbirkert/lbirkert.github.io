@@ -36,8 +36,12 @@
   }
 
   .brand img {
-    width: 28px;
-    height: 28px;
+    width: 24px;
+    height: 24px;
+    max-width: 24px;
+    max-height: 24px;
+    flex: 0 0 24px;
+    object-fit: contain;
     display: block;
   }
 
