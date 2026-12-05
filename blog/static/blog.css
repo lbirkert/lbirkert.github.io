@@ -323,12 +323,11 @@ a:hover {
   overflow-x: auto;
   padding: 16px;
   margin-bottom: 22px;
-  background: var(--paper) !important;
-  color: var(--ink) !important;
 }
 
 .prose pre code {
   background: transparent !important;
+  color: inherit;
   padding: 0;
 }
 

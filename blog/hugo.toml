@@ -11,4 +11,4 @@ disableKinds = ["section", "taxonomy", "taxonomyTerm"]
   unsafe = true
 
 [markup.highlight]
-  style = "github"
+  style = "monokai"
