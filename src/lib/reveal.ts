@@ -75,7 +75,7 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
         observer.disconnect();
       }
     },
-    { threshold: 0.12 }
+    { threshold: 0.75 }
   );
 
   observer.observe(node);
