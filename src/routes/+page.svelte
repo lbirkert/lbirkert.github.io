@@ -188,6 +188,10 @@
   <div class="curve" style="--curve-color: #ffff20" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
       <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
+      <path
+        class="curve-stroke"
+        d="M0 38 C 180 4 360 72 540 38 S 780 4 900 30"
+      />
     </svg>
   </div>
 
@@ -331,6 +335,13 @@
   .curve path {
     fill: var(--curve-color);
     will-change: transform;
+  }
+
+  .curve .curve-stroke {
+    fill: none;
+    stroke: var(--ink);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
   }
 
   .about,
