@@ -1,7 +1,7 @@
 <nav>
   <a class="brand" href="/" aria-label="Home">
     <img src="/brand/logo/svg/logo_mark.svg" alt="" />
-    <span>Lucas Birkert</span>
+    <span class="name">Lucas Birkert</span>
   </a>
 
   <ul>
@@ -18,7 +18,8 @@
     top: 0;
     z-index: 100;
     background: var(--nav-bg, var(--paper));
-    transition: background-color 0.3s ease;
+    color: var(--nav-fg, var(--ink));
+    transition: background-color 0.3s ease, color 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -32,15 +33,22 @@
     align-items: center;
     gap: 10px;
     border: 0;
+    font-weight: 700;
+    color: var(--nav-fg, var(--ink));
+  }
+
+  .brand .name {
     border-bottom: 1px solid transparent;
     padding-bottom: 2px;
-    font-weight: 700;
   }
 
   .brand:hover {
     background: transparent;
-    color: var(--ink);
-    border-bottom-color: var(--ink);
+    color: var(--nav-fg, var(--ink));
+  }
+
+  .brand:hover .name {
+    border-bottom-color: var(--nav-fg, var(--ink));
   }
 
   .brand img {
@@ -51,6 +59,7 @@
     flex: 0 0 24px;
     object-fit: contain;
     display: block;
+    filter: var(--logo-filter, none);
   }
 
   ul {
@@ -70,8 +79,8 @@
 
   ul a:hover {
     background: transparent;
-    color: var(--ink);
-    border-bottom-color: var(--ink);
+    color: var(--nav-fg, var(--ink));
+    border-bottom-color: var(--nav-fg, var(--ink));
   }
 
   @media (max-width: 560px) {

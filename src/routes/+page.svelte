@@ -3,19 +3,23 @@
   import ProjectGallery from "$lib/ProjectGallery.svelte";
 
   const word = "LUCAS BIRKERT";
+  const waveA =
+    "M-900 40 C -675 6 -450 74 -225 40 S 225 6 450 40 S 900 74 1125 40 S 1575 6 1800 40 L1800 80 L-900 80 Z";
+  const waveB =
+    "M-900 40 C -675 74 -450 6 -225 40 S 225 74 450 40 S 900 6 1125 40 S 1575 74 1800 40 L1800 80 L-900 80 Z";
+
   let typed = 0;
   let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
   let cursorX = 0;
   let selectionWidth = 0;
-  let titleEl: HTMLHeadingElement;
+  let typedEl: HTMLSpanElement;
+  let wavePaths: (SVGPathElement | null)[] = [];
 
   async function measure(index: number): Promise<number> {
     await tick();
-    if (!titleEl) return 0;
+    if (!typedEl) return 0;
 
-    const node = Array.from(titleEl.childNodes).find(
-      (child) => child.nodeType === 3
-    ) as Text | undefined;
+    const node = typedEl.firstChild as Text | null;
     if (!node) return 0;
 
     const range = document.createRange();
@@ -24,17 +28,28 @@
     range.collapse(true);
 
     const rect = range.getBoundingClientRect();
-    return rect.left - titleEl.getBoundingClientRect().left;
+    const bounds = typedEl.getBoundingClientRect();
+    return rect.left - bounds.left;
   }
 
   onMount(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
+    const root = document.documentElement;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    root.style.setProperty("--footer-bg", "#000");
+    root.style.setProperty("--footer-fg", "#fff");
+
     const sections = Array.from(
       document.querySelectorAll(".hero, #about, #projects, #contact")
     ) as HTMLElement[];
-    const root = document.documentElement;
 
-    root.style.setProperty("--footer-bg", "#ffff00");
+    const sectionColors: Record<string, [string, string, string]> = {
+      ".hero": ["#ffff20", "#000", "none"],
+      "#about": ["#000", "#fff", "invert(1)"],
+      "#projects": ["#fff", "#000", "none"],
+      "#contact": ["#000", "#fff", "invert(1)"]
+    };
 
     const updateNav = () => {
       const marker = 70;
@@ -42,19 +57,43 @@
         const rect = section.getBoundingClientRect();
         return rect.top <= marker && rect.bottom > marker;
       });
-      const yellow = current?.matches(".hero, #contact") ?? false;
-      root.style.setProperty("--nav-bg", yellow ? "#ffff00" : "#fff");
+      const key = current ? Object.keys(sectionColors).find((k) => current.matches(k)) : undefined;
+      const [bg, fg, filter] = key ? sectionColors[key] : ["#fff", "#000", "none"];
+      root.style.setProperty("--nav-bg", bg);
+      root.style.setProperty("--nav-fg", fg);
+      root.style.setProperty("--logo-filter", filter);
     };
 
     updateNav();
     window.addEventListener("scroll", updateNav, { passive: true });
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let frame = 0;
+    let last = 0;
+    const offsets = [0, 0];
+
+    const animateWaves = (now: number) => {
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      const t = now / 1000;
+
+      offsets[0] =
+        (offsets[0] + dt * (20 + 10 * Math.sin(t * 0.42) + 5 * Math.sin(t * 0.13))) % 450;
+      offsets[1] =
+        (offsets[1] + dt * (-13 + 7 * Math.sin(t * 0.31 + 1.1) + 4 * Math.sin(t * 0.09))) % 450;
+
+      wavePaths.forEach((path, i) => {
+        if (path) path.style.transform = `translateX(${offsets[i % 2]}px)`;
+      });
+
+      frame = requestAnimationFrame(animateWaves);
+    };
+
+    if (!reduced) frame = requestAnimationFrame(animateWaves);
 
     if (reduced) {
       typed = word.length;
       phase = "selecting";
-      measure(5).then((x) => (selectionWidth = x + 18));
+      measure(5).then((x) => (selectionWidth = x + 28));
     } else {
       measure(0).then((x) => (cursorX = x));
 
@@ -79,7 +118,7 @@
                   timers.push(
                     setTimeout(() => {
                       phase = "selecting";
-                      selectionWidth = endOfLucas + 18;
+                      selectionWidth = endOfLucas + 28;
                     }, 420)
                   );
                 }, 420)
@@ -94,9 +133,13 @@
 
     return () => {
       timers.forEach(clearTimeout);
+      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateNav);
       root.style.removeProperty("--nav-bg");
+      root.style.removeProperty("--nav-fg");
+      root.style.removeProperty("--logo-filter");
       root.style.removeProperty("--footer-bg");
+      root.style.removeProperty("--footer-fg");
     };
   });
 </script>
@@ -112,17 +155,18 @@
     <h1
       class="title"
       class:selecting={phase === "selecting"}
-      bind:this={titleEl}
       aria-label="Lucas Birkert"
       style={`--selection-width: ${selectionWidth}px;`}
     >
-      {word.slice(0, typed)}<span
+      <span class="typed" bind:this={typedEl}>{word.slice(0, typed)}</span>
+      <span
         class="cursor"
         class:blink={phase === "waiting"}
         class:hidden={phase === "selecting"}
         style={`left: ${cursorX}px;`}
         aria-hidden="true"
-      ></span><span class="selection" aria-hidden="true"></span>
+      ></span>
+      <span class="selection" aria-hidden="true"></span>
     </h1>
 
     <div class="extras" class:visible={phase === "selecting"}>
@@ -136,9 +180,10 @@
     </div>
   </header>
 
-  <div class="hero-curve" aria-hidden="true">
+  <div class="curve" style="--curve-color: #fff" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
+      <path d={waveA} bind:this={wavePaths[0]} />
+      <path d={waveB} bind:this={wavePaths[1]} />
     </svg>
   </div>
 
@@ -160,13 +205,21 @@
     </div>
   </section>
 
+  <div class="curve" style="--curve-color: #ffff20" aria-hidden="true">
+    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
+      <path d={waveA} bind:this={wavePaths[2]} />
+      <path d={waveB} bind:this={wavePaths[3]} />
+    </svg>
+  </div>
+
   <section id="projects" class="gallery">
     <ProjectGallery level={2} />
   </section>
 
-  <div class="contact-curve" aria-hidden="true">
+  <div class="curve" style="--curve-color: #000" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d="M0 80 L0 34 C 180 72 360 4 540 34 S 780 72 900 42 L900 80 Z" />
+      <path d={waveA} bind:this={wavePaths[4]} />
+      <path d={waveB} bind:this={wavePaths[5]} />
     </svg>
   </div>
 
@@ -192,17 +245,16 @@
   }
 
   .hero {
-    --content: min(900px, 92vw);
     position: relative;
     width: 100vw;
     margin-left: calc(50% - 50vw);
-    min-height: clamp(280px, 36vw, 420px);
+    min-height: clamp(300px, 42vw, 480px);
     display: flex;
     flex-direction: column;
     justify-content: flex-end;
-    padding: clamp(60px, 10vw, 120px) calc((100vw - var(--content)) / 2)
-      clamp(80px, 10vw, 130px);
-    background: #ffff00;
+    padding: clamp(60px, 10vw, 120px) calc((100vw - min(900px, 92vw)) / 2)
+      clamp(120px, 16vw, 210px);
+    background: #ffff20;
   }
 
   .title {
@@ -216,6 +268,19 @@
     font-weight: 700;
     line-height: 1;
     letter-spacing: -0.06em;
+    white-space: nowrap;
+  }
+
+  .title::before {
+    content: "LUCAS BIRKERT";
+    visibility: hidden;
+    display: block;
+  }
+
+  .typed {
+    position: absolute;
+    left: 0;
+    top: 0;
     white-space: nowrap;
   }
 
@@ -238,11 +303,11 @@
 
   .selection {
     position: absolute;
-    left: 0;
+    left: -10px;
     top: 0;
     width: 0;
     height: 100%;
-    background: #ffff00;
+    background: #ffff20;
     mix-blend-mode: difference;
     pointer-events: none;
     transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -279,48 +344,41 @@
     font-size: 13px;
   }
 
-  .hero-curve {
+  .curve {
     position: relative;
     width: 100vw;
-    height: 80px;
-    margin-top: -80px;
+    height: 90px;
+    margin-top: -90px;
     margin-left: calc(50% - 50vw);
+    overflow: hidden;
     pointer-events: none;
   }
 
-  .hero-curve svg {
+  .curve svg {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .hero-curve path {
-    fill: var(--paper);
-  }
-
-  .contact-curve {
-    position: relative;
-    width: 100vw;
-    height: 80px;
-    margin-top: -80px;
-    margin-left: calc(50% - 50vw);
-    pointer-events: none;
-  }
-
-  .contact-curve svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .contact-curve path {
-    fill: #ffff00;
+  .curve path {
+    fill: var(--curve-color);
+    will-change: transform;
   }
 
   .about,
   .gallery,
   .contact {
-    padding: 90px 0 110px;
+    padding: 110px 0 130px;
+  }
+
+  .about,
+  .contact {
+    background: #000;
+    color: #fff;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: calc((100vw - min(900px, 92vw)) / 2);
+    padding-right: calc((100vw - min(900px, 92vw)) / 2);
   }
 
   .big-head {
@@ -353,21 +411,12 @@
     width: 180px;
     height: 180px;
     object-fit: cover;
-    border: var(--line) solid var(--ink);
+    border: var(--line) solid currentColor;
   }
 
   .about-body p {
     font-size: 16px;
     line-height: 1.6;
-  }
-
-  .contact {
-    position: relative;
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    padding-left: calc((100vw - min(900px, 92vw)) / 2);
-    padding-right: calc((100vw - min(900px, 92vw)) / 2);
-    background: #ffff00;
   }
 
   .contact p {
