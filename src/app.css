@@ -1,10 +1,8 @@
 :root {
   --paper: #fff;
   --ink: #000;
-  --line: 3px;
-  --shadow: 5px 5px 0 var(--ink);
-  --sans: "Inter", Arial, Helvetica, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --line: 2px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 * {
@@ -22,7 +20,9 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -34,24 +34,23 @@ body {
 h1,
 h2,
 h3,
-h4,
-h5,
-h6 {
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+h4 {
+  font-family: var(--mono);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
 p,
 li {
-  line-height: 1.5;
+  line-height: 1.55;
 }
 
 a {
   color: inherit;
   text-decoration: none;
-  border-bottom: 2px solid currentColor;
+  border-bottom: 1px solid currentColor;
 }
 
 a:hover {
@@ -62,38 +61,29 @@ a:hover {
 .button {
   display: inline-block;
   border: var(--line) solid var(--ink);
-  box-shadow: var(--shadow);
   background: var(--paper);
   color: var(--ink);
-  padding: 0.65em 1em;
-  font-weight: 800;
-  font-size: 14px;
+  padding: 6px 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
   text-decoration: none;
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
 .button:hover {
   background: var(--ink);
   color: var(--paper);
-  transform: translate(3px, 3px);
-  box-shadow: 2px 2px 0 var(--ink);
 }
 
 .tag {
   display: inline-block;
-  border: 2px solid var(--ink);
-  padding: 3px 7px;
-  font-family: var(--mono);
+  border: var(--line) solid var(--ink);
+  padding: 1px 6px;
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-}
-
-svg {
-  display: block;
+  letter-spacing: 0.04em;
 }
 
 @media (prefers-reduced-motion) {

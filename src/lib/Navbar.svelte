@@ -1,14 +1,11 @@
 <nav>
-  <a class="brand" href="/" aria-label="Home">
-    <span class="mark">LB</span>
-    <span class="name">Lucas Birkert</span>
-  </a>
+  <a class="prompt" href="/" aria-label="Home">lucas@portfolio<span>:~$</span></a>
 
   <ul>
-    <li><a href="/#work">Work</a></li>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/contact">Contact</a></li>
-    <li><a href="https://github.com/lbirkert">GitHub</a></li>
+    <li><a href="/#work">work</a></li>
+    <li><a href="/projects">projects</a></li>
+    <li><a href="/blog/">blog</a></li>
+    <li><a href="/contact">contact</a></li>
   </ul>
 </nav>
 
@@ -22,49 +19,26 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    padding: 12px 24px;
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    border: 0;
-    font-weight: 900;
-    font-size: 16px;
-    letter-spacing: -0.03em;
-    text-transform: uppercase;
-  }
-
-  .mark {
-    display: grid;
-    place-items: center;
-    width: 38px;
-    height: 38px;
-    background: var(--ink);
-    color: var(--paper);
-    font-family: var(--mono);
+    gap: 16px;
+    padding: 10px 20px;
     font-size: 13px;
-    letter-spacing: 0;
   }
 
-  .brand:hover .mark {
-    background: var(--paper);
-    color: var(--ink);
-    outline: var(--line) solid var(--ink);
+  .prompt {
+    font-weight: 700;
+    border: 0;
+    white-space: nowrap;
+  }
+
+  .prompt span {
+    font-weight: 400;
   }
 
   ul {
     display: flex;
-    align-items: center;
-    gap: 22px;
+    gap: 16px;
     list-style: none;
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
+    text-transform: lowercase;
   }
 
   a {
@@ -72,8 +46,7 @@
   }
 
   ul a {
-    padding: 4px 0;
-    border-bottom: 2px solid transparent;
+    border-bottom: 1px solid transparent;
   }
 
   ul a:hover {
@@ -82,17 +55,15 @@
     border-bottom-color: var(--ink);
   }
 
-  @media (max-width: 620px) {
+  @media (max-width: 560px) {
     nav {
       flex-wrap: wrap;
-      padding: 12px 16px;
+      padding: 10px 14px;
     }
 
     ul {
       width: 100%;
       justify-content: space-between;
-      gap: 10px;
-      font-size: 11px;
     }
   }
 </style>

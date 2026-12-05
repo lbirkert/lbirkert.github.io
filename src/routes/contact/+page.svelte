@@ -1,28 +1,53 @@
 <svelte:head>
-  <title>Lucas Birkert / Contact</title>
+  <title>Contact / Lucas Birkert</title>
 </svelte:head>
 
-<main>
-  <h1>Contact</h1>
-  <p>Email me at <a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a>.</p>
-  <p>For code, see <a href="https://github.com/lbirkert">github.com/lbirkert</a>.</p>
+<main class="terminal">
+  <div class="bar"><span>lucas@portfolio:~</span><span>contact</span></div>
+  <div class="screen">
+    <p class="command"><span>$</span> cat contact.txt</p>
+    <h1>contact</h1>
+    <p><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
+    <p><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
+  </div>
 </main>
 
 <style>
-  main {
-    width: min(900px, 92%);
-    margin: 0 auto;
-    padding: clamp(70px, 12vw, 130px) 0;
+  .terminal {
+    border: var(--line) solid var(--ink);
+    width: min(720px, 92%);
+    margin: clamp(40px, 8vw, 90px) auto;
+  }
+
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .screen {
+    padding: 24px 26px 30px;
+  }
+
+  .command {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .command span {
+    margin-right: 6px;
   }
 
   h1 {
-    font-size: clamp(52px, 10vw, 100px);
-    margin-bottom: 28px;
+    font-size: clamp(38px, 7vw, 62px);
+    margin-bottom: 20px;
   }
 
   p {
-    max-width: 50ch;
-    font-size: 18px;
-    margin-bottom: 8px;
+    font-size: 14px;
   }
 </style>

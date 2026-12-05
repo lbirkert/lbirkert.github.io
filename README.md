@@ -2,7 +2,7 @@
 
 Portfolio and project write-ups at [lbirkert.github.io](https://lbirkert.github.io).
 
-The portfolio is a SvelteKit site built with the static adapter. The blog is a Hugo site in `blog/` and is published at `/blog/`.
+The portfolio is a SvelteKit site built with the static adapter. It has a project gallery at `/projects` driven by `src/lib/projects.ts`. The blog is a Hugo site in `blog/` and is published at `/blog/`.
 
 ## Development
 

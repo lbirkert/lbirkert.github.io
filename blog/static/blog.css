@@ -1,10 +1,8 @@
 :root {
   --paper: #fff;
   --ink: #000;
-  --line: 3px;
-  --shadow: 5px 5px 0 var(--ink);
-  --sans: "Inter", Arial, Helvetica, sans-serif;
-  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --line: 2px;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
 }
 
 * {
@@ -25,7 +23,8 @@ body {
   flex-direction: column;
   background: var(--paper);
   color: var(--ink);
-  font-family: var(--sans);
+  font-family: var(--mono);
+  font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -38,9 +37,10 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 900;
-  line-height: 0.95;
-  letter-spacing: -0.04em;
+  font-family: var(--mono);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
@@ -74,36 +74,19 @@ a:hover {
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
   border: 0;
-  font-weight: 900;
-  font-size: 16px;
-  letter-spacing: -0.03em;
-  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 13px;
 }
 
-.mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background: var(--ink);
-  color: var(--paper);
-  font-family: var(--mono);
-  font-size: 13px;
-  letter-spacing: 0;
+.brand span {
+  font-weight: 400;
 }
 
 .topbar nav {
   display: flex;
-  gap: 22px;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+  gap: 18px;
+  font-size: 13px;
 }
 
 .topbar nav a {
@@ -252,7 +235,6 @@ a:hover {
 
 .prose pre {
   border: var(--line) solid var(--ink);
-  box-shadow: var(--shadow);
   overflow-x: auto;
   padding: 16px;
   margin-bottom: 22px;
@@ -298,12 +280,13 @@ footer {
   display: flex;
   justify-content: space-between;
   gap: 16px;
-  padding: 20px 24px;
-  font-family: var(--mono);
+  padding: 14px 24px;
   font-size: 12px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+}
+
+footer nav {
+  display: flex;
+  gap: 16px;
 }
 
 @media (max-width: 620px) {

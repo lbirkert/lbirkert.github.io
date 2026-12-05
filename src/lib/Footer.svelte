@@ -1,10 +1,11 @@
 <footer>
-  <span>&copy; 2026 Lucas Birkert</span>
+  <span>© 2026 Lucas Birkert</span>
   <ul>
-    <li><a href="/blog/">Blog</a></li>
-    <li><a href="/contact">Contact</a></li>
-    <li><a href="/imprint">Imprint</a></li>
-    <li><a href="https://github.com/lbirkert">GitHub</a></li>
+    <li><a href="/projects">projects</a></li>
+    <li><a href="/blog/">blog</a></li>
+    <li><a href="/contact">contact</a></li>
+    <li><a href="/imprint">imprint</a></li>
+    <li><a href="https://github.com/lbirkert">github</a></li>
   </ul>
 </footer>
 
@@ -16,23 +17,19 @@
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    padding: 20px 24px;
-    font-family: var(--mono);
+    padding: 14px 20px;
     font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
   }
 
   ul {
     display: flex;
-    gap: 18px;
+    gap: 16px;
     list-style: none;
   }
 
   a {
     border: 0;
-    border-bottom: 2px solid transparent;
+    border-bottom: 1px solid transparent;
   }
 
   a:hover {
@@ -45,6 +42,11 @@
     footer {
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    ul {
+      flex-wrap: wrap;
+      gap: 10px;
     }
   }
 </style>
