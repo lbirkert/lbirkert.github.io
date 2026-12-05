@@ -319,10 +319,26 @@ a:hover {
 }
 
 .prose pre {
+  position: relative;
   border: var(--line) solid var(--ink);
   overflow-x: auto;
   padding: 16px;
   margin-bottom: 22px;
+}
+
+.copy-code {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  color: var(--ink);
+  padding: 2px 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
 .prose pre code {

@@ -23,5 +23,29 @@
       });
       mermaid.run();
     </script>
+    <script>
+      document.querySelectorAll(".prose pre").forEach((block) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "copy-code";
+        button.textContent = "copy";
+
+        button.addEventListener("click", async () => {
+          const code = block.querySelector("code");
+          if (!code) return;
+
+          try {
+            await navigator.clipboard.writeText(code.innerText);
+            button.textContent = "copied";
+          } catch {
+            button.textContent = "failed";
+          }
+
+          setTimeout(() => (button.textContent = "copy"), 1200);
+        });
+
+        block.appendChild(button);
+      });
+    </script>
   </body>
 </html>
