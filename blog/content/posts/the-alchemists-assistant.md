@@ -7,7 +7,7 @@ summary: "A Bevy game jam game about brewing potions and getting employee of the
 
 A failed stock trader needs a new job. The listing says laboratory assistant, the employer turns out to be an alchemist, and the work is brewing potions. The Alchemist Assistant turns that into a game loop built in Bevy.
 
-## Set up the engine
+## Setting up the engine
 
 Start with Bevy 0.20, avian3d and the `bevy_new_2d` template. Import models and build a small test scene to prove glTF loading works. Put physics into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.
 
@@ -23,7 +23,7 @@ bevy = { version = "0.20", default-features = false, features = [
 ] }
 ```
 
-## Build the inventory
+## Building the inventory
 
 Move the scene setup into Blender and add an inventory. When physics raycasting behaves badly, mesh picking is a workable replacement for item pickup and placing. Watch out for merge fallout: picking can break while another change fixes an item that only deletes its mesh entity.
 
@@ -41,7 +41,7 @@ impl ItemState {
 }
 ```
 
-## Add recipes
+## Adding recipes
 
 Next step is recipe generation. Make stations interactable, animate the mortar and let items move through washed, sliced, ground and fine ground states. Unlock stations and potion types as the player earns money.
 
@@ -64,11 +64,11 @@ fn steps_description(state: &ItemState, is_washed: bool) -> &'static str {
 
 A race condition can appear between labelling a potion and picking it up. Make the ordering explicit, and leave a comment so nobody removes it later.
 
-## Make it feel like a game
+## Making it feel like a game
 
 Add the game layer, a main menu, a paused menu, a settings screen and a small HUD. Give the NPC a walk animation and speech text. A clock, a calendar, a potion report and a scoreboard turn the loop into a day at work. Finish with a basic ending, sleeping, an intro scene and sounds.
 
-CI is useful during development, but a jam deadline can make build time more expensive than the checks are worth. Disabling it for the final push is a tradeoff, not an oversight.
+CI is useful during development, but a jam deadline can make build time more expensive than the checks are worth. Disabling it for the final push is a tradeoff made under deadline.
 
 ## Links
 

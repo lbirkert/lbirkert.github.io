@@ -9,7 +9,7 @@ A terminal can draw pixels if you combine 24 bit colour escapes with half block 
 
 <img src="/blog/images/tvideo.webp" alt="TVideo rendering a pixelated video frame in a terminal" />
 
-## Extract the frames
+## Extracting the frames
 
 Let ffmpeg do the decoding. Ask it for ten frames per second in a cache directory, then read those PNG files one by one. Checking that ffmpeg exists before shelling out keeps the failure message simple.
 
@@ -19,7 +19,7 @@ Let ffmpeg do the decoding. Ask it for ten frames per second in a cache director
 
 The odd looking exit code is 127 shifted by eight bits, which is what the shell returns when a command is not found.
 
-## Paint a frame
+## Painting a frame
 
 Read each PNG with libpng. Sample every tenth row and every fifteenth pixel, then print a half block. The top half takes the foreground colour, the bottom half the background colour.
 
@@ -46,7 +46,7 @@ char* int_to_str(int i) {
 }
 ```
 
-## Play and clean up
+## Playing and cleaning up
 
 A short sleep between frames sets the playback rate. When the numbered PNGs run out, the cache is deleted. On Windows the program sets the console to UTF-8 with `chcp 65001` and bundles a libpng DLL. CMake links libpng and generates a header with build information.
 

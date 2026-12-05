@@ -9,7 +9,7 @@ summary: "Cheap soil monitoring stations that share measurements over a mesh net
 
 A whole field rarely has the same soil everywhere. Treating it as one uniform area wastes water and hides local differences. Ackerduino is a low cost sensor network that asks what changes in the soil from one spot to another.
 
-## Start with the station
+## Starting with the station
 
 Let's begin with the hardware. Each station is a Wemos D1 Mini with an ESP8266 and painlessMesh for the radio. A DS18B20 in an IP68 steel housing measures temperature, and a capacitive probe measures moisture. pH and conductivity sensors cost too much for this build, so they stay out.
 
@@ -19,7 +19,7 @@ The physical design has three parts. The foot holds the sensors in the soil, the
 
 In KiCad the schematic covers both slave and master, with the Wemos, DS18B20, two moisture sensors, an SD card reader, a 3.3 V regulator and the battery connections. The master also takes readings. Several PCB revisions lead up to that schematic, which is normal for a board that has to survive outdoors.
 
-## Design the timing model
+## Designing the timing model
 
 Next step is the duty cycle. The station spends most of its time in deep sleep. It wakes, reads the sensors into RTC memory, which survives sleep, and sleeps again. After a set number of readings it joins the mesh for an exchange window, sends the batch to the master and receives a new capture instruction. That instruction carries the measurement interval, the batch size, the exchange window and a timestamp.
 
@@ -38,7 +38,7 @@ ESP.deepSleep(sleep_us);
 
 Every station has to wake inside the same exchange window. Subtracting the time already spent keeps them together. A station that misses the window waits for the next one, usually 10 to 20 minutes later. Adding a third station exposes a delay in the sleep request, so a five second wait goes in before the common sleep. Failed One-Wire reads get up to five retries.
 
-## Read the field data
+## Reading the field data
 
 Let's now focus on what the measurements show. Put two stations in the field, one in full sun and one in half shade, with 30 second intervals and an exchange every 20 readings. Run for about 50 hours.
 
@@ -48,7 +48,7 @@ Both curves bottom out near 05:45 at roughly 14.5 C and peak around 15:30. The s
 
 A run with three stations reveals the next set of problems. The master runs out of power after about 16 hours. A two point calibration cannot compensate for depth, air gaps and compaction. One station shows a sharp moisture drop, traced to weak batteries pulling the sensor supply below 3.3 V.
 
-## Budget the runtime
+## Budgeting the runtime
 
 Put numbers on the power budget. A CASSY unit in series with the battery pack measures about 7 mA in sleep, 25 mA while reading and 87 mA while sending. Reading takes 2 seconds and sending 15.
 

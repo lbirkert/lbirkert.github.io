@@ -9,13 +9,13 @@ Singing a song in another key should not require printing a new sheet. OpenChord
 
 <img src="/blog/images/openchord.webp" alt="OpenChord song settings with key and capo controls" />
 
-## Start with local storage
+## Starting with local storage
 
 Use SvelteKit and bun. Put the imported sheets in IndexedDB so there is no account and no server holding the music. Drag and drop import, a key selector and sortable lists form the first usable version. Keep PDF parsing in its own module so it can be replaced later.
 
 The first parser targets a specific song sheet format. That is fine for a starting point, but the next step is to extract text from the PDF and convert chords into Nashville numbers, then redraw the page with pdf-lib.
 
-## Transpose the key
+## Transposing the key
 
 Keep the transposition math small and separate from the UI. A helper wraps the key index, and the capo value picks the new key.
 
@@ -31,13 +31,13 @@ const transposeKey = meta.capo == 0 ? meta.key :
     parseKey(capoKeys[modKeyIdx(meta.key[0] - meta.capo)])!;
 ```
 
-## Expect parser churn
+## Handling parser churn
 
 A dependency decision will probably change. Remove a heavy PDF library as bloat, try a lighter one, then bring the original back once real sheets expose the gaps. Both parsers can end up in the file with a TODO about cleaning it up later. That is not failure, it is evidence that the test set grew.
 
 Fix chord analysis, allow sheets that are not in Nashville format and merge words that the PDF splits apart. Hand tuned limits such as `MAX_Y_DIFF = 10` and `MAX_X_DIFF = 1` are fine as long as the debug log stays until the behavior is trusted.
 
-## Handle browsers and renames
+## Handling browsers and renames
 
 Mobile Chrome overflow, Safari select widgets, Chrome file imports and PWA manifest paths all need attention. Add the manifest, fix icons and paths, make the layout responsive and keep the viewport meta tag.
 

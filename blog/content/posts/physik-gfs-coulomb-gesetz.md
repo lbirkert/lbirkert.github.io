@@ -7,7 +7,7 @@ summary: "A Manim starting point for a physics presentation about Coulomb's law.
 
 A physics presentation about Coulomb's law does not have to be a slide deck. Manim makes it possible to build the explanation as an animation. This repo holds the environment and a scene to start from.
 
-## Set up the environment
+## Setting up the environment
 
 Begin with an isolated Python environment so pinned packages do not collide with a global install.
 
@@ -16,9 +16,9 @@ python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
 ```
 
-The requirements file is a raw pip freeze with Manim 0.18.1, numpy 1.26.4, scipy 1.13.1, pycairo and a few macOS only packages. It keeps the environment stable, even if the list is not the cleanest one to hand to someone else.
+The requirements file is a raw pip freeze with Manim 0.18.1, numpy 1.26.4, scipy 1.13.1, pycairo and a few macOS only packages. It keeps the environment stable, even with a few platform specific packages in the list.
 
-## Write a scene
+## Writing a scene
 
 A Manim scene is a class with a `construct` method. Start with the smallest possible animation to prove the pipeline works.
 

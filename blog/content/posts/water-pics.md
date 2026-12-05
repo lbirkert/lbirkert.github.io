@@ -9,19 +9,19 @@ summary: "Controlling irrigation valves with water pressure instead of batteries
 
 Remote irrigation valves normally need a battery or a separate water line. A better question is whether the water pressure itself can carry the command, and whether a controller can replace the person who used to set each pressure by hand. Water-PICS explores that idea.
 
-## Start with the valve behavior
+## Starting with the valve behavior
 
 Let's begin with what already exists. Pressure-dependent through-flow valves open and close inside an adjustable pressure band. Example bands sit around 1.5 to 1.8, 2.0 to 2.2, 2.4 to 2.6 and 2.8 to 3.0 bar. What is missing is a pressure management system that produces those different pressures automatically.
 
 The next step is a functional model. A valve opens at a threshold pressure. Opening causes a pressure drop, which can push the line below the threshold and close the valve again. That repeats, and the model calls it oscillating. Closing produces a spike the same size as the drop. Smoothing the signal gives a mean curve to work with.
 
-## Assemble the system
+## Assembling the system
 
 Now put together the parts: a build-up valve, two pressure sensors, a release valve and a control unit. The build-up valve opens in short pulses to raise pressure slowly. The sensors watch input and output pressure. The release valve drops the line pressure when a cycle ends.
 
 Four modes describe the whole behavior. Idle waits. Below 0.5 bar the system floods the line. On a timer it calibrates by releasing pressure, ramping it up and recording when valves open and close. Irrigation holds the line inside the band of the target valve.
 
-## Detect the valve events
+## Detecting the valve events
 
 Let's now focus on the hard part: reading valve events out of noisy pressure data. Keep the last 200 samples in the microcontroller and split them at the centre. A least squares fit gives the average slope in each window, which is a first order Savitzky-Golay derivative. The window width is bounded by the valve pressure drop divided by the average ramp rate.
 
@@ -43,7 +43,7 @@ if s_r > s_l + 0.7 * pdot:
 
 A pressure jump means a valve closed. A slope change means one starts or finishes opening, and the sign of the difference separates the two. A jump also creates two slope artifacts with opposite signs, so the order of events filters them out.
 
-## Validate with a simulation
+## Validating with a simulation
 
 Write the detector in Python with numpy and matplotlib. Simulate three valves with 0.05 bar drops and bands of 1.4 to 1.6, 1.8 to 2.4 and 2.6 to 3.0 bar. Ramp the input at 0.1 bar per second, sample at 200 Hz, and add 0.05 bar random noise plus 0.01 bar at 100 Hz.
 

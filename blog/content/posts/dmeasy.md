@@ -9,17 +9,17 @@ summary: "A digital pager with encrypted infrared messages and a 3D printed case
 
 A pager that anyone can trigger is useless. DMEasy is a digital alert receiver that responds only to its own base station, so nobody can flood the person carrying it with false alarms.
 
-## Start with the requirements
+## Starting with the requirements
 
 Let's begin with a real DME on the table. It is robust, sealed, has four buttons, a backlit LCD and a clip. The receiver has to alert the user, check that a message is real and reject repeated messages. Resistance to jamming and decent range are nice to have.
 
 Split the work: one side handles the circuit and menu plan, the other writes the program. Get the IR sender and receiver examples running first, then build the parts list and the protocol log. That order keeps the hardware and software from blocking each other.
 
-## Build the first prototype
+## Building the first prototype
 
 Next step is a breadboard prototype. The first working version sends messages, encrypts them with AES-128, protects against replay with a transaction number, drives a buzzer and LED and shows the text on an LCD. Debug on real hardware until the program runs.
 
-## Add the security layer
+## Adding the security layer
 
 Let's now focus on how the packet is built. The sender uses an incrementing TAN, the message and a CRC, then encrypts the whole thing.
 
@@ -55,7 +55,7 @@ void sendManchesterBit(bool bit) {
 
 The receiver decodes edges in a `CHANGE` interrupt, which keeps the display and menu responsive while a message arrives. The AES routines start from generated code and get modified. The rest is written by hand. This shows that authentication can be added without a network stack.
 
-## Finish the device
+## Finishing the device
 
 Now the case. A 3D printed enclosure comes out of OnShape. Solder the daughter board, print and fit the case, assemble and test the device, then add the settings menu. It offers four warning modes: normal, incremental, harmonic and silent, plus LCD backlight on or off. Raise the maximum message length and tune the IR threshold for longer range.
 

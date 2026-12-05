@@ -4,11 +4,9 @@
 
   const word = "LUCAS BIRKERT";
   let typed = 0;
-  let phase: "typing" | "highlight" = "typing";
+  let phase: "waiting" | "typing" | "highlight" = "waiting";
 
-  $: lucasProgress = Math.min(typed, 5) / 5;
-  $: birkertProgress = Math.max(0, Math.min(typed - 6, 7)) / 7;
-  $: done = typed === word.length;
+  $: done = phase === "highlight";
 
   onMount(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -17,15 +15,20 @@
       return;
     }
 
-    const interval = setInterval(() => {
-      typed += 1;
-      if (typed >= word.length) {
-        clearInterval(interval);
-        setTimeout(() => (phase = "highlight"), 320);
-      }
-    }, 75);
+    let timer: ReturnType<typeof setTimeout>;
 
-    return () => clearInterval(interval);
+    const type = () => {
+      typed += 1;
+
+      if (typed < word.length) {
+        timer = setTimeout(type, 45 + Math.random() * 110);
+      } else {
+        timer = setTimeout(() => (phase = "highlight"), 420);
+      }
+    };
+
+    timer = setTimeout(type, 550);
+    return () => clearTimeout(timer);
   });
 </script>
 
@@ -36,31 +39,9 @@
 <main>
   <span id="top"></span>
 
-  <header class="hero" class:done class:highlight={phase === "highlight"}>
-    <h1
-      class="title-stage"
-      aria-label="Lucas Birkert"
-      style={`--a-progress: ${lucasProgress}; --b-progress: ${birkertProgress};`}
-    >
-      <span class="caret" aria-hidden="true"></span>
-      <span class="slot a">
-        <span class="mask">
-          <svg viewBox="0 0 444 150" aria-hidden="true" focusable="false">
-            <text x="-14" y="120" textLength="444" lengthAdjust="spacingAndGlyphs">
-              LUCAS
-            </text>
-          </svg>
-        </span>
-      </span>
-      <span class="slot b">
-        <span class="mask">
-          <svg viewBox="0 0 564 150" aria-hidden="true" focusable="false">
-            <text x="-14" y="120" textLength="564" lengthAdjust="spacingAndGlyphs">
-              BIRKERT
-            </text>
-          </svg>
-        </span>
-      </span>
+  <header class="hero" class:done>
+    <h1 class="title" class:highlight={done} aria-label="Lucas Birkert">
+      {word.slice(0, typed)}
     </h1>
 
     <div class="extras">
@@ -120,27 +101,56 @@
     background: #fff66c;
   }
 
-  .title-stage {
-    display: flex;
-    gap: 2%;
+  .title {
     position: relative;
+    isolation: isolate;
+    display: block;
     width: 100%;
     margin: 0;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: clamp(52px, 10vw, 128px);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.06em;
+    white-space: nowrap;
   }
 
-  .caret {
+  .title::after {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 0.95em;
+    margin-left: 0.06em;
+    vertical-align: -0.12em;
+    background: var(--ink);
+    animation: blink 0.8s steps(1, end) infinite;
+  }
+
+  .title.highlight {
+    color: var(--ink);
+    isolation: auto;
+  }
+
+  .title.highlight::before {
+    content: "";
     position: absolute;
     left: 0;
     top: 0;
-    width: 3px;
+    width: 38.5%;
     height: 100%;
-    background: var(--ink);
-    opacity: 0;
+    background: #fff66c;
+    mix-blend-mode: difference;
+    pointer-events: none;
   }
 
-  .highlight .caret {
-    opacity: 1;
-    animation: blink 0.9s steps(1, end) infinite;
+  .title.highlight::after {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    margin-left: 0;
+    background: #fff66c;
   }
 
   @keyframes blink {
@@ -149,66 +159,12 @@
     }
   }
 
-  .slot {
-    display: block;
-    position: relative;
-  }
-
-  .slot.a {
-    width: calc(43% * var(--a-progress));
-  }
-
-  .slot.b {
-    width: calc(55% * var(--b-progress));
-  }
-
-  .mask {
-    position: relative;
-    display: block;
-    width: 100%;
-    height: clamp(95px, 13vw, 150px);
-    overflow: hidden;
-  }
-
-  .mask svg {
-    position: absolute;
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: auto;
-    display: block;
-  }
-
-  .slot.a .mask svg {
-    width: calc(var(--content) * 0.43);
-  }
-
-  .slot.b .mask svg {
-    width: calc(var(--content) * 0.55);
-  }
-
-  .mask text {
-    font-family: var(--mono);
-    font-size: 142px;
-    font-weight: 700;
-    letter-spacing: -0.05em;
-    fill: var(--ink);
-  }
-
-  .highlight .slot.a .mask {
-    background: var(--ink);
-  }
-
-  .highlight .slot.a text {
-    fill: #fff66c;
-  }
-
   .extras {
     opacity: 0;
-    transition: opacity 0.4s ease 0.2s;
+    transition: opacity 0.4s ease;
   }
 
-  .hero.done .extras {
+  .done .extras {
     opacity: 1;
   }
 
@@ -253,7 +209,7 @@
   }
 
   @media (prefers-reduced-motion) {
-    .caret {
+    .title::after {
       animation: none;
     }
 

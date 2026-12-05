@@ -7,7 +7,7 @@ summary: "A chunked HTTP upload backend in Rust with embeds, hashing and a small
 
 Uploading a large file in one request is fragile. KekUpload Server splits an upload into chunks, hashes the result and hands back a stable file id.
 
-## Start with shared state
+## Starting with shared state
 
 Keep active uploads in a mutex protected map. Everything else is paths and a database pool.
 
@@ -27,7 +27,7 @@ let state = UploadState {
 
 Use a connection pool from the start. Handing a single database connection around will fail as soon as two uploads overlap.
 
-## Build the upload lifecycle
+## Building the upload lifecycle
 
 Next step is the route trio. Create a stream id, write chunks into a temporary file while SHA-1 runs, then verify the hash before moving the file and writing a database row.
 
@@ -49,7 +49,7 @@ if file_hash.eq(&hash) {
 
 The hash does real work. It validates the completed upload and becomes the storage name at the same time, so duplicate content collapses to one file.
 
-## Add downloads and embeds
+## Adding downloads and embeds
 
 Let's now focus on reading files back. A download route looks up the id, builds a filename from hash and extension, and returns the file as an attachment. A chunked variant uses a stream adapter that seeks to an offset and reads at most a fixed number of bytes. That is what lets a client resume or fetch a file in parts.
 

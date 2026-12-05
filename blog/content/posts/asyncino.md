@@ -7,7 +7,7 @@ summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 
 `delay()` freezes the whole sketch. The fix is a tiny scheduler that lets a sketch wait without stopping the display, buttons or sensors. One call in `loop()` runs every pending job.
 
-## Start with the event loop
+## Starting with the event loop
 
 Keep a fixed size pool of jobs. Each job stores a timestamp and a callback. On every `asyncino()` call, walk the pool and run the jobs whose time has passed.
 
@@ -27,13 +27,13 @@ Keep a fixed size pool of jobs. Each job stores a timestamp and a callback. On e
 
 Removing the job before running the callback matters. A callback that schedules another delay will otherwise overwrite the entry it is running from.
 
-## Add cancellable jobs
+## Adding cancellable jobs
 
 Next step is returning an id from every scheduled job. With an id, `clearDelay` or `clearPulseIn` can remove a job before it runs. That pushes the single header into separate `delay.h`, `pulsein.h` and `id.h` files. Use a ring buffer for ids and start the counter at one so zero can act as a sentinel.
 
 The pool size settings live in the main header. Defaults of one keep RAM use predictable on small boards.
 
-## Listen to pins
+## Listening to pins
 
 Let's now focus on pin changes. A listener stores the last pin value and compares it with the current one. The mode decides which transitions count.
 

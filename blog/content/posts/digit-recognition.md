@@ -7,7 +7,7 @@ summary: "A digit classifier trained with numpy and backpropagation, no ML frame
 
 Backpropagation is much easier to trust after writing it once by hand. digit-recognition trains a digit classifier with only numpy and math, so every step from weight initialization to the gradient update sits in one file.
 
-## Define the network
+## Defining the network
 
 Load MNIST from CSV files tracked with Git LFS. Scale the pixels, turn labels into one hot vectors and build a network with 28 by 28 inputs, two hidden layers of ten nodes and an output layer of ten digits.
 
@@ -24,7 +24,7 @@ def init_layer(nodes):
     structure.append(nodes)
 ```
 
-## Train with stochastic updates
+## Training with stochastic updates
 
 Sample a batch, run forward propagation, collect gradients and apply one update. Hidden layers use ReLU, the output uses softmax and the loss is mean squared error.
 
@@ -41,7 +41,7 @@ Sample a batch, run forward propagation, collect gradients and apply one update.
 
 A matplotlib window shows test images and predictions while the model learns. The reported accuracy lands around 96%.
 
-## Check what the number means
+## Checking what the number means
 
 Let's now focus on what that number actually measures. The validation set is built from the training data.
 
@@ -50,9 +50,9 @@ train_v = list(zip(train_x, train_y))
 test_v = list(zip(train_x, train_y))
 ```
 
-The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than softmax, while the loss is mean squared error. The committed virtual environment config carries an old absolute path. None of that makes the exercise useless, but it changes how the number reads: this is a from scratch learning project, not a benchmark.
+The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than softmax, while the loss is mean squared error. The committed virtual environment config carries an old absolute path. None of that makes the exercise useless. The number shows that the implementation works, and a proper test split is still needed before comparing it with anything.
 
-## Finish the documentation
+## Finishing the documentation
 
 Next step is the paperwork. Add the license, rename the heading, add separators, move the license text, change the copyright line and rewrite the sections as bullet lists. Small typos survive, which is normal for documentation that follows the code instead of leading it.
 

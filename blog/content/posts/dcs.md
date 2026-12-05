@@ -9,15 +9,15 @@ summary: "A school robot that carries loads alone or coupled to another unit, an
 
 Can a group of small robots coordinate over one radio network and carry a load together? DCS works through the specification, hardware, firmware and analysis around that question.
 
-## Write the rules first
+## Writing the rules first
 
 Begin with definitions before code. A DCS unit is one robot, a group is a colony, and the first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower. Logging, a hardware stop and a warning light are nice to have.
 
 The body is round on purpose. The unit turns in place, so a round outline does not change while it rotates and the navigation sensors always face forward. The load tray stays still while the chassis turns, which is what makes coupling possible later.
 
-## Measure the motors
+## Measuring the motors
 
-Next step is measurement, not a library. Write a sketch that steps motor power from 10 to 255 and prints power and speed for each wheel. Add separate harnesses for power versus speed, speed error and correction, with Python scripts that read the serial stream and plot it.
+Measurement comes first. Write a sketch that steps motor power from 10 to 255 and prints power and speed for each wheel. Add separate harnesses for power versus speed, speed error and correction, with Python scripts that read the serial stream and plot it.
 
 The correction that comes out of those runs is simple. A lookup table maps a wanted speed to a PWM value for each wheel.
 
@@ -29,7 +29,7 @@ The correction that comes out of those runs is simple. A lookup table maps a wan
 
 Once the numbers make sense, split the firmware into `comm`, `navg`, `gyro`, `flsh` and `logg`, with one header pulling them together.
 
-## Track position
+## Tracking position
 
 Let's now focus on position. Wheel sensors, a gyro and ultrasound sensors feed the controller. The wheel data keeps both motors at the same speed. The gyro and ultrasound readings correct the path when they disagree with the estimate.
 
@@ -54,7 +54,7 @@ To check the estimate, place ArUco markers on the floor and on the vehicle. Reco
 
 <img src="/blog/images/dcs-tracking.webp" alt="Camera setup with ArUco markers used to track the robot" />
 
-## Log what happens
+## Logging what happens
 
 Every message has a scope such as `COMM` or `NAVG`, a level, a timestamp and a short description. Send messages over serial USB and into a ring buffer on an 8 MByte flash chip. Old messages make room for new ones.
 
