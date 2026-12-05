@@ -58,24 +58,6 @@ a:hover {
   color: var(--paper);
 }
 
-.button {
-  display: inline-block;
-  border: var(--line) solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  padding: 6px 10px;
-  font-family: var(--mono);
-  font-size: 13px;
-  font-weight: 700;
-  text-transform: uppercase;
-  text-decoration: none;
-}
-
-.button:hover {
-  background: var(--ink);
-  color: var(--paper);
-}
-
 .tag {
   display: inline-block;
   border: var(--line) solid var(--ink);

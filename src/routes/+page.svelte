@@ -12,10 +12,10 @@
 <main>
   <header class="hero">
     <h1>Lucas Birkert</h1>
-    <div class="actions">
-      <a class="button" href="#about">about</a>
-      <a class="button" href="/projects">projects</a>
-      <a class="button" href="/blog/">blog</a>
+    <div class="socials">
+      <a href="https://github.com/lbirkert">github</a>
+      <a href="https://discord.gg/Cq2UpzeTnm">discord</a>
+      <a href="mailto:lucasbirkert@gmail.com">email</a>
     </div>
   </header>
 
@@ -58,19 +58,19 @@
 
   .hero {
     padding: clamp(70px, 12vw, 140px) 0 clamp(50px, 8vw, 90px);
-    border-bottom: var(--line) solid var(--ink);
   }
 
   h1 {
     font-size: clamp(52px, 11vw, 110px);
     letter-spacing: -0.06em;
-    margin-bottom: 22px;
+    margin-bottom: 18px;
   }
 
-  .actions {
+  .socials {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 16px;
+    font-size: 13px;
   }
 
   .about {
