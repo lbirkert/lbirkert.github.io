@@ -2,14 +2,14 @@
 title: "Scrumly"
 date: 2025-10-21
 category: "Web app"
-summary: "A small self hosted SCRUM tool for teams without a GitHub account."
+summary: "A small self hostable SCRUM board for teams without a GitHub account."
 ---
 
-Scrumly is a self hostable SCRUM board for small teams. It exists for people who work together but do not want to create accounts on a large service, or who just need one shared password for a private instance.
+I build Scrumly for people who work together but do not want accounts on a large service. It is a self hostable SCRUM board with one shared password.
 
-The stack is SvelteKit, TypeScript, SQLite and Prisma. There is a Docker path and a manual one: clone the repo, install dependencies, copy `default.env` to `.env`, run `npx prisma db push`, build, and start it with `run.sh`. A systemd unit is documented for long running installs.
+The stack is SvelteKit, TypeScript, SQLite and Prisma. For a manual install I clone the repo, install dependencies, copy `default.env` to `.env`, run `npx prisma db push`, build and start it with `run.sh`. A systemd unit is in the README for long running installs, and there is a Docker path as well.
 
-It is deliberately narrow. Single password authentication, a board, and no dependency on a third party. If your team already lives in GitHub issues, use GitHub instead.
+The scope is narrow on purpose. One password, a board and no third party dependency. If the team already lives in GitHub issues, I use GitHub instead.
 
 ## Links
 

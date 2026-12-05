@@ -2,14 +2,14 @@
 title: "UnicodeExplorer"
 date: 2023-01-01
 category: "Web toy"
-summary: "An almost infinite scroller through the Unicode spectrum."
+summary: "An almost infinite scroller through every Unicode code point."
 ---
 
 <img src="/blog/images/unicodeexplorer.webp" alt="UnicodeExplorer preview" />
 
-UnicodeExplorer is a small web page that scrolls through all 65,535 Unicode code points. It started as a way to look at characters I had never seen and turned into a simple infinite scroller.
+I want to look at characters I have never seen, so I build a page that scrolls through all 65,535 Unicode code points. UnicodeExplorer turns that into an almost infinite scroller.
 
-It is plain HTML, CSS and JavaScript, hosted on my site, and licensed under MIT. No build step and no dependencies.
+It is plain HTML, CSS and JavaScript, hosted on my site and licensed under MIT. There is no build step and no dependency.
 
 ## Links
 

@@ -5,32 +5,32 @@ category: "IoT"
 summary: "Cheap soil monitoring stations that share measurements over a mesh network."
 ---
 
-Ackerduino is an IoT measurement system for soil and climate data. It came out of the Schüler-Ingenieur-Akademie 2025 and is meant to make local differences in a field visible over time.
+<img src="/blog/images/ackerduino.png" alt="Ackerduino station renders" />
 
-<img src="/blog/images/ackerduino.webp" alt="Ackerduino station renders" />
+I begin with a field and a question: what changes in the soil from one spot to another? Ackerduino is a low cost measurement system that answers it. It comes out of the Schüler-Ingenieur-Akademie 2025.
 
-## Hardware
+## The hardware
 
-Each station is a Wemos D1 Mini with an ESP8266. The sensors are a DS18B20 temperature sensor in an IP68 stainless steel housing and a capacitive soil moisture sensor. Capacitive sensing avoids the corrosion problems of resistive probes. I skipped pH and conductivity sensors because they were too expensive for this build.
+Each station is a Wemos D1 Mini with an ESP8266. I use a DS18B20 temperature sensor in an IP68 steel housing and a capacitive moisture sensor. The capacitive probe avoids the corrosion I get with resistive ones. I leave out pH and conductivity sensors because they cost too much for this build.
 
-A station has three physical parts. The foot holds the sensors in the soil, the head holds the controller and three AA batteries, and a piece of PVC pipe connects them. Keeping the head above the crop improves the WiFi link and makes the station easier to see before a tractor runs over it.
+A station has three parts. The foot holds the sensors in the soil. The head holds the controller and three AA batteries. A PVC pipe connects them. Keeping the head above the crop improves the WiFi link and makes the station easier to see before a tractor reaches it.
 
-## Communication and timing
+## Timing and mesh
 
-Stations use painlessMesh. Messages hop from node to node until they reach the master, which stores everything on an SD card. One of the nodes is also a sensor.
+I use painlessMesh. Messages hop from node to node until they reach the master, which stores everything on an SD card. One of the nodes also takes readings.
 
-The power budget drives the whole firmware. A station sleeps most of the time in deep sleep, wakes to take a reading, writes it to RTC memory, and goes back to sleep. After a set number of readings it joins the mesh for an exchange window, sends the batch to the master and receives a new capture instruction. That instruction carries the measurement interval, the number of readings per batch, the exchange window and a timestamp, so timing can be changed centrally.
+The firmware follows a strict cycle because power is limited. A station sleeps in deep sleep, wakes to read the sensors, writes the values to RTC memory and sleeps again. After a set number of readings it joins the mesh for an exchange window, sends the batch and receives a new capture instruction. That instruction carries the measurement interval, the batch size, the exchange window and a timestamp, so I can change timing from the master.
 
-All stations have to wake within the same exchange window. Sleep time is corrected by subtracting the time spent measuring. A station that misses the window waits for the next one, usually 10 to 20 minutes later.
+Every station has to wake inside the same exchange window. I subtract the time spent measuring from the planned sleep time. A station that misses the window waits for the next one, usually 10 to 20 minutes later.
 
-## Field tests
+## Field runs
 
-The first run lasted about 50 hours with two stations, one in full sun and one in half shade, measuring every 30 seconds and exchanging every 20 readings. Both temperature curves bottomed out around 05:45 at roughly 14.5 C and peaked around 15:30. The sunny station reached 27.5 C, the shaded one 23 C. The gap closes overnight, which is what you would expect.
+My first run lasts about 50 hours with two stations, one in full sun and one in half shade, measuring every 30 seconds and exchanging every 20 readings. Both temperature curves bottom out around 05:45 at roughly 14.5 C and peak around 15:30. The sunny station reaches 27.5 C, the shaded one 23 C. Overnight the gap closes.
 
-The moisture sensors were not calibrated in that run, so their voltages are not comparable between stations. The trend still lines up with temperature: warmer soil means less water. A second run with three stations got about 16 hours before the master ran out of power. We tried a two point calibration but learned that sensor depth, air gaps and soil compaction matter more than the calibration values.
+The moisture sensors are not calibrated, so I do not compare absolute values between stations. The trend still lines up with temperature: warmer soil means less water. A second run with three stations reaches about 16 hours before the master runs out of power. I try a two point calibration there and learn that depth, air gaps and soil compaction matter more than the calibration constants.
 
 ## Runtime
 
-I measured current with a CASSY unit in series with the battery pack. Deep sleep drew about 7 mA, reading the sensors about 25 mA and sending data about 87 mA. A reading took 2 seconds and an exchange about 15 seconds. With three AA cells at 1900 mAh, one 20 measurement period uses about 1.7 mAh, which works out to roughly 186 hours, or 7.8 days.
+I measure current with a CASSY unit in series with the battery pack. Deep sleep draws about 7 mA, reading the sensors about 25 mA and sending data about 87 mA. A reading takes 2 seconds and an exchange about 15 seconds. With three AA cells at 1900 mAh, one period of 20 measurements uses about 1.7 mAh, which gives roughly 186 hours or 7.8 days.
 
-That is fine for a prototype and too short for long term field data. The next version should drop development boards, switch the sensors off outside of measurements, add a solar cell, increase the measurement interval and use a custom PCB with protected cables.
+That is fine for a prototype. For long term field data I need a custom board, switched off sensors, a solar cell and longer intervals.

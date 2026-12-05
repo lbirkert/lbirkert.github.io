@@ -156,8 +156,10 @@ a:hover {
 }
 
 .meta span {
-  border: 2px solid var(--ink);
-  padding: 2px 7px;
+  border: 1px solid var(--ink);
+  padding: 1px 5px;
+  font-size: 10px;
+  line-height: 1.2;
 }
 
 .posts h2 {
@@ -247,12 +249,19 @@ a:hover {
   overflow-x: auto;
   padding: 16px;
   margin-bottom: 22px;
+  background: var(--paper) !important;
+  color: var(--ink) !important;
 }
 
 .prose pre code {
-  background: transparent;
-  color: var(--ink);
+  background: transparent !important;
+  color: var(--ink) !important;
   padding: 0;
+}
+
+.prose pre span {
+  color: var(--ink) !important;
+  font-weight: 400 !important;
 }
 
 .prose img {
@@ -262,6 +271,18 @@ a:hover {
   border: var(--line) solid var(--ink);
   filter: grayscale(1) contrast(1.15);
   margin: 28px 0;
+}
+
+.mermaid {
+  border: var(--line) solid var(--ink);
+  padding: 14px;
+  overflow-x: auto;
+  margin: 28px 0;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
 }
 
 .prose table {

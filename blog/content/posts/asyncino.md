@@ -5,11 +5,28 @@ category: "Arduino library"
 summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 ---
 
-`delay()` stops everything on an Arduino. asyncino gives you asynchronous versions, so a sketch can wait for half a second without freezing the rest of the program. Call `asyncino()` once in `loop()` and the library runs the pending jobs.
+I write asyncino because `delay()` stops everything on an Arduino. With this library a sketch can wait without freezing the rest of the program. I call `asyncino()` once in `loop()` and it runs the pending jobs.
 
-Features are enabled with defines. `ASYNCINO_DELAY` adds `delay(callback, ms)` and `delayMicroseconds(callback, us)`. `ASYNCINO_PULSEIN` adds callback based `pulseIn` and `pulseInLong`. `ASYNCINO_LISTEN` watches a pin for LOW, HIGH, falling, rising or any change. `ASYNCINO_ID` gives each scheduled job an id so it can be cancelled with `clearDelay` or `clearPulseIn`.
+Features are enabled with defines. `ASYNCINO_DELAY` adds callback based `delay` and `delayMicroseconds`. `ASYNCINO_PULSEIN` adds asynchronous `pulseIn` and `pulseInLong`. `ASYNCINO_LISTEN` watches a pin for LOW, HIGH, falling, rising or any change. `ASYNCINO_ID` gives each job an id so I can cancel it with `clearDelay` or `clearPulseIn`.
 
-Each feature has its own pool size setting, defaulting to one concurrent job. That keeps RAM use predictable on small boards. The README has examples for every feature, and there is a release plus a lint workflow.
+A delay looks like this:
+
+```cpp
+#define ASYNCINO_DELAY
+#include "asyncino.h"
+
+void setup() {
+  delay([]() {
+    Serial.println("1s later");
+  }, 1000);
+}
+
+void loop() {
+  asyncino();
+}
+```
+
+Each feature has its own pool size setting, defaulting to one concurrent job. That keeps RAM use predictable on small boards. The README has examples for every feature, and a lint workflow checks the library.
 
 ## Links
 

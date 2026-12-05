@@ -1,8 +1,5 @@
 <script lang="ts">
-  import Project from "$lib/Project.svelte";
-  import { projects } from "$lib/projects";
-
-  $: featured = projects.filter((project) => project.featured);
+  import ProjectGallery from "$lib/ProjectGallery.svelte";
 </script>
 
 <svelte:head>
@@ -10,6 +7,8 @@
 </svelte:head>
 
 <main>
+  <span id="top"></span>
+
   <header class="hero">
     <h1>Lucas Birkert</h1>
     <div class="socials">
@@ -29,31 +28,27 @@
     </p>
   </section>
 
-  <section id="work">
+  <section class="gallery">
+    <ProjectGallery level={2} />
+  </section>
+
+  <section id="contact" class="contact">
     <div class="section-head">
-      <h2>work</h2>
-      <span>{featured.length} entries</span>
+      <h2>contact</h2>
     </div>
-    <div class="rows">
-      {#each featured as project, i}
-        <Project
-          index={String(i + 1).padStart(2, "0")}
-          title={project.title}
-          year={project.year}
-          category={project.category}
-          summary={project.summary}
-          href={project.href}
-        />
-      {/each}
-    </div>
-    <a class="more" href="/projects">full project gallery</a>
+    <p><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
+    <p><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
   </section>
 </main>
 
 <style>
   main {
-    width: min(980px, 92%);
+    width: min(1100px, 92%);
     margin: 0 auto;
+  }
+
+  #top {
+    display: block;
   }
 
   .hero {
@@ -73,18 +68,14 @@
     font-size: 13px;
   }
 
-  .about {
+  .about,
+  .gallery,
+  .contact {
     padding: 54px 0 60px;
   }
 
-  .about p {
-    max-width: 60ch;
-    margin-top: 18px;
-    font-size: 15px;
-  }
-
-  section#work {
-    padding-bottom: 80px;
+  .contact {
+    padding-bottom: 90px;
   }
 
   .section-head {
@@ -93,21 +84,15 @@
     align-items: baseline;
     border-bottom: var(--line) solid var(--ink);
     padding-bottom: 6px;
+    margin-bottom: 18px;
   }
 
   .section-head h2 {
     font-size: 26px;
   }
 
-  .section-head span {
-    font-size: 12px;
-  }
-
-  .more {
-    display: inline-block;
-    margin-top: 24px;
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
+  .contact p {
+    font-size: 14px;
+    margin-bottom: 6px;
   }
 </style>

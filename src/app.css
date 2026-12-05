@@ -60,9 +60,10 @@ a:hover {
 
 .tag {
   display: inline-block;
-  border: var(--line) solid var(--ink);
-  padding: 1px 6px;
-  font-size: 11px;
+  border: 1px solid var(--ink);
+  padding: 1px 5px;
+  font-size: 10px;
+  line-height: 1.2;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;

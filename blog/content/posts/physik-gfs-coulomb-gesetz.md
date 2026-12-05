@@ -2,14 +2,14 @@
 title: "Physik GFS: Coulomb Gesetz"
 date: 2024-01-01
 category: "School project"
-summary: "A Manim project for the physics class presentation on Coulomb's law."
+summary: "A Manim starting point for a physics presentation about Coulomb's law."
 ---
 
-This is the repository for a physics class presentation on Coulomb's law. The idea was to build the explanation as an animation instead of a slide deck, using Manim.
+This repo holds my starting point for a physics class presentation on Coulomb's law. I want to build the explanation as an animation instead of a slide deck, so I use Manim.
 
-The code in the repo is still at the skeleton stage. `src/main.py` defines a single scene that writes "Hello World!" and the pinned requirements install Manim 0.18.1 along with numpy, matplotlib and the rest of its dependencies. The README recommends a virtual environment so the pinned packages do not collide with a global Python install.
+The code is still a skeleton. `src/main.py` defines one scene that writes "Hello World!", and the pinned requirements install Manim 0.18.1 with numpy, matplotlib and the rest of its dependencies. The README recommends a virtual environment so those versions do not collide with a global Python install.
 
-I am keeping it here as a starting point. The animation itself is the part I still want to write.
+The animation itself is the part I still write.
 
 ## Links
 

@@ -9,3 +9,6 @@ disableKinds = ["section", "taxonomy", "taxonomyTerm"]
 
 [markup.goldmark.renderer]
   unsafe = true
+
+[markup.highlight]
+  style = "plain"
