@@ -41,7 +41,7 @@ export function typeReveal(node: HTMLElement, params: RevealParams) {
         itemObserver.unobserve(entry.target);
       });
     },
-    { threshold: 0.2 }
+    { threshold: 0 }
   );
 
   items.forEach((item) => itemObserver.observe(item));
