@@ -223,7 +223,6 @@ a:hover {
 .prose p,
 .prose ul,
 .prose ol {
-  max-width: 68ch;
   margin-bottom: 18px;
 }
 
