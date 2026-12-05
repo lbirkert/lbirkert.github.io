@@ -34,7 +34,6 @@ export const projects: Project[] = [
     category: "Web app",
     summary: "An offline first app for importing PDF song sheets and transposing them.",
     href: "/blog/posts/openchord/",
-    featured: true
 
   },
   {
@@ -93,7 +92,6 @@ export const projects: Project[] = [
     category: "Arduino library",
     summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches.",
     href: "/blog/posts/asyncino/",
-    featured: true
 
   },
   {
@@ -102,7 +100,6 @@ export const projects: Project[] = [
     category: "Systems",
     summary: "An asynchronous Minecraft reverse proxy in Zig for several servers on one IP.",
     href: "/blog/posts/zmc/",
-    featured: true
 
   },
   {
@@ -111,7 +108,6 @@ export const projects: Project[] = [
     category: "Systems",
     summary: "A video player that draws frames inside a terminal with ANSI colours.",
     href: "/blog/posts/tvideo/",
-    featured: true
 
   },
   {
@@ -121,7 +117,6 @@ export const projects: Project[] = [
     summary: "An almost infinite scroller through every Unicode code point.",
     href: "/blog/posts/unicodeexplorer/",
     image: "/images/unicodeexplorer.webp",
-    featured: true
 
   },
   {

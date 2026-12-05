@@ -3,17 +3,12 @@
   import ProjectGallery from "$lib/ProjectGallery.svelte";
 
   const word = "LUCAS BIRKERT";
-  const waveA =
-    "M-900 40 C -675 6 -450 74 -225 40 S 225 6 450 40 S 900 74 1125 40 S 1575 6 1800 40 L1800 80 L-900 80 Z";
-  const waveB =
-    "M-900 40 C -675 74 -450 6 -225 40 S 225 74 450 40 S 900 6 1125 40 S 1575 74 1800 40 L1800 80 L-900 80 Z";
 
   let typed = 0;
   let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
   let cursorX = 0;
   let selectionWidth = 0;
   let typedEl: HTMLSpanElement;
-  let wavePaths: (SVGPathElement | null)[] = [];
 
   async function measure(index: number): Promise<number> {
     await tick();
@@ -37,8 +32,8 @@
     const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    root.style.setProperty("--footer-bg", "#000");
-    root.style.setProperty("--footer-fg", "#fff");
+    root.style.setProperty("--footer-bg", "#ffff20");
+    root.style.setProperty("--footer-fg", "#000");
 
     const sections = Array.from(
       document.querySelectorAll(".hero, #about, #projects, #contact")
@@ -48,7 +43,7 @@
       ".hero": ["#ffff20", "#000", "none"],
       "#about": ["#000", "#fff", "invert(1)"],
       "#projects": ["#fff", "#000", "none"],
-      "#contact": ["#000", "#fff", "invert(1)"]
+      "#contact": ["#ffff20", "#000", "none"]
     };
 
     const updateNav = () => {
@@ -66,29 +61,6 @@
 
     updateNav();
     window.addEventListener("scroll", updateNav, { passive: true });
-
-    let frame = 0;
-    let last = 0;
-    const offsets = [0, 0];
-
-    const animateWaves = (now: number) => {
-      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
-      last = now;
-      const t = now / 1000;
-
-      offsets[0] =
-        (offsets[0] + dt * (20 + 10 * Math.sin(t * 0.42) + 5 * Math.sin(t * 0.13))) % 450;
-      offsets[1] =
-        (offsets[1] + dt * (-13 + 7 * Math.sin(t * 0.31 + 1.1) + 4 * Math.sin(t * 0.09))) % 450;
-
-      wavePaths.forEach((path, i) => {
-        if (path) path.style.transform = `translateX(${offsets[i % 2]}px)`;
-      });
-
-      frame = requestAnimationFrame(animateWaves);
-    };
-
-    if (!reduced) frame = requestAnimationFrame(animateWaves);
 
     if (reduced) {
       typed = word.length;
@@ -133,7 +105,6 @@
 
     return () => {
       timers.forEach(clearTimeout);
-      cancelAnimationFrame(frame);
       window.removeEventListener("scroll", updateNav);
       root.style.removeProperty("--nav-bg");
       root.style.removeProperty("--nav-fg");
@@ -180,10 +151,9 @@
     </div>
   </header>
 
-  <div class="curve" style="--curve-color: #fff" aria-hidden="true">
+  <div class="curve" style="--curve-color: #000" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d={waveA} bind:this={wavePaths[0]} />
-      <path d={waveB} bind:this={wavePaths[1]} />
+      <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
     </svg>
   </div>
 
@@ -205,10 +175,9 @@
     </div>
   </section>
 
-  <div class="curve" style="--curve-color: #ffff20" aria-hidden="true">
+  <div class="curve" style="--curve-color: #fff" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d={waveA} bind:this={wavePaths[2]} />
-      <path d={waveB} bind:this={wavePaths[3]} />
+      <path d="M0 80 L0 34 C 180 72 360 4 540 34 S 780 72 900 42 L900 80 Z" />
     </svg>
   </div>
 
@@ -216,10 +185,9 @@
     <ProjectGallery level={2} />
   </section>
 
-  <div class="curve" style="--curve-color: #000" aria-hidden="true">
+  <div class="curve" style="--curve-color: #fff" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d={waveA} bind:this={wavePaths[4]} />
-      <path d={waveB} bind:this={wavePaths[5]} />
+      <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
     </svg>
   </div>
 
@@ -373,12 +341,20 @@
 
   .about,
   .contact {
-    background: #000;
-    color: #fff;
     width: 100vw;
     margin-left: calc(50% - 50vw);
     padding-left: calc((100vw - min(900px, 92vw)) / 2);
     padding-right: calc((100vw - min(900px, 92vw)) / 2);
+  }
+
+  .about {
+    background: #000;
+    color: #fff;
+  }
+
+  .contact {
+    background: #ffff20;
+    color: var(--ink);
   }
 
   .big-head {
