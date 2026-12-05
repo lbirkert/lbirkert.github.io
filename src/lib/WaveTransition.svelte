@@ -128,7 +128,7 @@
     width: 100%;
     overflow: hidden;
     pointer-events: none;
-    transform: translateY(-2px);
+    transform: translateY(2px);
   }
 
   .wave.full-bleed {
