@@ -4,19 +4,19 @@
 
   const word = "LUCAS BIRKERT";
   let typed = 0;
-  let phase: "waiting" | "typing" | "moving" | "selecting" = "waiting";
+  let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
   let cursorX = 0;
   let selectionWidth = 0;
   let titleEl: HTMLHeadingElement;
 
-  async function measure(index: number) {
+  async function measure(index: number): Promise<number> {
     await tick();
-    if (!titleEl) return;
+    if (!titleEl) return 0;
 
     const node = Array.from(titleEl.childNodes).find(
-      (child) => child.nodeType === 3 && child.textContent?.trim()
+      (child) => child.nodeType === 3
     ) as Text | undefined;
-    if (!node) return;
+    if (!node) return 0;
 
     const range = document.createRange();
     const position = Math.min(index, node.textContent?.length ?? 0);
@@ -24,7 +24,7 @@
     range.collapse(true);
 
     const rect = range.getBoundingClientRect();
-    cursorX = rect.left - titleEl.getBoundingClientRect().left;
+    return rect.left - titleEl.getBoundingClientRect().left;
   }
 
   onMount(() => {
@@ -54,25 +54,34 @@
     if (reduced) {
       typed = word.length;
       phase = "selecting";
-      measure(5).then(() => (selectionWidth = cursorX + 18));
+      measure(5).then((x) => (selectionWidth = x + 18));
     } else {
-      measure(0);
+      measure(0).then((x) => (cursorX = x));
 
       const type = async () => {
         typed += 1;
-        await measure(typed);
+        cursorX = await measure(typed);
 
         if (typed < word.length) {
           timers.push(setTimeout(type, 45 + Math.random() * 110));
         } else {
           timers.push(
             setTimeout(async () => {
-              phase = "moving";
-              await measure(5);
+              phase = "back1";
+              cursorX = await measure(6);
+
               timers.push(
-                setTimeout(() => {
-                  phase = "selecting";
-                  selectionWidth = cursorX + 18;
+                setTimeout(async () => {
+                  phase = "back2";
+                  cursorX = await measure(0);
+                  const endOfLucas = await measure(5);
+
+                  timers.push(
+                    setTimeout(() => {
+                      phase = "selecting";
+                      selectionWidth = endOfLucas + 18;
+                    }, 420)
+                  );
                 }, 420)
               );
             }, 280)
@@ -109,7 +118,7 @@
     >
       {word.slice(0, typed)}<span
         class="cursor"
-        class:blink={phase === "waiting" || phase === "moving"}
+        class:blink={phase === "waiting"}
         class:hidden={phase === "selecting"}
         style={`left: ${cursorX}px;`}
         aria-hidden="true"
@@ -192,7 +201,7 @@
     flex-direction: column;
     justify-content: flex-end;
     padding: clamp(60px, 10vw, 120px) calc((100vw - var(--content)) / 2)
-      clamp(40px, 6vw, 70px);
+      clamp(80px, 10vw, 130px);
     background: #ffff00;
   }
 
@@ -345,7 +354,6 @@
     height: 180px;
     object-fit: cover;
     border: var(--line) solid var(--ink);
-    filter: grayscale(1) contrast(1.1);
   }
 
   .about-body p {

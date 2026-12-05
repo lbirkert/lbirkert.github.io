@@ -32,7 +32,15 @@
     align-items: center;
     gap: 10px;
     border: 0;
+    border-bottom: 1px solid transparent;
+    padding-bottom: 2px;
     font-weight: 700;
+  }
+
+  .brand:hover {
+    background: transparent;
+    color: var(--ink);
+    border-bottom-color: var(--ink);
   }
 
   .brand img {
