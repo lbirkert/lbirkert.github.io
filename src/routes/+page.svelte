@@ -10,7 +10,7 @@
       return;
     }
 
-    const timer = setTimeout(() => (intro = false), 850);
+    const timer = setTimeout(() => (intro = false), 60);
     return () => clearTimeout(timer);
   });
 </script>
@@ -22,20 +22,32 @@
 <main>
   <span id="top"></span>
 
-  <header class="hero" class:intro>
-    <div class="mark" aria-hidden="true">
-      <span></span>
-      <span></span>
-    </div>
+  <header class="hero" class:done={!intro}>
+    <img
+      class="intro-logo"
+      src="/brand/logo/svg/logo_intro.svg"
+      alt=""
+      aria-hidden="true"
+    />
 
-    <div class="content">
-      <h1 class="title-wrap" class:show={!intro} aria-label="Lucas Birkert">
-        <svg viewBox="0 0 1000 150" aria-hidden="true" focusable="false">
-          <text x="0" y="120" textLength="1000" lengthAdjust="spacingAndGlyphs">
-            LUCAS BIRKERT
+    <h1 class="title-row" aria-label="Lucas Birkert">
+      <span class="word lucas">
+        <svg viewBox="0 0 420 150" aria-hidden="true" focusable="false">
+          <text x="0" y="120" textLength="420" lengthAdjust="spacingAndGlyphs">
+            LUCAS
           </text>
         </svg>
-      </h1>
+      </span>
+      <span class="word birkert">
+        <svg viewBox="0 0 480 150" aria-hidden="true" focusable="false">
+          <text x="0" y="120" textLength="480" lengthAdjust="spacingAndGlyphs">
+            BIRKERT
+          </text>
+        </svg>
+      </span>
+    </h1>
+
+    <div class="extras">
       <p class="tagline">Design Good Software Solutions</p>
       <div class="socials">
         <a href="https://github.com/lbirkert">github</a>
@@ -55,7 +67,7 @@
     </p>
   </section>
 
-  <section class="gallery">
+  <section id="projects" class="gallery">
     <ProjectGallery level={2} />
   </section>
 
@@ -70,7 +82,7 @@
 
 <style>
   main {
-    width: min(980px, 92%);
+    width: min(900px, 92%);
     margin: 0 auto;
   }
 
@@ -82,87 +94,70 @@
     position: relative;
     min-height: clamp(280px, 36vw, 420px);
     display: flex;
-    align-items: flex-end;
+    flex-direction: column;
+    justify-content: flex-end;
     padding: clamp(60px, 10vw, 120px) 0 clamp(40px, 6vw, 70px);
   }
 
-  .mark {
+  .intro-logo {
     position: absolute;
-    inset: 0;
+    left: 50%;
+    top: 45%;
+    width: clamp(110px, 22vw, 190px);
+    height: auto;
+    transform: translate(-50%, -50%);
+    transition: opacity 0.35s ease 0.1s;
+  }
+
+  .hero.done .intro-logo {
+    opacity: 0;
+  }
+
+  .title-row {
     display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    background: var(--paper);
-    z-index: 2;
-    transition: opacity 0.3s ease 0.25s;
-  }
-
-  .mark span {
-    display: block;
-    width: clamp(90px, 18vw, 170px);
-    height: clamp(50px, 10vw, 92px);
-    background: var(--ink);
-    transition: transform 0.75s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.45s ease;
-  }
-
-  .hero.intro .mark span:first-child {
-    transform: translateY(-8px);
-  }
-
-  .hero.intro .mark span:last-child {
-    transform: translateY(8px);
-  }
-
-  .hero:not(.intro) .mark {
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .hero:not(.intro) .mark span:first-child {
-    transform: translate(-40%, -35%) scaleX(6);
-    opacity: 0;
-  }
-
-  .hero:not(.intro) .mark span:last-child {
-    transform: translate(40%, 35%) scaleX(6);
-    opacity: 0;
-  }
-
-  .content {
+    gap: 2%;
     width: 100%;
-    opacity: 0;
-    transition: opacity 0.45s ease 0.2s;
-  }
-
-  .hero:not(.intro) .content {
-    opacity: 1;
-  }
-
-  .title-wrap {
-    display: block;
     margin: 0;
-    clip-path: inset(0 100% 0 0);
-    transition: clip-path 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s;
+    overflow: hidden;
   }
 
-  .title-wrap.show {
-    clip-path: inset(0 0 0 0);
+  .word {
+    display: block;
+    width: 0;
+    overflow: hidden;
+    transition: width 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .title-wrap svg {
+  .hero.done .word.lucas {
+    width: 43%;
+  }
+
+  .hero.done .word.birkert {
+    width: 55%;
+    transition-delay: 0.18s;
+  }
+
+  .word svg {
     display: block;
     width: 100%;
     height: auto;
   }
 
-  .title-wrap text {
+  .word text {
     font-family: var(--mono);
     font-size: 142px;
     font-weight: 700;
     letter-spacing: -0.05em;
     fill: var(--ink);
+  }
+
+  .extras {
+    opacity: 0;
+    transition: opacity 0.4s ease 0.7s;
+  }
+
+  .hero.done .extras {
+    opacity: 1;
   }
 
   .tagline {
@@ -206,10 +201,9 @@
   }
 
   @media (prefers-reduced-motion) {
-    .mark,
-    .mark span,
-    .content,
-    .title-wrap {
+    .intro-logo,
+    .word,
+    .extras {
       transition: none;
     }
   }

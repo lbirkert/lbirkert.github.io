@@ -6,6 +6,7 @@ export type Project = {
   summary: string;
   href: string;
   image?: string;
+  featured?: boolean;
 };
 
 export const projects: Project[] = [
@@ -25,6 +26,7 @@ export const projects: Project[] = [
     summary: "Pressure based irrigation valves that need no batteries out in the field.",
     href: "/blog/posts/water-pics/",
     image: "/images/water-pics.webp",
+    featured: true,
   },
   {
     title: "OpenChord",
@@ -42,6 +44,7 @@ export const projects: Project[] = [
     summary: "A digital pager with encrypted infrared messages and a 3D printed case.",
     href: "/blog/posts/dmeasy/",
     image: "/images/dmeasy.webp",
+    featured: true,
   },
   {
     title: "Scrumly",
@@ -59,6 +62,7 @@ export const projects: Project[] = [
     summary: "Soil monitoring stations that share readings over a low power mesh network.",
     href: "/blog/posts/ackerduino/",
     image: "/images/ackerduino.webp",
+    featured: true,
   },
   {
     title: "digit-recognition",
@@ -76,6 +80,7 @@ export const projects: Project[] = [
     summary: "A school robot built to carry loads alone or coupled to another unit, with its own Arduino library.",
     href: "/blog/posts/dcs/",
     image: "/images/dcs.webp",
+    featured: true,
   },
   {
     title: "Physik GFS: Coulomb Gesetz",

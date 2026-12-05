@@ -2,6 +2,13 @@
   import { projects } from "$lib/projects";
 
   export let level: 1 | 2 = 1;
+
+  let sort: "featured" | "date" = "featured";
+
+  $: visible =
+    sort === "date"
+      ? [...projects].sort((a, b) => b.date.localeCompare(a.date))
+      : projects.filter((project) => project.featured);
 </script>
 
 <div class="gallery-head">
@@ -11,10 +18,16 @@
   {:else}
     <h2>projects/</h2>
   {/if}
+  <div class="sort">
+    <button class:active={sort === "featured"} on:click={() => (sort = "featured")}>
+      featured
+    </button>
+    <button class:active={sort === "date"} on:click={() => (sort = "date")}>date</button>
+  </div>
 </div>
 
 <ul>
-  {#each projects as project, i}
+  {#each visible as project, i}
     <li>
       <a class="entry" href={project.href}>
         <div class="top">
@@ -38,6 +51,29 @@
 <style>
   .gallery-head {
     margin-bottom: 36px;
+  }
+
+  .sort {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .sort button {
+    border: 1px solid var(--ink);
+    background: var(--paper);
+    color: var(--ink);
+    padding: 3px 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .sort button.active {
+    background: var(--ink);
+    color: var(--paper);
   }
 
   .command {
