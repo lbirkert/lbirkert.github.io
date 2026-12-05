@@ -26,7 +26,7 @@ def init_layer(nodes):
 
 ## Training with stochastic updates
 
-Sample a batch, run forward propagation, collect gradients and apply one update. Hidden layers use ReLU, the output uses softmax and the loss is mean squared error.
+A batch gets sampled, forward propagation runs, gradients are collected and one update is applied. Hidden layers use ReLU, the output uses softmax and the loss is mean squared error.
 
 ```python
     for (x, y) in random.sample(train_v, SAMPLE_SIZE):
@@ -54,7 +54,7 @@ The softmax derivative uses `s * (1 - s)`, which belongs to sigmoid rather than 
 
 ## Finishing the documentation
 
-The paperwork follows the code. Add the license, rename the heading, add separators, move the license text, change the copyright line and rewrite the sections as bullet lists. Small typos survive, which is normal for documentation that follows the code instead of leading it.
+The paperwork follows the code. The license arrives, the heading gets renamed, separators go in, the license text moves, the copyright line changes and the sections become bullet lists. Small typos survive, which is normal for documentation that follows the code instead of leading it.
 
 ## Links
 

@@ -9,7 +9,7 @@ summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 
 ## Starting with the event loop
 
-Keep a fixed size pool of jobs. Each job stores a timestamp and a callback. On every `asyncino()` call, walk the pool and run the jobs whose time has passed.
+The scheduler keeps a fixed size pool of jobs. Each job stores a timestamp and a callback. Every `asyncino()` call walks the pool and runs the jobs whose time has passed.
 
 ```c
   for (int i = 0; i < asyncino_delay_len; i++) {
@@ -54,7 +54,7 @@ bool listenShouldTrigger(int type, int last, int current) {
 }
 ```
 
-A debounce example uses a delay job to ignore a second transition. Make sure the example stores the returned delay id, otherwise `clearDelay(delayId)` can never cancel anything. That is an easy API detail to miss.
+A debounce example uses a delay job to ignore a second transition. The example needs to store the returned delay id, otherwise `clearDelay(delayId)` can never cancel anything. That is an easy API detail to miss.
 
 ## What to watch
 

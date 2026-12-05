@@ -9,6 +9,8 @@ summary: "A school robot that carries loads alone or coupled to another unit, an
 
 Can a group of small robots coordinate over one radio network and carry a load together? DCS works through the specification, hardware, firmware and analysis around that question.
 
+<img src="/blog/images/dcs-jufo.webp" alt="DCS team at Jugend forscht with two robot units" />
+
 ## Writing the rules first
 
 Definitions come before code. A DCS unit is one robot, a group is a colony, and the first generation has to move, carry a load and sense its surroundings. Coupling, batteries and remote control sit one level lower. Logging, a hardware stop and a warning light are nice to have.
@@ -17,7 +19,7 @@ The body is round on purpose. The unit turns in place, so a round outline does n
 
 ## Measuring the motors
 
-Measurement comes first. Write a sketch that steps motor power from 10 to 255 and prints power and speed for each wheel. Add separate harnesses for power versus speed, speed error and correction, with Python scripts that read the serial stream and plot it.
+Measurement comes first. A sketch steps motor power from 10 to 255 and prints power and speed for each wheel. Separate harnesses cover power versus speed, speed error and correction, with Python scripts that read the serial stream and plot it.
 
 The correction that comes out of those runs is simple. A lookup table maps a wanted speed to a PWM value for each wheel.
 

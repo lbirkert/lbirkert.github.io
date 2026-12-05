@@ -27,7 +27,7 @@ bevy = { version = "0.20", default-features = false, features = [
 
 ## Building the inventory
 
-Move the scene setup into Blender and add an inventory. When physics raycasting behaves badly, mesh picking is a workable replacement for item pickup and placing. Watch out for merge fallout: picking can break while another change fixes an item that only deletes its mesh entity.
+The scene setup moves into Blender and an inventory arrives. When physics raycasting behaves badly, mesh picking becomes a workable replacement for item pickup and placing. Merge fallout shows up as picking breaks while another change fixes an item that only deletes its mesh entity.
 
 Each item state knows which station processes it next.
 
@@ -68,7 +68,7 @@ A race condition can appear between labelling a potion and picking it up. The or
 
 ## Making it feel like a game
 
-Add the game layer, a main menu, a paused menu, a settings screen and a small HUD. Give the NPC a walk animation and speech text. A clock, a calendar, a potion report and a scoreboard turn the loop into a day at work. Finish with a basic ending, sleeping, an intro scene and sounds.
+The game layer arrives with a main menu, a paused menu, a settings screen and a small HUD. The NPC gets a walk animation and speech text. A clock, a calendar, a potion report and a scoreboard turn the loop into a day at work. It finishes with a basic ending, sleeping, an intro scene and sounds.
 
 CI is useful during development, but a jam deadline can make build time more expensive than the checks are worth. Disabling it for the final push is a tradeoff made under deadline.
 

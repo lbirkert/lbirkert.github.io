@@ -47,7 +47,7 @@ A pressure jump means a valve closed. A slope change means one starts or finishe
 
 The detector lives in Python with numpy and matplotlib. Three valves with 0.05 bar drops and bands of 1.4 to 1.6, 1.8 to 2.4 and 2.6 to 3.0 bar run on a 0.1 bar per second ramp at 200 Hz, with 0.05 bar random noise plus 0.01 bar at 100 Hz.
 
-Run it a thousand times. The mean absolute error comes out around 0.026 bar for threshold and closing pressure and 0.003 bar for the pressure drop. In under 0.5% of runs one valve is missed, which explains the higher RMSE. Halving the noise roughly halves the error. This shows that the detector can work with imperfect measurements.
+The simulation runs a thousand times. The mean absolute error comes out around 0.026 bar for threshold and closing pressure and 0.003 bar for the pressure drop. In under 0.5% of runs one valve is missed, which explains the higher RMSE. Halving the noise roughly halves the error. This shows that the detector can work with imperfect measurements.
 
 ## Where this leaves us
 

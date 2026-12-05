@@ -21,7 +21,7 @@ The odd looking exit code is 127 shifted by eight bits, which is what the shell 
 
 ## Painting a frame
 
-Read each PNG with libpng. Sample every tenth row and every fifteenth pixel, then print a half block. The top half takes the foreground colour, the bottom half the background colour.
+Each PNG gets read with libpng. Every tenth row and every fifteenth pixel is sampled, then printed as a half block. The top half takes the foreground colour, the bottom half the background colour.
 
 ```c
                     for (j = 0; j < height; j+=10) {

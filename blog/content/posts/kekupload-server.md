@@ -9,7 +9,7 @@ Uploading a large file in one request is fragile. KekUpload Server splits an upl
 
 ## Starting with shared state
 
-Keep active uploads in a mutex protected map. Everything else is paths and a database pool.
+Active uploads live in a mutex protected map. Everything else is paths and a database pool.
 
 ```rust
 let state = UploadState {

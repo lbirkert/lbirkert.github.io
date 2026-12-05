@@ -42,7 +42,11 @@ Every station has to wake inside the same exchange window. Subtracting the time 
 
 Putting the runs together we get a clear picture. Two stations go into the field, one in full sun and one in half shade, with 30 second intervals and an exchange every 20 readings. The run lasts about 50 hours.
 
+<img src="/blog/images/ackerduino-station.webp" alt="Ackerduino station in a protective bag in the field" />
+
 <img src="/blog/images/ackerduino-temp.webp" alt="Temperature curves from the first field run" />
+
+<img src="/blog/images/ackerduino-soil.webp" alt="Close-up of a soil moisture sensor in the field" />
 
 Both curves bottom out near 05:45 at roughly 14.5 C and peak around 15:30. The sunny station reaches 27.5 C, the shaded one 23 C. The moisture sensors are not calibrated, so the absolute values do not compare. The trend does: warmer soil means less water. This shows that local conditions are measurable even with cheap parts.
 

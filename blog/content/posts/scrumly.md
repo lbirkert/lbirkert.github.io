@@ -60,7 +60,7 @@ Task import and a converter for the old format follow, then snapshots. Expect pr
 
 ## Polishing and renaming
 
-Add an experimental light theme, white mode fixes, a member page, mobile padding, a removed tab bar and a fullscreen scrum view. When the old project name no longer fits, rename the package, remove the old page title and add logos. Logging and a fresh README finish the maintenance pass.
+An experimental light theme arrives with white mode fixes, a member page, mobile padding, a removed tab bar and a fullscreen scrum view. When the old project name no longer fits, the package gets renamed, the old page title goes away and logos arrive. Logging and a fresh README finish the maintenance pass.
 
 ## Links
 

@@ -33,7 +33,7 @@ const transposeKey = meta.capo == 0 ? meta.key :
 
 ## Handling parser churn
 
-A dependency decision will probably change. Remove a heavy PDF library as bloat, try a lighter one, then bring the original back once real sheets expose the gaps. Both parsers can end up in the file with a TODO about cleaning it up later. That is not failure, it is evidence that the test set grew.
+A dependency decision will probably change. A heavy PDF library goes out as bloat, a lighter one gets tried, then the original comes back once real sheets expose the gaps. Both parsers can end up in the file with a TODO about cleaning it up later. That is not failure, it is evidence that the test set grew.
 
 Fix chord analysis, allow sheets that are not in Nashville format and merge words that the PDF splits apart. Hand tuned limits such as `MAX_Y_DIFF = 10` and `MAX_X_DIFF = 1` are fine as long as the debug log stays until the behavior is trusted.
 
