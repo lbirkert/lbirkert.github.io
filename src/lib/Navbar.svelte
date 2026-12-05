@@ -1,14 +1,33 @@
+<script lang="ts">
+  let open = false;
+</script>
+
 <nav>
-  <a class="brand" href="/" aria-label="Home">
+  <a class="brand" href="/" aria-label="Home" on:click={() => (open = false)}>
     <img src="/brand/logo/svg/logo_mark.svg" alt="" />
     <span class="name">Lucas Birkert</span>
   </a>
 
-  <ul>
-    <li><a href="/#about">about</a></li>
-    <li><a href="/#projects">projects</a></li>
-    <li><a href="/#contact">contact</a></li>
-    <li><a href="/blog/">blog</a></li>
+  <button
+    class="burger"
+    class:open
+    type="button"
+    aria-label="Toggle navigation"
+    aria-expanded={open}
+    on:click={() => (open = !open)}
+  >
+    <svg viewBox="0 0 28 28" aria-hidden="true">
+      <path d="M4 9 H24" />
+      <path d="M4 14 H24" />
+      <path d="M4 19 H24" />
+    </svg>
+  </button>
+
+  <ul class:open>
+    <li><a href="/#about" on:click={() => (open = false)}>about</a></li>
+    <li><a href="/#projects" on:click={() => (open = false)}>projects</a></li>
+    <li><a href="/#contact" on:click={() => (open = false)}>contact</a></li>
+    <li><a href="/blog/" on:click={() => (open = false)}>blog</a></li>
   </ul>
 </nav>
 
@@ -62,6 +81,43 @@
     filter: var(--logo-filter, none);
   }
 
+  .burger {
+    display: none;
+    width: 32px;
+    height: 32px;
+    padding: 2px;
+    border: 0;
+    background: transparent;
+    color: var(--nav-fg, var(--ink));
+    cursor: pointer;
+  }
+
+  .burger svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .burger path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+    transform-origin: 14px 14px;
+  }
+
+  .burger.open path:first-child {
+    transform: translateY(5px) rotate(45deg);
+  }
+
+  .burger.open path:nth-child(2) {
+    opacity: 0;
+  }
+
+  .burger.open path:last-child {
+    transform: translateY(-5px) rotate(-45deg);
+  }
+
   ul {
     display: flex;
     gap: 16px;
@@ -89,9 +145,20 @@
       padding: 10px 14px;
     }
 
+    .burger {
+      display: block;
+    }
+
     ul {
+      display: none;
       width: 100%;
-      justify-content: space-between;
+      flex-direction: column;
+      gap: 10px;
+      padding: 8px 0 4px;
+    }
+
+    ul.open {
+      display: flex;
     }
   }
 </style>

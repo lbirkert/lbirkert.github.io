@@ -8,24 +8,56 @@
   let typed = 0;
   let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
   let cursorX = 0;
+  let cursorY = 0;
+  let cursorHeight = 0;
+  let selectionX = -8;
+  let selectionY = 0;
   let selectionWidth = 0;
-  let typedEl: HTMLSpanElement;
+  let selectionHeight = 0;
+  let titleEl: HTMLHeadingElement;
+  let typedAEl: HTMLSpanElement;
+  let typedBEl: HTMLSpanElement;
 
-  async function measure(index: number): Promise<number> {
+  type Marker = { x: number; y: number; height: number };
+
+  async function measure(index: number): Promise<Marker> {
     await tick();
-    if (!typedEl) return 0;
+    if (!titleEl) return { x: 0, y: 0, height: 0 };
 
-    const node = typedEl.firstChild as Text | null;
-    if (!node || index === 0 || !node.textContent) return 0;
+    const inA = index <= 5;
+    const target = inA ? typedAEl : typedBEl;
+    if (!target) return { x: 0, y: 0, height: 0 };
+
+    const titleRect = titleEl.getBoundingClientRect();
+    const targetRect = target.getBoundingClientRect();
+    const y = targetRect.top - titleRect.top;
+    const height = targetRect.height;
+    const local = inA ? Math.min(index, 5) : Math.min(index - 6, 7);
+    const node = target.firstChild as Text | null;
+
+    if (!node || local === 0 || !node.textContent) {
+      return { x: targetRect.left - titleRect.left, y, height };
+    }
 
     const range = document.createRange();
-    const position = Math.min(index, node.textContent?.length ?? 0);
-    range.setStart(node, position);
+    range.setStart(node, Math.min(local, node.textContent.length));
     range.collapse(true);
 
     const rect = range.getBoundingClientRect();
-    const bounds = typedEl.getBoundingClientRect();
-    return rect.left - bounds.left;
+    return { x: rect.left - titleRect.left, y, height };
+  }
+
+  function placeCursor(marker: Marker) {
+    cursorX = marker.x;
+    cursorY = marker.y;
+    cursorHeight = marker.height;
+  }
+
+  function setSelection(start: Marker, end: Marker) {
+    selectionX = start.x - 8;
+    selectionY = start.y;
+    selectionHeight = start.height;
+    selectionWidth = end.x - start.x + 16;
   }
 
   onMount(() => {
@@ -66,13 +98,13 @@
     if (reduced) {
       typed = word.length;
       phase = "selecting";
-      measure(5).then((x) => (selectionWidth = x + 28));
+      Promise.all([measure(0), measure(5)]).then(([start, end]) => setSelection(start, end));
     } else {
-      measure(0).then((x) => (cursorX = x));
+      measure(0).then(placeCursor);
 
       const type = async () => {
         typed += 1;
-        cursorX = await measure(typed);
+        placeCursor(await measure(typed));
 
         if (typed < word.length) {
           timers.push(setTimeout(type, 45 + Math.random() * 110));
@@ -80,18 +112,19 @@
           timers.push(
             setTimeout(async () => {
               phase = "back1";
-              cursorX = await measure(6);
+              placeCursor(await measure(6));
 
               timers.push(
                 setTimeout(async () => {
                   phase = "back2";
-                  cursorX = await measure(0);
-                  const endOfLucas = await measure(5);
+                  const start = await measure(0);
+                  placeCursor(start);
+                  const end = await measure(5);
 
                   timers.push(
                     setTimeout(() => {
                       phase = "selecting";
-                      selectionWidth = endOfLucas + 28;
+                      setSelection(start, end);
                     }, 420)
                   );
                 }, 420)
@@ -124,21 +157,27 @@
   <span id="top"></span>
 
   <header class="hero">
-    <h1
-      class="title"
-      class:selecting={phase === "selecting"}
-      aria-label="Lucas Birkert"
-      style={`--selection-width: ${selectionWidth}px;`}
-    >
-      <span class="typed" bind:this={typedEl}>{word.slice(0, typed)}</span>
+    <h1 class="title" class:selecting={phase === "selecting"} aria-label="Lucas Birkert">
+      <span class="word a">
+        <span class="ghost">LUCAS</span>
+        <span class="typed" bind:this={typedAEl}>{word.slice(0, Math.min(typed, 5))}</span>
+      </span>
+      <span class="word b">
+        <span class="ghost">BIRKERT</span>
+        <span class="typed" bind:this={typedBEl}>{typed > 5 ? word.slice(6, typed) : ""}</span>
+      </span>
       <span
         class="cursor"
         class:blink={phase === "waiting"}
         class:hidden={phase === "selecting"}
-        style={`left: ${cursorX}px;`}
+        style={`left: ${cursorX}px; top: ${cursorY}px; height: ${cursorHeight}px;`}
         aria-hidden="true"
       ></span>
-      <span class="selection" aria-hidden="true"></span>
+      <span
+        class="selection"
+        aria-hidden="true"
+        style={`left: ${selectionX}px; top: ${selectionY}px; width: ${selectionWidth}px; height: ${selectionHeight}px;`}
+      ></span>
     </h1>
 
     <div class="extras" class:visible={phase === "selecting"}>
@@ -195,7 +234,7 @@
       </div>
 
       <div class="cv-item">
-        <img class="cv-logo" src="/logos/wuerth.svg" alt="Würth Group" />
+        <img class="cv-logo wuerth" src="/logos/wuerth.svg" alt="Würth Group" />
         <div>
           <strong>Mobile Application Developer</strong>
           <p>Würth Group · Part-time</p>
@@ -285,20 +324,29 @@
 
   .title {
     position: relative;
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
     width: 100%;
     margin: 0;
     color: var(--ink);
     font-family: var(--mono);
     font-size: clamp(52px, 10vw, 128px);
     font-weight: 700;
-    line-height: 1;
+    line-height: 0.9;
     letter-spacing: -0.06em;
     white-space: nowrap;
   }
 
-  .title::before {
-    content: "LUCAS BIRKERT";
+  .word {
+    position: relative;
+    display: block;
+  }
+
+  .word.b {
+    margin-left: -0.03em;
+  }
+
+  .ghost {
     visibility: hidden;
     display: block;
   }
@@ -312,11 +360,10 @@
 
   .cursor {
     position: absolute;
-    top: 0;
     width: 3px;
-    height: 100%;
     background: var(--ink);
-    transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.15s ease;
+    transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      top 0.2s ease, opacity 0.15s ease;
   }
 
   .cursor.blink {
@@ -454,20 +501,20 @@
   .cv-item {
     display: grid;
     grid-template-columns: 60px 1fr;
-    gap: 18px;
+    gap: 28px;
     align-items: start;
     border-top: 1px solid currentColor;
-    padding: 20px 0;
+    padding: 28px 0;
   }
 
   .cv-logo {
     display: block;
-    width: auto;
-    height: 40px;
-    max-width: 120px;
+    width: 60px;
+    height: 60px;
     object-fit: contain;
   }
 
+  .cv-logo.wuerth,
   .cv-logo.ganerben {
     background: #fff;
     padding: 4px;
@@ -502,6 +549,15 @@
   }
 
   @media (max-width: 640px) {
+    .title {
+      flex-direction: column;
+      font-size: clamp(52px, 14vw, 88px);
+    }
+
+    .word.b {
+      margin-left: 0;
+    }
+
     .about-body {
       grid-template-columns: 1fr;
     }

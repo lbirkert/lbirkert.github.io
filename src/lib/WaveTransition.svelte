@@ -54,8 +54,8 @@
 
     let lastY = window.scrollY;
     let lastTime = performance.now();
-    let targetBoost = 0;
     let boost = 0;
+    let stopTimer: ReturnType<typeof setTimeout>;
 
     const onScroll = () => {
       const now = performance.now();
@@ -64,7 +64,9 @@
       const elapsed = Math.max(16, now - lastTime);
       const velocity = Math.abs(delta) / elapsed;
 
-      targetBoost = Math.min(1, velocity * 18);
+      boost = Math.min(1, velocity * 18);
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => (boost = 0), 90);
 
       lastY = y;
       lastTime = now;
@@ -80,8 +82,6 @@
       const delta = Math.min(0.05, (now - lastFrame) / 1000);
       lastFrame = now;
 
-      targetBoost *= 0.94;
-      boost += (targetBoost - boost) * 0.08;
       timeCursor += delta * (1 + boost * intensity * 2.5);
 
       if (visible) draw(timeCursor);
@@ -93,6 +93,7 @@
 
     return () => {
       cancelAnimationFrame(frame);
+      clearTimeout(stopTimer);
       observer.disconnect();
       if (scrollResponsive) window.removeEventListener("scroll", onScroll);
     };
