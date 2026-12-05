@@ -15,7 +15,7 @@
     if (!typedEl) return 0;
 
     const node = typedEl.firstChild as Text | null;
-    if (!node) return 0;
+    if (!node || index === 0 || !node.textContent) return 0;
 
     const range = document.createRange();
     const position = Math.min(index, node.textContent?.length ?? 0);
