@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onMount, tick } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
+  import WaveTransition from "$lib/WaveTransition.svelte";
 
   const word = "LUCAS BIRKERT";
 
@@ -151,11 +152,12 @@
     </div>
   </header>
 
-  <div class="curve" style="--curve-color: #000" aria-hidden="true">
-    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
-    </svg>
-  </div>
+  <WaveTransition
+    colors={["#000", "#111", "#000"]}
+    height={90}
+    speed={0.7}
+    intensity={1}
+  />
 
   <section id="about" class="about">
     <div class="big-head">
@@ -239,25 +241,24 @@
     </div>
   </section>
 
-  <div class="curve" style="--curve-color: #fff" aria-hidden="true">
-    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d="M0 80 L0 34 C 180 72 360 4 540 34 S 780 72 900 42 L900 80 Z" />
-    </svg>
-  </div>
+  <WaveTransition
+    colors={["#fff", "#f4f4f4", "#fff"]}
+    height={90}
+    speed={0.9}
+    intensity={0.9}
+  />
 
   <section id="projects" class="gallery">
     <ProjectGallery level={2} />
   </section>
 
-  <div class="curve" style="--curve-color: #ffff20" aria-hidden="true">
-    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
-      <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
-      <path
-        class="curve-stroke"
-        d="M0 38 C 180 4 360 72 540 38 S 780 4 900 30"
-      />
-    </svg>
-  </div>
+  <WaveTransition
+    colors={["#ffff20", "#f5e91c", "#ffff20"]}
+    height={90}
+    speed={0.8}
+    intensity={1.1}
+    stroke="#000"
+  />
 
   <section id="contact" class="contact">
     <div class="big-head">
@@ -378,34 +379,6 @@
     flex-wrap: wrap;
     gap: 16px;
     font-size: 13px;
-  }
-
-  .curve {
-    position: relative;
-    width: 100vw;
-    height: 90px;
-    margin-top: -90px;
-    margin-left: calc(50% - 50vw);
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  .curve svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  .curve path {
-    fill: var(--curve-color);
-    will-change: transform;
-  }
-
-  .curve .curve-stroke {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 2;
-    vector-effect: non-scaling-stroke;
   }
 
   .about,
