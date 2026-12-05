@@ -10,26 +10,20 @@
 </svelte:head>
 
 <main>
-  <section class="terminal">
-    <div class="bar"><span>lucas@portfolio:~</span><span>bash</span></div>
-    <div class="screen">
-      <p class="command"><span>$</span> whoami</p>
-      <h1>Lucas Birkert</h1>
-      <p class="command"><span>$</span> cat about.txt</p>
-      <p>Software for the web and microcontrollers. Write-ups on the blog.</p>
-      <p class="command"><span>$</span> ls</p>
-      <div class="links">
-        <a class="button" href="#work">work</a>
-        <a class="button" href="/projects">projects</a>
-        <a class="button" href="/blog/">blog</a>
-      </div>
+  <header class="hero">
+    <h1>Lucas Birkert</h1>
+    <p>Software for the web and microcontrollers. Write-ups on the blog.</p>
+    <div class="actions">
+      <a class="button" href="#work">work</a>
+      <a class="button" href="/projects">projects</a>
+      <a class="button" href="/blog/">blog</a>
     </div>
-  </section>
+  </header>
 
   <section id="work">
     <div class="section-head">
       <h2>work</h2>
-      <span>09 entries</span>
+      <span>{featured.length} entries</span>
     </div>
     <div class="rows">
       {#each featured as project, i}
@@ -53,47 +47,24 @@
     margin: 0 auto;
   }
 
-  .terminal {
-    border: var(--line) solid var(--ink);
-    margin: clamp(40px, 8vw, 90px) 0;
-  }
-
-  .bar {
-    display: flex;
-    justify-content: space-between;
-    background: var(--ink);
-    color: var(--paper);
-    padding: 6px 12px;
-    font-size: 12px;
-    text-transform: lowercase;
-  }
-
-  .screen {
-    padding: 26px 28px 32px;
-  }
-
-  .command {
-    font-weight: 700;
-    font-size: 13px;
-    margin-bottom: 8px;
-  }
-
-  .command span {
-    margin-right: 6px;
+  .hero {
+    padding: clamp(70px, 12vw, 140px) 0 clamp(50px, 8vw, 90px);
+    border-bottom: var(--line) solid var(--ink);
   }
 
   h1 {
-    font-size: clamp(42px, 9vw, 88px);
+    font-size: clamp(52px, 11vw, 110px);
     letter-spacing: -0.06em;
-    margin-bottom: 26px;
+    margin-bottom: 22px;
   }
 
-  .screen > p:not(.command) {
+  p {
     max-width: 54ch;
+    font-size: 15px;
     margin-bottom: 26px;
   }
 
-  .links {
+  .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
@@ -125,11 +96,5 @@
     font-size: 13px;
     font-weight: 700;
     text-transform: uppercase;
-  }
-
-  @media (max-width: 560px) {
-    .screen {
-      padding: 18px;
-    }
   }
 </style>

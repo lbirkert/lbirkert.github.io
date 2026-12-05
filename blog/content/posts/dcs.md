@@ -1,11 +1,11 @@
 ---
-title: "DCS"
+title: "Distributed Carrying System"
 date: 2024-02-01
 category: "Robotics"
-summary: "A cluster of small autonomous vehicles that can carry loads together."
+summary: "A school robot built to carry loads alone or together, with its own Arduino library."
 ---
 
-DCS, the Distributed Carrying System, was a Jugend forscht project by Lucas Birkert, Tu-Phong Le and Finn Drescher. The idea is a cluster of units that can move on their own or couple into one larger carrier.
+DCS was a Jugend forscht project by Lucas Birkert, Tu-Phong Le and Finn Drescher. The idea is a cluster of units that can move on their own or couple into one larger carrier.
 
 ## The question
 
@@ -17,6 +17,16 @@ Each unit runs on an Arduino UNO. Navigation uses wheel rotation counters, an MP
 
 The chassis was designed in OnShape. Most parts are 2.5D milled from wood, with a few 3D printed pieces where the geometry required it. That kept the build cheap and stiff enough to test coupling.
 
+## Firmware
+
+I wrote an Arduino library called DCSG0_TURTL for the vehicles. It hides the wiring behind a few interfaces: `comm` wraps RF24 and RF24Network, `navg` handles wheel speed, motor power, encoder history and the estimated position, `gyro` reads the MPU6050, and `flsh` and `logg` write logs to SPI flash.
+
+Two examples came with it. `Drehzahlkorrektur` sets both wheels to a target speed and prints what the encoders measure. `Drive` receives a small struct with left and right wheel speeds over the mesh and applies it. A `diagrams` folder holds the sketches used to tune wheel speed and plot position error, each with a Python script next to the Arduino file.
+
 ## Status
 
-At the time of the written paper, one unit was assembled and mobile. The radio link and full navigation sensor set were still being integrated, and building a second unit for coupling tests was the next milestone. The paper and OnShape drawing are in the archive. The firmware is a separate Arduino library, [DCSG0_TURTL](/blog/posts/dcsg0-turtl/), which handles radio, navigation, gyro and logging. This one is a prototype, not a finished product, but it is the most complete hardware project I worked on as a team.
+At the time of the written paper, one unit was assembled and mobile. The radio link and full navigation sensor set were still being integrated, and building a second unit for coupling tests was the next milestone. The paper and OnShape drawing are in the archive. This is a prototype, not a finished product, but it is the most complete hardware project I worked on as a team.
+
+## Links
+
+- [Firmware source](https://github.com/lbirkert/DCSG0_TURTL)

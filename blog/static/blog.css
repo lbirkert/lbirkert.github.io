@@ -74,13 +74,18 @@ a:hover {
 }
 
 .brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   border: 0;
   font-weight: 700;
   font-size: 13px;
 }
 
-.brand span {
-  font-weight: 400;
+.brand img {
+  width: 28px;
+  height: 28px;
+  display: block;
 }
 
 .topbar nav {
@@ -282,11 +287,6 @@ footer {
   gap: 16px;
   padding: 14px 24px;
   font-size: 12px;
-}
-
-footer nav {
-  display: flex;
-  gap: 16px;
 }
 
 @media (max-width: 620px) {

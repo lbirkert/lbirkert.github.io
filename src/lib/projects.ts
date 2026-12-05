@@ -18,21 +18,6 @@ export const projects: Project[] = [
     featured: true
   },
   {
-    title: "LightDrive",
-    year: "2026",
-    category: "Web app",
-    summary: "Self hosted file storage with sharing, collaboration, previews and a REST API.",
-    href: "/blog/posts/lightdrive/",
-    featured: true
-  },
-  {
-    title: "FlewUI",
-    year: "2026",
-    category: "Svelte library",
-    summary: "Design tokens, form helpers and ready made components for Svelte 5 apps.",
-    href: "/blog/posts/flewui/"
-  },
-  {
     title: "Water-PICS",
     year: "2026",
     category: "Embedded systems",
@@ -82,19 +67,12 @@ export const projects: Project[] = [
     href: "/blog/posts/digit-recognition/"
   },
   {
-    title: "DCS",
+    title: "Distributed Carrying System",
     year: "2024",
     category: "Robotics",
-    summary: "A school robot built to carry loads alone or coupled to another unit.",
+    summary: "A school robot built to carry loads alone or coupled to another unit, with its own Arduino library.",
     href: "/blog/posts/dcs/",
     featured: true
-  },
-  {
-    title: "DCSG0_TURTL",
-    year: "2024",
-    category: "Arduino library",
-    summary: "The radio, navigation, gyro and logging library behind the DCS vehicles.",
-    href: "/blog/posts/dcsg0-turtl/"
   },
   {
     title: "Physik GFS: Coulomb Gesetz",
@@ -110,13 +88,6 @@ export const projects: Project[] = [
     summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches.",
     href: "/blog/posts/asyncino/",
     featured: true
-  },
-  {
-    title: "svelte-ogl",
-    year: "2023",
-    category: "WebGL",
-    summary: "A fully typed Svelte component port of the OGL WebGL library.",
-    href: "/blog/posts/svelte-ogl/"
   },
   {
     title: "ZMC",
@@ -138,6 +109,7 @@ export const projects: Project[] = [
     year: "2023",
     category: "Web toy",
     summary: "An almost infinite scroller through every Unicode code point.",
-    href: "/blog/posts/unicodeexplorer/"
+    href: "/blog/posts/unicodeexplorer/",
+    image: "/images/unicodeexplorer.webp"
   }
 ];

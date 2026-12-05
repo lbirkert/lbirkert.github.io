@@ -10,7 +10,6 @@
   <header>
     <p class="command"><span>$</span> ls projects/</p>
     <h1>projects/</h1>
-    <p class="count">{projects.length} entries. Open one for the write-up.</p>
   </header>
 
   <ul>
@@ -56,11 +55,7 @@
   h1 {
     font-size: clamp(44px, 9vw, 86px);
     letter-spacing: -0.06em;
-  }
-
-  .count {
-    margin: 12px 0 36px;
-    font-size: 13px;
+    margin-bottom: 36px;
   }
 
   ul {

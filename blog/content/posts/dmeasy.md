@@ -30,3 +30,9 @@ We raised the message length limit and adjusted the IR receiver threshold after 
 ## What is next
 
 More transmit power or LoRa would help with range. Asymmetric keys would remove the shared secret from every receiver. Logging, redundant receivers and a network of devices are all possible follow-ups. The code for sender and receiver is linked from the project protocol, and the case revisions are in OnShape.
+
+## Links
+
+- [Receiver code](https://pastebin.com/gbNP1Saw)
+- [Sender code](https://pastebin.com/CTCx07xx)
+- [Case on OnShape](https://cad.onshape.com/documents/ad4f84d5cbf4292a7e3808d5/w/a82a47e42d9acc55a2fd2f62/e/1d5589bff3499c15e7af7052)

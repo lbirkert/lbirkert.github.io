@@ -1,5 +1,8 @@
 <nav>
-  <a class="prompt" href="/" aria-label="Home">lucas@portfolio<span>:~$</span></a>
+  <a class="brand" href="/" aria-label="Home">
+    <img src="/brand/logo/svg/logo_mono.svg" alt="" />
+    <span>Lucas Birkert</span>
+  </a>
 
   <ul>
     <li><a href="/#work">work</a></li>
@@ -24,14 +27,18 @@
     font-size: 13px;
   }
 
-  .prompt {
-    font-weight: 700;
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
     border: 0;
-    white-space: nowrap;
+    font-weight: 700;
   }
 
-  .prompt span {
-    font-weight: 400;
+  .brand img {
+    width: 28px;
+    height: 28px;
+    display: block;
   }
 
   ul {
