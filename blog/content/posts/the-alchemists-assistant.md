@@ -7,6 +7,8 @@ summary: "A Bevy game jam game about brewing potions and getting employee of the
 
 A failed stock trader needs a new job. The listing says laboratory assistant, the employer turns out to be an alchemist, and the work is brewing potions. The Alchemist Assistant turns that into a game loop built in Bevy.
 
+<img src="/blog/images/alchemists.webp" alt="The Alchemist Assistant gameplay with a cauldron" />
+
 ## Setting up the engine
 
 Start with Bevy 0.20, avian3d and the `bevy_new_2d` template. Import models and build a small test scene to prove glTF loading works. Put physics into player movement early, because a game about carrying ingredients needs someone who can walk to the stations.

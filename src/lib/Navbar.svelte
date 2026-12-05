@@ -1,6 +1,6 @@
 <nav>
   <a class="brand" href="/" aria-label="Home">
-    <img src="/brand/logo/svg/logo_mono.svg" alt="" />
+    <img src="/brand/logo/svg/logo_mark.svg" alt="" />
     <span>Lucas Birkert</span>
   </a>
 
@@ -18,6 +18,7 @@
     top: 0;
     z-index: 100;
     background: var(--nav-bg, var(--paper));
+    transition: background-color 0.3s ease;
     display: flex;
     align-items: center;
     justify-content: space-between;

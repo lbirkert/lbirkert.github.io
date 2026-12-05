@@ -15,6 +15,9 @@ export const projects: Project[] = [
     category: "Game dev",
     summary: "A Bevy game jam game about brewing potions and getting employee of the month back.",
     href: "/blog/posts/the-alchemists-assistant/",
+    image: "/images/alchemists.webp",
+    featured: true
+
   },
   {
     title: "Water-PICS",
@@ -31,6 +34,8 @@ export const projects: Project[] = [
     category: "Web app",
     summary: "An offline first app for importing PDF song sheets and transposing them.",
     href: "/blog/posts/openchord/",
+    featured: true
+
   },
   {
     title: "DMEasy",
@@ -62,7 +67,9 @@ export const projects: Project[] = [
     date: "2024-03-01",
     category: "Machine learning",
     summary: "A digit classifier trained with numpy and backpropagation, no ML framework.",
-    href: "/blog/posts/digit-recognition/"
+    href: "/blog/posts/digit-recognition/",
+    featured: true
+
   },
   {
     title: "Distributed Carrying System",
@@ -86,6 +93,8 @@ export const projects: Project[] = [
     category: "Arduino library",
     summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches.",
     href: "/blog/posts/asyncino/",
+    featured: true
+
   },
   {
     title: "ZMC",
@@ -93,13 +102,17 @@ export const projects: Project[] = [
     category: "Systems",
     summary: "An asynchronous Minecraft reverse proxy in Zig for several servers on one IP.",
     href: "/blog/posts/zmc/",
+    featured: true
+
   },
   {
     title: "TVideo",
     date: "2023-04-01",
     category: "Systems",
     summary: "A video player that draws frames inside a terminal with ANSI colours.",
-    href: "/blog/posts/tvideo/"
+    href: "/blog/posts/tvideo/",
+    featured: true
+
   },
   {
     title: "UnicodeExplorer",
@@ -107,7 +120,9 @@ export const projects: Project[] = [
     category: "Web toy",
     summary: "An almost infinite scroller through every Unicode code point.",
     href: "/blog/posts/unicodeexplorer/",
-    image: "/images/unicodeexplorer.webp"
+    image: "/images/unicodeexplorer.webp",
+    featured: true
+
   },
   {
     title: "KekUpload Server",

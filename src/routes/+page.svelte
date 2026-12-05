@@ -29,14 +29,21 @@
 
   onMount(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
-    const hero = document.querySelector(".hero") as HTMLElement | null;
+    const sections = Array.from(
+      document.querySelectorAll(".hero, #about, #projects, #contact")
+    ) as HTMLElement[];
+    const root = document.documentElement;
+
+    root.style.setProperty("--footer-bg", "#ffff00");
 
     const updateNav = () => {
-      const inHero = hero ? hero.getBoundingClientRect().bottom > 0 : false;
-      document.documentElement.style.setProperty(
-        "--nav-bg",
-        inHero ? "#fff66c" : "#fff"
-      );
+      const marker = 70;
+      const current = sections.find((section) => {
+        const rect = section.getBoundingClientRect();
+        return rect.top <= marker && rect.bottom > marker;
+      });
+      const yellow = current?.matches(".hero, #contact") ?? false;
+      root.style.setProperty("--nav-bg", yellow ? "#ffff00" : "#fff");
     };
 
     updateNav();
@@ -79,7 +86,8 @@
     return () => {
       timers.forEach(clearTimeout);
       window.removeEventListener("scroll", updateNav);
-      document.documentElement.style.removeProperty("--nav-bg");
+      root.style.removeProperty("--nav-bg");
+      root.style.removeProperty("--footer-bg");
     };
   });
 </script>
@@ -119,9 +127,9 @@
     </div>
   </header>
 
-  <div class="curve" aria-hidden="true">
-    <svg viewBox="0 0 900 60" preserveAspectRatio="none">
-      <path d="M0 30 C 150 2 300 58 450 30 S 750 2 900 30" />
+  <div class="hero-curve" aria-hidden="true">
+    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
+      <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
     </svg>
   </div>
 
@@ -131,7 +139,7 @@
       <h2>about/</h2>
     </div>
     <div class="about-body">
-      <img src="/lucas_1x.webp" alt="Lucas Birkert" />
+      <img src="/profile.webp" alt="Lucas Birkert" />
       <p>
         Hi, I am Lucas and I love building stuff. My main focus is web
         development, but I keep drifting into embedded systems, robotics and low
@@ -143,19 +151,13 @@
     </div>
   </section>
 
-  <div class="curve" aria-hidden="true">
-    <svg viewBox="0 0 900 60" preserveAspectRatio="none">
-      <path d="M0 30 C 150 58 300 2 450 30 S 750 58 900 30" />
-    </svg>
-  </div>
-
   <section id="projects" class="gallery">
     <ProjectGallery level={2} />
   </section>
 
-  <div class="curve" aria-hidden="true">
-    <svg viewBox="0 0 900 60" preserveAspectRatio="none">
-      <path d="M0 30 C 150 2 300 58 450 30 S 750 2 900 30" />
+  <div class="contact-curve" aria-hidden="true">
+    <svg viewBox="0 0 900 80" preserveAspectRatio="none">
+      <path d="M0 80 L0 34 C 180 72 360 4 540 34 S 780 72 900 42 L900 80 Z" />
     </svg>
   </div>
 
@@ -191,7 +193,7 @@
     justify-content: flex-end;
     padding: clamp(60px, 10vw, 120px) calc((100vw - var(--content)) / 2)
       clamp(40px, 6vw, 70px);
-    background: #fff66c;
+    background: #ffff00;
   }
 
   .title {
@@ -231,7 +233,7 @@
     top: 0;
     width: 0;
     height: 100%;
-    background: #fff66c;
+    background: #ffff00;
     mix-blend-mode: difference;
     pointer-events: none;
     transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -268,23 +270,42 @@
     font-size: 13px;
   }
 
-  .curve {
-    width: 100%;
-    height: 56px;
-    overflow: hidden;
+  .hero-curve {
+    position: relative;
+    width: 100vw;
+    height: 80px;
+    margin-top: -80px;
+    margin-left: calc(50% - 50vw);
+    pointer-events: none;
   }
 
-  .curve svg {
+  .hero-curve svg {
     display: block;
     width: 100%;
     height: 100%;
   }
 
-  .curve path {
-    fill: none;
-    stroke: var(--ink);
-    stroke-width: 2;
-    vector-effect: non-scaling-stroke;
+  .hero-curve path {
+    fill: var(--paper);
+  }
+
+  .contact-curve {
+    position: relative;
+    width: 100vw;
+    height: 80px;
+    margin-top: -80px;
+    margin-left: calc(50% - 50vw);
+    pointer-events: none;
+  }
+
+  .contact-curve svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .contact-curve path {
+    fill: #ffff00;
   }
 
   .about,
@@ -330,6 +351,15 @@
   .about-body p {
     font-size: 16px;
     line-height: 1.6;
+  }
+
+  .contact {
+    position: relative;
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    padding-left: calc((100vw - min(900px, 92vw)) / 2);
+    padding-right: calc((100vw - min(900px, 92vw)) / 2);
+    background: #ffff00;
   }
 
   .contact p {

@@ -22,7 +22,7 @@
     <button class:active={sort === "featured"} on:click={() => (sort = "featured")}>
       featured
     </button>
-    <button class:active={sort === "date"} on:click={() => (sort = "date")}>date</button>
+    <button class:active={sort === "date"} on:click={() => (sort = "date")}>all</button>
   </div>
 </div>
 
