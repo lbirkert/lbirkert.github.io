@@ -89,7 +89,7 @@
     const aWidth = a.getBoundingClientRect().width;
     const bWidth = b.getBoundingClientRect().width;
     const total = stacked ? Math.max(aWidth, bWidth) : aWidth + bWidth + titleGap;
-    const size = Math.max(32, ((100 * titleEl.clientWidth) / total) * 0.92);
+    const size = Math.max(32, ((100 * titleEl.clientWidth) / total) * 0.966);
 
     titleEl.style.fontSize = `${size}px`;
   }
