@@ -252,12 +252,12 @@
     <div class="about-body" data-reveal>
       <img src="/profile.webp" alt="Lucas Birkert" />
       <p>
-        Hi, I am Lucas and I love building stuff.<br />
-        My main focus is web development, but I keep drifting into embedded
-        systems, robotics and low level code. I like projects that have to work outside a tutorial:
-        sensors in a field, a game jam build, a small tool that fixes an
-        annoyance. Most of what I make starts with a question and ends with
-        something I can show.
+        👋 Hi, I am Lucas and I love building stuff.<br />
+        From designing web pages to writing low level programs that run on
+        embedded systems. I like applying theory to things I can grasp. Whether
+        it is building sensor networks for agriculture, designing clones of
+        devices I can build myself or writing digital software tools and
+        frameworks.
       </p>
     </div>
 
