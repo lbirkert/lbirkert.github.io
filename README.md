@@ -2,7 +2,7 @@
 
 Portfolio and project write-ups at [lbirkert.github.io](https://lbirkert.github.io).
 
-The portfolio is a SvelteKit site built with the static adapter. The gallery component in `src/lib/ProjectGallery.svelte` is used on the landing page and at `/projects`. Its data lives in `src/lib/projects.ts`. The blog is a Hugo site in `blog/` and is published at `/blog/`. Posts support fenced code blocks and Mermaid diagrams.
+The portfolio is a single SvelteKit landing page built with the static adapter. The gallery component in `src/lib/ProjectGallery.svelte` gets its data from `src/lib/projects.ts`. The blog is a Hugo site in `blog/` and is published at `/blog/`. Posts support fenced code blocks and Mermaid diagrams.
 
 ## Development
 
