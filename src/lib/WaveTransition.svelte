@@ -63,7 +63,7 @@
 
     const onScroll = () => {
       const y = window.scrollY;
-      scrollTime += Math.abs(y - lastY) * 0.006;
+      scrollTime += Math.abs(y - lastY) * 0.015;
       lastY = y;
     };
 

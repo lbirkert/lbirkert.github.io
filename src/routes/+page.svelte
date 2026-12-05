@@ -2,7 +2,7 @@
   import { onMount, tick } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
   import WaveTransition from "$lib/WaveTransition.svelte";
-  import { typeReveal } from "$lib/reveal";
+  import { reveal } from "$lib/reveal";
 
   const word = "LUCAS BIRKERT";
   const titleGap = 0;
@@ -245,9 +245,8 @@
     speed={0.7}
   />
 
-  <section id="about" class="about" use:typeReveal={{ command: "cat about.txt" }}>
+  <section id="about" class="about" use:reveal>
     <div class="big-head">
-      <p class="command"><span class="command-prompt" data-command-prompt>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
       <h2 data-reveal>about/</h2>
     </div>
     <div class="about-body" data-reveal>
@@ -323,7 +322,7 @@
     speed={0.9}
   />
 
-  <section id="projects" class="gallery" use:typeReveal={{ command: "ls projects/" }}>
+  <section id="projects" class="gallery" use:reveal>
     <ProjectGallery level={2} />
   </section>
 
@@ -333,9 +332,8 @@
     speed={0.8}
   />
 
-  <section id="contact" class="contact" use:typeReveal={{ command: "cat contact.txt" }}>
+  <section id="contact" class="contact" use:reveal>
     <div class="big-head">
-      <p class="command"><span class="command-prompt" data-command-prompt>$</span> <span data-command-text></span><span class="command-cursor" data-command-cursor aria-hidden="true"></span></p>
       <h2 data-reveal>contact/</h2>
     </div>
     <p data-reveal>

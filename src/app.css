@@ -83,48 +83,12 @@ a:hover {
 [data-reveal] {
   opacity: 0;
   transform: translateY(14px);
-  transition: opacity 0.7s ease calc(var(--reveal-index, 0) * 180ms),
-    transform 0.7s ease calc(var(--reveal-index, 0) * 180ms);
+  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
 [data-reveal].revealed {
   opacity: 1;
   transform: none;
-}
-
-[data-command-text] {
-  font-size: 17px;
-  font-weight: 700;
-}
-
-.command-prompt,
-.command-cursor {
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-
-.command-prompt.visible,
-.command-cursor.visible {
-  opacity: 1;
-}
-
-.command-cursor {
-  display: inline-block;
-  width: 2px;
-  height: 1em;
-  margin-left: -0.6em;
-  background: currentColor;
-  vertical-align: -0.12em;
-}
-
-.command-cursor.visible {
-  animation: command-blink 0.8s steps(1, end) infinite;
-}
-
-@keyframes command-blink {
-  50% {
-    opacity: 0;
-  }
 }
 
 @media (prefers-reduced-motion) {
