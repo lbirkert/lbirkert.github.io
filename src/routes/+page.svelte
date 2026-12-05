@@ -2,15 +2,15 @@
   import { onMount } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
 
-  let intro = true;
+  let done = false;
 
   onMount(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      intro = false;
+      done = true;
       return;
     }
 
-    const timer = setTimeout(() => (intro = false), 60);
+    const timer = setTimeout(() => (done = true), 60);
     return () => clearTimeout(timer);
   });
 </script>
@@ -22,28 +22,27 @@
 <main>
   <span id="top"></span>
 
-  <header class="hero" class:done={!intro}>
-    <img
-      class="intro-logo"
-      src="/brand/logo/svg/logo_intro.svg"
-      alt=""
-      aria-hidden="true"
-    />
-
-    <h1 class="title-row" aria-label="Lucas Birkert">
-      <span class="word lucas">
-        <svg viewBox="0 0 420 150" aria-hidden="true" focusable="false">
-          <text x="0" y="120" textLength="420" lengthAdjust="spacingAndGlyphs">
-            LUCAS
-          </text>
-        </svg>
+  <header class="hero" class:done>
+    <h1 class="title-stage" aria-label="Lucas Birkert">
+      <span class="slot a">
+        <span class="mask">
+          <span class="logo-rect" aria-hidden="true"></span>
+          <svg viewBox="0 0 430 150" aria-hidden="true" focusable="false">
+            <text x="0" y="120" textLength="430" lengthAdjust="spacingAndGlyphs">
+              LUCAS
+            </text>
+          </svg>
+        </span>
       </span>
-      <span class="word birkert">
-        <svg viewBox="0 0 480 150" aria-hidden="true" focusable="false">
-          <text x="0" y="120" textLength="480" lengthAdjust="spacingAndGlyphs">
-            BIRKERT
-          </text>
-        </svg>
+      <span class="slot b">
+        <span class="mask">
+          <span class="logo-rect" aria-hidden="true"></span>
+          <svg viewBox="0 0 550 150" aria-hidden="true" focusable="false">
+            <text x="0" y="120" textLength="550" lengthAdjust="spacingAndGlyphs">
+              BIRKERT
+            </text>
+          </svg>
+        </span>
       </span>
     </h1>
 
@@ -91,6 +90,7 @@
   }
 
   .hero {
+    --content: min(900px, 92vw);
     position: relative;
     min-height: clamp(280px, 36vw, 420px);
     display: flex;
@@ -99,56 +99,92 @@
     padding: clamp(60px, 10vw, 120px) 0 clamp(40px, 6vw, 70px);
   }
 
-  .intro-logo {
-    position: absolute;
-    left: 50%;
-    top: 45%;
-    width: clamp(110px, 22vw, 190px);
-    height: auto;
-    transform: translate(-50%, -50%);
-    transition: opacity 0.35s ease 0.1s;
-  }
-
-  .hero.done .intro-logo {
-    opacity: 0;
-  }
-
-  .title-row {
+  .title-stage {
     display: flex;
     gap: 2%;
     width: 100%;
     margin: 0;
-    overflow: hidden;
+    padding-left: 0;
   }
 
-  .word {
+  .slot {
     display: block;
-    width: 0;
-    overflow: hidden;
+    position: relative;
     transition: width 0.85s cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
-  .hero.done .word.lucas {
-    width: 43%;
+  .slot.a {
+    width: 28px;
   }
 
-  .hero.done .word.birkert {
-    width: 55%;
+  .slot.b {
+    width: 62px;
     transition-delay: 0.18s;
   }
 
-  .word svg {
-    display: block;
-    width: 100%;
-    height: auto;
+  .hero.done .slot.a {
+    width: 43%;
   }
 
-  .word text {
+  .hero.done .slot.b {
+    width: 55%;
+  }
+
+  .mask {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: clamp(95px, 13vw, 150px);
+    overflow: hidden;
+  }
+
+  .mask svg {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: auto;
+    display: block;
+  }
+
+  .slot.a .mask svg {
+    width: calc(var(--content) * 0.43);
+  }
+
+  .slot.b .mask svg {
+    width: calc(var(--content) * 0.55);
+  }
+
+  .mask text {
     font-family: var(--mono);
     font-size: 142px;
     font-weight: 700;
     letter-spacing: -0.05em;
     fill: var(--ink);
+  }
+
+  .logo-rect {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    display: block;
+    background: var(--ink);
+    transition: opacity 0.35s ease;
+  }
+
+  .slot.a .logo-rect {
+    width: 28px;
+    height: 72px;
+  }
+
+  .slot.b .logo-rect {
+    width: 62px;
+    height: 72px;
+  }
+
+  .hero.done .logo-rect {
+    opacity: 0;
   }
 
   .extras {
@@ -201,8 +237,9 @@
   }
 
   @media (prefers-reduced-motion) {
-    .intro-logo,
-    .word,
+    .title-stage,
+    .slot,
+    .logo-rect,
     .extras {
       transition: none;
     }

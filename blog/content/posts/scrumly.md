@@ -5,19 +5,19 @@ category: "Web app"
 summary: "A small self hostable SCRUM board for teams without a GitHub account."
 ---
 
-I want a scrum board for people who work together but do not live in GitHub. Scrumly is self hostable, uses one shared password and keeps the workflow small enough that a team can start using it in an afternoon.
+Some teams work together without living in GitHub. Scrumly is a self hostable SCRUM board with one shared password, small enough to start using in an afternoon.
 
 ## March 2023: spec first, then database
 
-On 2 March I start with markdown specs for Comment, Login, Member, Project, Role, Team and Issue. They still carry the old name `KOTW teams`. The same day I initialize Prisma, add a unique constraint to the login field, build login and add an issues page. The create-svelte demo pages go away immediately.
+Let's start on 2 March with markdown specs for Comment, Login, Member, Project, Role, Team and Issue. They still carry the old name `KOTW teams`. The same day Prisma is initialized, the login field gets a unique constraint, login works and an issues page exists. The create-svelte demo pages go away immediately.
 
 ## March 2023: collaboration layers
 
-Between 15 and 25 March I add comments, then make reopen and close work without JavaScript. A scrum board, a markdown renderer, member invites, avatars, a random generator and a loading indicator follow. The pattern is clear in the commit log: I keep adding ways for a small team to see what is happening without sending emails.
+Next step is making the board useful for a team. Between 15 and 25 March comments arrive, then reopen and close work without JavaScript. A scrum board, a markdown renderer, member invites, avatars, a random generator and a loading indicator follow. The commit log shows a clear pattern: remove the need to send an email for every small update.
 
 ## April and May 2023: the model rewrite
 
-In April I refactor the team models and introduce a new task and scrum system. Composite keys keep tasks tied to their project.
+In April the team models are refactored and a new task and scrum system goes in. Composite keys keep tasks tied to their project.
 
 ```prisma
 model Scrum {
@@ -56,11 +56,11 @@ export async function system(
 }
 ```
 
-I add task import and a converter for the old scrumblr format, then start on snapshots. The fixes in this stretch are practical: a 500 on SSR code, an assignment bug, and a case where the done state changed without a real change.
+Task import and a converter for the old scrumblr format follow, then snapshots. The fixes in this stretch are practical: a 500 on SSR code, an assignment bug, and a done state changing without a real change. This shows what happens when a data model grows faster than its UI.
 
 ## Summer 2023 to 2025: polish and rename
 
-I add an experimental light theme, fix white mode, add a member page, adjust mobile padding, remove the tab bar and make the scrum view fullscreen. In 2024 the project becomes Scrumly. The package name changes from `kotw-teams` to `scrumly`, the old page title goes away and logos arrive. By October 2025 I add more logging and update the README.
+An experimental light theme arrives, then white mode fixes, a member page, mobile padding, a removed tab bar and a fullscreen scrum view. In 2024 the project becomes Scrumly. The package name changes from `kotw-teams` to `scrumly`, the old page title goes away and logos arrive. By October 2025 more logging and an updated README follow.
 
 ## Links
 

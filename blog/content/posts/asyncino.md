@@ -5,17 +5,17 @@ category: "Arduino library"
 summary: "Non blocking delay, pulseIn and pin listeners for Arduino sketches."
 ---
 
-`delay()` freezes the whole sketch. I want to wait for half a second while the display and buttons keep working, so asyncino gives Arduino non blocking delays, pulse measurement and pin listeners. One call in `loop()` runs everything that is pending.
+`delay()` freezes the whole sketch. The idea behind asyncino is to wait for half a second while the display and buttons keep working. One call in `loop()` runs every pending job.
 
 ## 30 September 2023: one big header
 
-The first commit puts all of it into a single 189 line `src/asyncino.h`: `delay`, `delayMicroseconds`, `pulseIn`, `pulseInLong`, two fixed size pools and the `asyncino()` loop. The examples show an ultrasonic sensor and a repeating interval. The library is version 0.0.1.
+Let's start with the first commit. A single 189 line `src/asyncino.h` holds `delay`, `delayMicroseconds`, `pulseIn`, `pulseInLong`, two fixed size pools and the `asyncino()` loop. Examples cover an ultrasonic sensor and a repeating interval. The library is version 0.0.1.
 
-The same day I add a gitignore, tidy the examples and rename `README` to `README.md`. The file is deleted and re-added before it settles, then edited four more times. I bump the version to 0.0.2 and add an arduino-lint workflow that later becomes strict.
+The same day a gitignore arrives, examples get tidied and `README` becomes `README.md`. The file is deleted and re-added before it settles, then edited four more times. A version bump to 0.0.2 and an arduino-lint workflow follow, later tightened to strict compliance.
 
 ## 1 October: IDs force a refactor
 
-Adding cancellable jobs breaks the single header idea. I split it into `delay.h`, `pulsein.h` and `id.h`. Every scheduled job returns an `AId`, and `clearDelay` or `clearPulseIn` can remove one before it runs.
+Next step is cancellable jobs, which breaks the single header idea. The code splits into `delay.h`, `pulsein.h` and `id.h`. Every scheduled job returns an `AId`, and `clearDelay` or `clearPulseIn` can remove one before it runs.
 
 ```c
   for (int i = 0; i < asyncino_delay_len; i++) {
@@ -31,7 +31,7 @@ Adding cancellable jobs breaks the single header idea. I split it into `delay.h`
   }
 ```
 
-I add a clear example, SPDX headers and default pool size macros. The ID pool size changes from the sum of the pools plus one to just the sum, and the counter starts at one so zero can act as a sentinel.
+A clear example, SPDX headers and default pool size macros follow. The ID pool size changes from the sum of the pools plus one to just the sum, and the counter starts at one so zero can act as a sentinel.
 
 ## 2 October: listening to pins
 
@@ -54,9 +54,9 @@ bool listenShouldTrigger(int type, int last, int current) {
 }
 ```
 
-The last commit in the repository fixes the debounce example. It stores the returned delay ID, because before that `clearDelay(delayId)` could never cancel anything.
+The last commit fixes the debounce example. It stores the returned delay ID, because before that `clearDelay(delayId)` could never cancel anything. This shows how easy it is to miss an API detail when the example ignores a return value.
 
-Two rough edges stay. The ID ring buffer has a modulo after an early return, so it never wraps, and the safety bounds checks are optional and off by default. The library still does what the examples promise when the pool sizes are chosen carefully.
+Two rough edges stay. The ID ring buffer has a modulo after an early return, so it never wraps, and the safety bounds checks are optional and off by default. With sensible pool sizes, the library still does what the examples promise.
 
 ## Links
 
