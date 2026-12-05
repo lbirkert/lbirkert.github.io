@@ -113,6 +113,10 @@
     color: var(--paper);
   }
 
+  .entry:hover img {
+    filter: none;
+  }
+
   .top {
     display: flex;
     justify-content: space-between;

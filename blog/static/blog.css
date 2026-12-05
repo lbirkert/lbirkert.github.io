@@ -269,7 +269,6 @@ a:hover {
   width: 100%;
   height: auto;
   border: var(--line) solid var(--ink);
-  filter: grayscale(1) contrast(1.15);
   margin: 28px 0;
 }
 
