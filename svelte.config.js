@@ -8,8 +8,14 @@ const config = {
   preprocess: preprocess(),
 
   kit: {
-    adapter: adapter({
-    }),
+    adapter: adapter({}),
+    prerender: {
+      // The Hugo blog is built after the SvelteKit site.
+      handleHttpError: ({ path, message }) => {
+        if (path.startsWith("/blog")) return;
+        throw new Error(message);
+      },
+    },
   },
 };
 

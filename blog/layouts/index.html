@@ -1,0 +1,24 @@
+{{ define "main" }}
+<main class="wrap">
+  <div class="page-head">
+    <h1>Blog</h1>
+    <p>Notes on things I built.</p>
+  </div>
+
+  <ul class="posts">
+    {{ range .Site.RegularPages.ByDate.Reverse }}
+    <li>
+      <article>
+        <div class="meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span>{{ .Params.category }}</span>
+        </div>
+        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+        <p>{{ .Summary | plainify }}</p>
+        <a class="read" href="{{ .RelPermalink }}">Read post</a>
+      </article>
+    </li>
+    {{ end }}
+  </ul>
+</main>
+{{ end }}
