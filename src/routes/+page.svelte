@@ -4,7 +4,7 @@
   import WaveTransition from "$lib/WaveTransition.svelte";
 
   const word = "LUCAS BIRKERT";
-  const titleGap = 14;
+  const titleGap = 4;
 
   let typed = 0;
   let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
@@ -386,7 +386,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: 14px;
+    gap: 4px;
     width: 100%;
     margin: 0;
     color: var(--ink);
