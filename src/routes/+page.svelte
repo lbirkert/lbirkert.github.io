@@ -173,6 +173,70 @@
         something I can show.
       </p>
     </div>
+
+    <div class="cv">
+      <h3>kurzlebenslauf</h3>
+
+      <div class="cv-item">
+        <img class="cv-logo" src="/logos/rosslight.webp" alt="rosslight GmbH" />
+        <div>
+          <strong>Embedded Software Engineer</strong>
+          <p>rosslight GmbH · Part-time</p>
+          <p>Sep 2025 - Present · 1 yr 4 mos · Germany</p>
+          <p>
+            Focus on working with embedded software libraries responsible for
+            reliable communication with IoT devices. Work on automation and code
+            generation for quicker integration with specifications.
+          </p>
+          <p>Embedded Devices, C and +3 skills</p>
+        </div>
+      </div>
+
+      <div class="cv-item">
+        <img class="cv-logo" src="/logos/wuerth.svg" alt="Würth Group" />
+        <div>
+          <strong>Mobile Application Developer</strong>
+          <p>Würth Group · Part-time</p>
+          <p>Mar 2024 - Jun 2025 · 1 yr 4 mos · Germany · Hybrid</p>
+          <p>
+            Responsible for the design, development, and maintenance of mobile
+            applications integrated with IoT devices, with a strong focus on
+            Bluetooth Low Energy (BLE) communication.
+          </p>
+          <p>Flutter, Design and +3 skills</p>
+        </div>
+      </div>
+
+      <div class="cv-item">
+        <span class="cv-placeholder" aria-hidden="true"></span>
+        <div>
+          <strong>Web Developer</strong>
+          <p>Freelance · Freelance</p>
+          <p>Apr 2022 - Mar 2024 · 2 yrs · Germany</p>
+          <p>Svelte, JavaScript and +3 skills</p>
+        </div>
+      </div>
+
+      <h4>education</h4>
+
+      <div class="cv-item">
+        <img class="cv-logo" src="/logos/tud.svg" alt="Technische Universität Dresden" />
+        <div>
+          <strong>Technische Universität Dresden</strong>
+          <p>Master's Degree, Computer Engineering</p>
+          <p>Oct 2026 - Oct 2031</p>
+        </div>
+      </div>
+
+      <div class="cv-item">
+        <img class="cv-logo" src="/logos/ganerben.jpg" alt="Ganerben Gymnasium Künzelsau" />
+        <div>
+          <strong>Ganerben Gymnasium Künzelsau</strong>
+          <p>Abitur</p>
+          <p>Aug 2018 - Jun 2026</p>
+        </div>
+      </div>
+    </div>
   </section>
 
   <div class="curve" style="--curve-color: #fff" aria-hidden="true">
@@ -404,6 +468,55 @@
   .about-body p {
     font-size: 16px;
     line-height: 1.6;
+  }
+
+  .about ::selection {
+    background: #fff;
+    color: #000;
+  }
+
+  .cv {
+    margin-top: 64px;
+  }
+
+  .cv h3,
+  .cv h4 {
+    font-size: 22px;
+    margin-bottom: 16px;
+  }
+
+  .cv h4 {
+    margin-top: 48px;
+  }
+
+  .cv-item {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 18px;
+    align-items: start;
+    border-top: 1px solid currentColor;
+    padding: 20px 0;
+  }
+
+  .cv-logo,
+  .cv-placeholder {
+    display: block;
+    width: 60px;
+    height: 40px;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
+
+  .cv-item strong {
+    display: block;
+    font-size: 15px;
+    margin-bottom: 6px;
+  }
+
+  .cv-item p {
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 4px;
   }
 
   .contact p {
