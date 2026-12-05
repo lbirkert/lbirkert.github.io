@@ -185,7 +185,7 @@
     <ProjectGallery level={2} />
   </section>
 
-  <div class="curve" style="--curve-color: #fff" aria-hidden="true">
+  <div class="curve" style="--curve-color: #ffff20" aria-hidden="true">
     <svg viewBox="0 0 900 80" preserveAspectRatio="none">
       <path d="M0 80 L0 38 C 180 4 360 72 540 38 S 780 4 900 30 L900 80 Z" />
     </svg>
@@ -221,7 +221,7 @@
     flex-direction: column;
     justify-content: flex-end;
     padding: clamp(60px, 10vw, 120px) calc((100vw - min(900px, 92vw)) / 2)
-      clamp(120px, 16vw, 210px);
+      clamp(200px, 22vw, 300px);
     background: #ffff20;
   }
 
@@ -336,7 +336,7 @@
   .about,
   .gallery,
   .contact {
-    padding: 110px 0 130px;
+    padding: 110px 0 220px;
   }
 
   .about,
