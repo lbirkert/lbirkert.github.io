@@ -50,7 +50,7 @@ The network contains three trainable layers. The input layer simply provides the
 
 Each connection has an associated weight, and each neuron has a bias. These parameters determine how strongly information from previous neurons influences the next layer.
 
-For a layer with \(n\) input neurons and \(m\) output neurons, its weight matrix has dimensions \(n \times m\). The bias can be represented as an additional row in that matrix.
+For a layer with $n$ input neurons and $m$ output neurons, its weight matrix has dimensions $n \times m$. The bias can be represented as an additional row in that matrix.
 
 Consequently, the complete network has three weight matrices:
 
@@ -81,9 +81,9 @@ def init_layer(nodes):
 
 The standard deviation is proportional to the inverse square root of the number of input neurons:
 
-\[
+$$
 \sigma = \frac{1}{\sqrt{n_{\text{in}}}}
-\]
+$$
 
 This helps maintain a reasonable scale for the signals as they propagate through the network.
 
@@ -100,22 +100,22 @@ Each layer performs two operations:
 
 For a layer, the calculation can be expressed as:
 
-\[
+$$
 z = xW + b
-\]
+$$
 
 Here:
 
-- \(x\) represents the input activations.
-- \(W\) represents the weights.
-- \(b\) represents the biases.
-- \(z\) represents the weighted sums before activation.
+- $x$ represents the input activations.
+- $W$ represents the weights.
+- $b$ represents the biases.
+- $z$ represents the weighted sums before activation.
 
 The activation function then transforms the result:
 
-\[
+$$
 a = f(z)
-\]
+$$
 
 The resulting activations become the inputs for the next layer.
 
@@ -123,9 +123,9 @@ The resulting activations become the inputs for the next layer.
 
 The hidden layers use the Rectified Linear Unit (ReLU) activation function:
 
-\[
+$$
 \operatorname{ReLU}(x) = \max(0,x)
-\]
+$$
 
 Negative values become zero, while positive values remain unchanged.
 
@@ -133,13 +133,13 @@ This introduces non-linearity into the network. Without nonlinear activation fun
 
 ReLU is computationally inexpensive and has a particularly simple derivative:
 
-\[
+$$
 \operatorname{ReLU}'(x) =
 \begin{cases}
 0 & x \leq 0 \\
 1 & x > 0
 \end{cases}
-\]
+$$
 
 The derivative tells backpropagation how much a neuron's output changes when its input changes.
 
@@ -163,10 +163,10 @@ Unlike ReLU, softmax operates on the complete vector of output values. It transf
 
 Its mathematical definition is:
 
-\[
+$$
 \operatorname{softmax}(z_i) =
 \frac{e^{z_i}}{\sum_{j=1}^{10} e^{z_j}}
-\]
+$$
 
 Each output represents the normalized score associated with one digit.
 
@@ -240,16 +240,16 @@ The implementation uses mean squared error (MSE) to measure the difference betwe
 
 For ten output neurons, the loss for one example is:
 
-\[
+$$
 L = \frac{1}{10}
 \sum_{i=1}^{10}(p_i-y_i)^2
-\]
+$$
 
 Where:
 
-- \(p_i\) is the predicted output.
-- \(y_i\) is the expected output.
-- \(L\) is the resulting loss.
+- $p_i$ is the predicted output.
+- $y_i$ is the expected output.
+- $L$ is the resulting loss.
 
 A smaller loss means that the predicted output is closer to the expected target.
 
@@ -263,11 +263,11 @@ It determines how much each weight and bias contributed to the prediction error.
 
 Starting at the output layer, the algorithm calculates gradients and propagates them backwards through the hidden layers.
 
-For a weight matrix \(W\), the gradient describes how the loss changes when the corresponding weight changes:
+For a weight matrix $W$, the gradient describes how the loss changes when the corresponding weight changes:
 
-\[
+$$
 \frac{\partial L}{\partial W}
-\]
+$$
 
 The chain rule allows these derivatives to be calculated layer by layer.
 
@@ -295,21 +295,21 @@ The result is a collection of gradients for all trainable parameters.
 
 One important mathematical detail concerns the softmax derivative. Its full Jacobian is:
 
-\[
+$$
 \frac{\partial p_i}{\partial z_j}
 =
 p_i(\delta_{ij}-p_j)
-\]
+$$
 
-Where \(\delta_{ij}\) is 1 when the indices are equal and 0 otherwise.
+Where $\delta_{ij}$ is 1 when the indices are equal and 0 otherwise.
 
 This means that the outputs are coupled: changing one logit affects all the softmax probabilities.
 
 The simpler expression:
 
-\[
+$$
 p_i(1-p_i)
-\]
+$$
 
 only represents the diagonal terms of the softmax Jacobian. It is also the familiar derivative of the sigmoid function.
 
@@ -321,13 +321,13 @@ Once the gradients have been calculated, gradient descent updates the parameters
 
 The standard gradient descent update is:
 
-\[
+$$
 W_{\text{new}} =
 W_{\text{old}} -
 \eta \frac{\partial L}{\partial W}
-\]
+$$
 
-Here, \(\eta\) represents the learning rate.
+Here, $\eta$ represents the learning rate.
 
 A learning rate controls the size of each update. If it is too large, training can become unstable. If it is too small, learning can take a long time.
 

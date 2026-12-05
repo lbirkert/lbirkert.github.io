@@ -7,6 +7,13 @@
     {{ partial "footer.html" . }}
     <script src="{{ "mermaid.min.js" | relURL }}"></script>
     <script>
+      document.querySelectorAll("pre code.language-mermaid").forEach((code) => {
+        const diagram = document.createElement("div");
+        diagram.className = "mermaid";
+        diagram.textContent = code.textContent;
+        code.closest("pre").replaceWith(diagram);
+      });
+
       mermaid.initialize({
         startOnLoad: false,
         theme: "base",
@@ -22,6 +29,19 @@
         }
       });
       mermaid.run();
+    </script>
+    <script src="{{ "katex/katex.min.js" | relURL }}"></script>
+    <script src="{{ "katex/auto-render.min.js" | relURL }}"></script>
+    <script>
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "\\[", right: "\\]", display: true },
+          { left: "\\(", right: "\\)", display: false },
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false
+      });
     </script>
     <script>
       document.querySelectorAll(".prose pre").forEach((block) => {
