@@ -148,9 +148,9 @@ The following chart illustrates the ReLU function:
 ```mermaid
 xychart-beta
     title "ReLU activation function"
-    x-axis "Input (x)" [-4, -3, -2, -1, 0, 1, 2, 3, 4]
+    x-axis "Input (x)" [-4, -3.5, -3, -2.5, -2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]
     y-axis "Output" 0 --> 4
-    line [0, 0, 0, 0, 0, 1, 2, 3, 4]
+    line [0, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 1, 1.5, 2, 2.5, 3, 3.5, 4]
 ```
 
 An important consequence is that neurons receiving negative inputs produce no activation and have a zero local derivative. Such neurons do not contribute a gradient through that ReLU operation for the current input.
@@ -192,9 +192,9 @@ The following chart illustrates how one softmax output changes when its logit in
 ```mermaid
 xychart-beta
     title "Softmax output probability"
-    x-axis "Selected logit" [-6, -4, -2, 0, 2, 4, 6]
+    x-axis "Selected logit" [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
     y-axis "Probability" 0 --> 1
-    line [0.0003, 0.002, 0.0149, 0.1, 0.4519, 0.8585, 0.9571]
+    line [0.0003, 0.0007, 0.002, 0.0055, 0.0148, 0.0393, 0.1, 0.2319, 0.4509, 0.6906, 0.8585, 0.9428, 0.9782]
 ```
 
 This demonstrates how a higher logit increases the corresponding output probability while the other outputs collectively receive a smaller share.
@@ -296,9 +296,7 @@ The result is a collection of gradients for all trainable parameters.
 One important mathematical detail concerns the softmax derivative. Its full Jacobian is:
 
 $$
-\frac{\partial p_i}{\partial z_j}
-=
-p_i(\delta_{ij}-p_j)
+\frac{\partial p_i}{\partial z_j} = p_i(\delta_{ij}-p_j)
 $$
 
 Where $\delta_{ij}$ is 1 when the indices are equal and 0 otherwise.
