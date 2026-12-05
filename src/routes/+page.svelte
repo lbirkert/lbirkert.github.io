@@ -4,6 +4,7 @@
   import WaveTransition from "$lib/WaveTransition.svelte";
 
   const word = "LUCAS BIRKERT";
+  const titleGap = 14;
 
   let typed = 0;
   let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
@@ -54,11 +55,53 @@
     cursorHeight = marker.height;
   }
 
-  function setSelection(start: Marker, end: Marker) {
-    selectionX = start.x - 8;
-    selectionY = start.y;
-    selectionHeight = start.height;
-    selectionWidth = end.x - start.x + 16;
+  async function measureSelection() {
+    await tick();
+    const typed = titleEl.querySelector(".word.a .typed") as HTMLElement | null;
+    if (!typed) return { x: -8, y: 0, width: 0, height: 0 };
+
+    const node = typed.firstChild as Text | null;
+    if (!node) return { x: -8, y: 0, width: 0, height: 0 };
+
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const rect = range.getBoundingClientRect();
+    const wordRect = typed.getBoundingClientRect();
+    const titleRect = titleEl.getBoundingClientRect();
+
+    return {
+      x: rect.left - titleRect.left - 8,
+      y: wordRect.top - titleRect.top,
+      width: rect.width + 16,
+      height: wordRect.height
+    };
+  }
+
+  function setSelection(marker: { x: number; y: number; width: number; height: number }) {
+    selectionX = marker.x;
+    selectionY = marker.y;
+    selectionWidth = marker.width;
+    selectionHeight = marker.height;
+  }
+
+  async function fitTitle() {
+    await tick();
+    if (!titleEl) return;
+
+    const a = titleEl.querySelector(".word.a .ghost") as HTMLElement | null;
+    const b = titleEl.querySelector(".word.b .ghost") as HTMLElement | null;
+    if (!a || !b) return;
+
+    titleEl.style.fontSize = "100px";
+    await tick();
+
+    const stacked = window.matchMedia("(max-width: 640px)").matches;
+    const aWidth = a.getBoundingClientRect().width;
+    const bWidth = b.getBoundingClientRect().width;
+    const total = stacked ? Math.max(aWidth, bWidth) : aWidth + bWidth + titleGap;
+    const size = Math.max(32, ((100 * titleEl.clientWidth) / total) * 0.92);
+
+    titleEl.style.fontSize = `${size}px`;
   }
 
   onMount(() => {
@@ -96,10 +139,24 @@
     updateNav();
     window.addEventListener("scroll", updateNav, { passive: true });
 
+    const refreshMarkers = async () => {
+      if (phase === "selecting") {
+        setSelection(await measureSelection());
+      } else {
+        placeCursor(await measure(typed));
+      }
+    };
+
+    const onResize = () => fitTitle().then(refreshMarkers);
+
+    fitTitle().then(refreshMarkers);
+    document.fonts?.ready.then(onResize);
+    window.addEventListener("resize", onResize);
+
     if (reduced) {
       typed = word.length;
       phase = "selecting";
-      Promise.all([measure(0), measure(5)]).then(([start, end]) => setSelection(start, end));
+      measureSelection().then(setSelection);
     } else {
       measure(0).then(placeCursor);
 
@@ -118,14 +175,12 @@
               timers.push(
                 setTimeout(async () => {
                   phase = "back2";
-                  const start = await measure(0);
-                  placeCursor(start);
-                  const end = await measure(5);
+                  placeCursor(await measure(0));
 
                   timers.push(
-                    setTimeout(() => {
+                    setTimeout(async () => {
                       phase = "selecting";
-                      setSelection(start, end);
+                      setSelection(await measureSelection());
                     }, 420)
                   );
                 }, 420)
@@ -141,6 +196,7 @@
     return () => {
       timers.forEach(clearTimeout);
       window.removeEventListener("scroll", updateNav);
+      window.removeEventListener("resize", onResize);
       root.style.removeProperty("--nav-bg");
       root.style.removeProperty("--nav-fg");
       root.style.removeProperty("--logo-filter");
@@ -196,7 +252,6 @@
     colors={["#000", "#111", "#000"]}
     height={90}
     speed={0.7}
-    intensity={1}
   />
 
   <section id="about" class="about">
@@ -207,9 +262,9 @@
     <div class="about-body">
       <img src="/profile.webp" alt="Lucas Birkert" />
       <p>
-        Hi, I am Lucas and I love building stuff. My main focus is web
-        development, but I keep drifting into embedded systems, robotics and low
-        level code. I like projects that have to work outside a tutorial:
+        Hi, I am Lucas and I love building stuff.<br />
+        My main focus is web development, but I keep drifting into embedded
+        systems, robotics and low level code. I like projects that have to work outside a tutorial:
         sensors in a field, a game jam build, a small tool that fixes an
         annoyance. Most of what I make starts with a question and ends with
         something I can show.
@@ -224,7 +279,7 @@
         <div>
           <strong>Embedded Software Engineer <span class="badge">Current</span></strong>
           <p>rosslight GmbH · Part-time</p>
-          <p>Sep 2025 - Present · 1 yr 4 mos · Germany</p>
+          <p>Sep 2025 - Present · Germany</p>
           <p>
             Focus on working with embedded software libraries responsible for
             reliable communication with IoT devices. Work on automation and code
@@ -239,7 +294,7 @@
         <div>
           <strong>Mobile Application Developer</strong>
           <p>Würth Group · Part-time</p>
-          <p>Mar 2024 - Jun 2025 · 1 yr 4 mos · Germany · Hybrid</p>
+          <p>Mar 2024 - Jun 2025 · Germany · Hybrid</p>
           <p>
             Responsible for the design, development, and maintenance of mobile
             applications integrated with IoT devices, with a strong focus on
@@ -275,7 +330,6 @@
     colors={["#fff", "#f4f4f4", "#fff"]}
     height={90}
     speed={0.9}
-    intensity={0.9}
   />
 
   <section id="projects" class="gallery">
@@ -286,7 +340,6 @@
     colors={["#ffff20", "#f5e91c", "#ffff20"]}
     height={90}
     speed={0.8}
-    intensity={1.1}
   />
 
   <section id="contact" class="contact">
@@ -299,6 +352,7 @@
       out in any way you like.
     </p>
     <p><a href="mailto:lucasbirkert@gmail.com">lucasbirkert@gmail.com</a></p>
+    <p><a href="https://discord.gg/Cq2UpzeTnm">discord</a></p>
     <p><a href="https://de.linkedin.com/in/lbirkert">linkedin.com/in/lbirkert</a></p>
     <p><a href="https://github.com/lbirkert">github.com/lbirkert</a></p>
   </section>
@@ -332,11 +386,12 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
+    gap: 14px;
     width: 100%;
     margin: 0;
     color: var(--ink);
     font-family: var(--mono);
-    font-size: clamp(52px, 10vw, 128px);
+    font-size: 100px;
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.06em;
@@ -345,15 +400,8 @@
 
   .word {
     position: relative;
+    z-index: 1;
     display: block;
-  }
-
-  .word.a {
-    width: 44%;
-  }
-
-  .word.b {
-    width: 56%;
   }
 
   .ghost {
@@ -384,6 +432,10 @@
     opacity: 0;
   }
 
+  .selecting .word.a .typed {
+    color: #ffff20;
+  }
+
   .selection {
     position: absolute;
     left: -8px;
@@ -391,12 +443,9 @@
     width: 0;
     height: 100%;
     background: var(--ink);
+    z-index: 0;
     pointer-events: none;
     transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
-
-  .selecting .word.a .typed {
-    color: #ffff20;
   }
 
   @keyframes blink {
@@ -564,7 +613,7 @@
   @media (max-width: 640px) {
     .title {
       flex-direction: column;
-      font-size: clamp(52px, 14vw, 88px);
+      gap: 0;
     }
 
     .word.a,

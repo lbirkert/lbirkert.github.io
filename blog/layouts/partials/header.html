@@ -1,7 +1,7 @@
 <header class="topbar">
-  <a class="brand" href="/">
+  <a class="brand" href="/" aria-label="Home">
     <img src="{{ "brand/logo/svg/logo_mark.svg" | relURL }}" alt="" />
-    <span>Lucas Birkert</span>
+    <span class="name">Lucas Birkert</span>
   </a>
 
   <button class="burger" id="menu-toggle" type="button" aria-label="Toggle navigation" aria-expanded="false">
@@ -25,18 +25,23 @@
   const nav = document.getElementById("main-nav");
 
   if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      const open = nav.classList.toggle("open");
+    const setOpen = (open) => {
+      nav.classList.toggle("open", open);
       toggle.classList.toggle("open", open);
       toggle.setAttribute("aria-expanded", String(open));
+      document.body.style.overflow = open ? "hidden" : "";
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(!nav.classList.contains("open"));
     });
 
     nav.addEventListener("click", (event) => {
-      if (event.target.closest("a")) {
-        nav.classList.remove("open");
-        toggle.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
-      }
+      if (event.target.closest("a")) setOpen(false);
+    });
+
+    window.addEventListener("beforeunload", () => {
+      document.body.style.overflow = "";
     });
   }
 </script>

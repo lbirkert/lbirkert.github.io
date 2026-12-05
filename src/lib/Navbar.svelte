@@ -1,9 +1,21 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
+  import { browser } from "$app/environment";
+
   let open = false;
+
+  function setOpen(value: boolean) {
+    open = value;
+    if (browser) document.body.style.overflow = open ? "hidden" : "";
+  }
+
+  onDestroy(() => {
+    if (browser) document.body.style.overflow = "";
+  });
 </script>
 
 <nav>
-  <a class="brand" href="/" aria-label="Home" on:click={() => (open = false)}>
+  <a class="brand" href="/" aria-label="Home" on:click={() => (setOpen(false))}>
     <img src="/brand/logo/svg/logo_mark.svg" alt="" />
     <span class="name">Lucas Birkert</span>
   </a>
@@ -14,7 +26,7 @@
     type="button"
     aria-label="Toggle navigation"
     aria-expanded={open}
-    on:click={() => (open = !open)}
+    on:click={() => (setOpen(!open))}
   >
     <svg viewBox="0 0 28 28" aria-hidden="true">
       <path d="M4 9 H24" />
@@ -24,10 +36,10 @@
   </button>
 
   <ul class:open>
-    <li><a href="/#about" on:click={() => (open = false)}>about</a></li>
-    <li><a href="/#projects" on:click={() => (open = false)}>projects</a></li>
-    <li><a href="/#contact" on:click={() => (open = false)}>contact</a></li>
-    <li><a href="/blog/" on:click={() => (open = false)}>blog</a></li>
+    <li><a href="/#about" on:click={() => (setOpen(false))}>about</a></li>
+    <li><a href="/#projects" on:click={() => (setOpen(false))}>projects</a></li>
+    <li><a href="/#contact" on:click={() => (setOpen(false))}>contact</a></li>
+    <li><a href="/blog/" on:click={() => (setOpen(false))}>blog</a></li>
   </ul>
 </nav>
 
@@ -98,6 +110,10 @@
     stroke-width: 2;
     transition: transform 0.25s ease, opacity 0.2s ease;
     transform-origin: 14px 14px;
+  }
+
+  .burger.open path {
+    transform-origin: 15.8px 14px;
   }
 
   .burger.open path:first-child {

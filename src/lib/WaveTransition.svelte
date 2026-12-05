@@ -5,7 +5,6 @@
   export let colors: string[] = ["#fff", "#fff", "#fff"];
   export let height = 90;
   export let speed = 1;
-  export let intensity = 1;
   export let scrollResponsive = true;
   export let stroke: string | null = null;
   export let fullBleed = true;
@@ -60,23 +59,12 @@
     if (root) observer.observe(root);
 
     let lastY = window.scrollY;
-    let lastTime = performance.now();
-    let boost = 0;
-    let stopTimer: ReturnType<typeof setTimeout>;
+    let scrollTime = 0;
 
     const onScroll = () => {
-      const now = performance.now();
       const y = window.scrollY;
-      const delta = y - lastY;
-      const elapsed = Math.max(16, now - lastTime);
-      const velocity = Math.abs(delta) / elapsed;
-
-      boost = Math.min(1, velocity * 18);
-      clearTimeout(stopTimer);
-      stopTimer = setTimeout(() => (boost = 0), 90);
-
+      scrollTime += Math.abs(y - lastY) * 0.002;
       lastY = y;
-      lastTime = now;
     };
 
     if (scrollResponsive) window.addEventListener("scroll", onScroll, { passive: true });
@@ -89,9 +77,9 @@
       const delta = Math.min(0.05, (now - lastFrame) / 1000);
       lastFrame = now;
 
-      timeCursor += delta * (1 + boost * intensity * 2.5);
+      timeCursor += delta;
 
-      if (visible) draw(timeCursor, densityForWidth());
+      if (visible) draw(timeCursor + scrollTime, densityForWidth());
 
       frame = requestAnimationFrame(tick);
     };
@@ -100,7 +88,6 @@
 
     return () => {
       cancelAnimationFrame(frame);
-      clearTimeout(stopTimer);
       observer.disconnect();
       if (scrollResponsive) window.removeEventListener("scroll", onScroll);
     };

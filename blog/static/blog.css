@@ -86,13 +86,16 @@ a:hover {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--paper);
+  background: var(--nav-bg, var(--paper));
+  color: var(--nav-fg, var(--ink));
+  transition: background-color 0.3s ease, color 0.3s ease;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   height: 44px;
-  padding: 0 24px;
+  padding: 0 20px;
+  font-size: 13px;
 }
 
 .brand {
@@ -101,7 +104,12 @@ a:hover {
   gap: 10px;
   border: 0;
   font-weight: 700;
-  font-size: 13px;
+  color: var(--nav-fg, var(--ink));
+}
+
+.brand:hover {
+  background: transparent;
+  color: var(--nav-fg, var(--ink));
 }
 
 .brand img {
@@ -112,6 +120,7 @@ a:hover {
   flex: 0 0 24px;
   object-fit: contain;
   display: block;
+  filter: var(--logo-filter, none);
 }
 
 .burger {
@@ -123,7 +132,7 @@ a:hover {
   padding: 2px;
   border: 0;
   background: transparent;
-  color: var(--ink);
+  color: var(--nav-fg, var(--ink));
   cursor: pointer;
 }
 
@@ -141,6 +150,10 @@ a:hover {
   transform-origin: 14px 14px;
 }
 
+.burger.open path {
+  transform-origin: 15.8px 14px;
+}
+
 .burger.open path:first-child {
   transform: translateY(5px) rotate(45deg);
 }
@@ -155,20 +168,23 @@ a:hover {
 
 .topbar nav {
   display: flex;
-  gap: 18px;
-  font-size: 13px;
+  gap: 16px;
+  list-style: none;
+  text-transform: lowercase;
+}
+
+.topbar a {
+  border: 0;
 }
 
 .topbar nav a {
-  border: 0;
-  border-bottom: 2px solid transparent;
-  padding: 4px 0;
+  border-bottom: 1px solid transparent;
 }
 
 .topbar nav a:hover {
   background: transparent;
-  color: var(--ink);
-  border-bottom-color: var(--ink);
+  color: var(--nav-fg, var(--ink));
+  border-bottom-color: var(--nav-fg, var(--ink));
 }
 
 .wrap {
@@ -370,11 +386,11 @@ footer {
   font-size: 12px;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 560px) {
   .topbar {
     flex-wrap: wrap;
     height: auto;
-    padding: 12px 16px;
+    padding: 10px 14px;
   }
 
   .burger {
@@ -396,15 +412,18 @@ footer {
     gap: 24px;
     width: 100vw;
     height: 100vh;
-    background: var(--paper);
-    color: var(--ink);
+    padding: 0;
+    background: var(--nav-bg, var(--paper));
+    color: var(--nav-fg, var(--ink));
   }
 
   .topbar nav.open a {
     font-size: 34px;
     font-weight: 700;
   }
+}
 
+@media (max-width: 620px) {
   .posts article {
     padding: 18px;
   }
