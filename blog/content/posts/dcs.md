@@ -17,6 +17,8 @@ Definitions come before code. A DCS unit is one robot, a group is a colony, and 
 
 The body is round on purpose. The unit turns in place, so a round outline does not change while it rotates and the navigation sensors always face forward. The load tray stays still while the chassis turns, which is what makes coupling possible later.
 
+<img src="/blog/images/dcs-exploded.webp" alt="Exploded view of a DCS unit with the top plate, load tray and sensor base" />
+
 ## Measuring the motors
 
 Measurement comes first. A sketch steps motor power from 10 to 255 and prints power and speed for each wheel. Separate harnesses cover power versus speed, speed error and correction, with Python scripts that read the serial stream and plot it.
