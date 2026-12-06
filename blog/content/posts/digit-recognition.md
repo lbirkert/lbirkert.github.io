@@ -5,9 +5,7 @@ category: "Machine learning"
 summary: "A neural network digit classifier implemented from scratch with NumPy, covering forward propagation, backpropagation and gradient descent."
 ---
 
-# Building a MNIST Classifier using Math
-
-Did you know you could build your own image clasifier using only math? You'd be supprised, it is not that difficult. Here we use only NumPy and Python's math capabilities for writing a MNIST digit recognition clasifier. There is no TensorFlow, PyTorch or other machine learning framework involved. Every step, from initializing the weights to calculating gradients and updating the network, is implemented explicitly.
+Did you know you could build your own image clasifier using only math? You'd be supprised, but it is doable. Here we use only NumPy and Python's math capabilities for writing a MNIST digit recognition clasifier. There is no TensorFlow, PyTorch or other machine learning framework involved. Every step, from initializing the weights to calculating gradients and updating the network, is implemented explicitly.
 
 ## Loading the dataset
 
