@@ -116,8 +116,12 @@
           1
         );
         if (!Number.isFinite(scale) || scale <= 0) scale = 1;
-        let x = 0;
-        let y = 0;
+
+        const imageRect = image.getBoundingClientRect();
+        const originX = imageRect.left + imageRect.width / 2 - bounds.left;
+        const originY = imageRect.top + imageRect.height / 2 - bounds.top;
+        let x = bounds.left + bounds.width / 2 - (imageRect.left + imageRect.width / 2);
+        let y = bounds.top + bounds.height / 2 - (imageRect.top + imageRect.height / 2);
         let dragging = false;
         let lastX = 0;
         let lastY = 0;
@@ -149,8 +153,8 @@
         zoomTarget = {
           zoomBy(factor, event) {
             const rect = stage.getBoundingClientRect();
-            const px = event.clientX - rect.left - rect.width / 2;
-            const py = event.clientY - rect.top - rect.height / 2;
+            const px = event.clientX - rect.left - originX;
+            const py = event.clientY - rect.top - originY;
             const next = Math.min(8, Math.max(0.1, scale * factor));
             const applied = next / scale;
             x = px - (px - x) * applied;
