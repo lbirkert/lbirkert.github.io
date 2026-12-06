@@ -5,7 +5,9 @@ category: "Machine learning"
 summary: "A neural network digit classifier implemented from scratch with NumPy, covering forward propagation, backpropagation and gradient descent."
 ---
 
-Did you know you could build your own image clasifier using only math? You'd be supprised, but it is doable. Here we use only NumPy and Python's math capabilities for writing a MNIST digit recognition clasifier. There is no TensorFlow, PyTorch or other machine learning framework involved. Every step, from initializing the weights to calculating gradients and updating the network, is implemented explicitly.
+Did you know you could build your own image classifier using only math? You'd be surprised, but it is doable. Here we use only NumPy and Python's math capabilities to write a MNIST digit recognition classifier.
+
+There is no TensorFlow, PyTorch or other machine learning framework involved. Every step, from initializing the weights to calculating gradients and updating the network, is implemented explicitly.
 
 ## Loading the dataset
 
@@ -36,9 +38,9 @@ train_x, train_y = load_dataset("datasets/mnist_train.csv")
 test_x, test_y = load_dataset("datasets/mnist_test.csv")
 ```
 
-Each image is labeled by an integer $i$ in the [0, 9] range specifying which digit it shows.
+Each image is labeled by an integer \(i\) in the [0, 9] range specifying which digit it shows.
 
-We convert these integer labels into so-called one-hot vectors, where the $i+1$-th number is one and all other numbers are zero.
+We convert these integer labels into so-called one-hot vectors, where the element at index \(i\) is one and all other elements are zero.
 
 For example, the digit 3 becomes:
 
@@ -117,7 +119,7 @@ $$
 z=x_1w_1+x_2w_2+x_3w_3+b
 $$
 
-Here, $x_i$ represents an input, $w_i$ its corresponding weight, and $b$ the bias.
+Here, \(x_i\) represents an input, \(w_i\) its corresponding weight, and \(b\) the bias.
 
 For an entire layer, we can express the same calculation using matrix multiplication:
 
@@ -125,7 +127,23 @@ $$
 z=xW+b
 $$
 
-For a layer with $n$ input neurons and $m$ output neurons, its weight matrix has dimensions $n \times m$. The bias is represented by a separate vector containing one value for each output neuron.
+For a layer with \(n\) input neurons and \(m\) output neurons, its weight matrix has dimensions \(n \times m\). The bias is represented by a separate vector containing one value for each output neuron.
+
+For example, consider the connection between our input layer and the first hidden layer. We have 784 input neurons and 10 output neurons, so the weight matrix looks like this:
+
+$$
+W_1 =
+\begin{bmatrix}
+w_{1,1} & w_{1,2} & \cdots & w_{1,10} \\
+w_{2,1} & w_{2,2} & \cdots & w_{2,10} \\
+\vdots & \vdots & \ddots & \vdots \\
+w_{784,1} & w_{784,2} & \cdots & w_{784,10}
+\end{bmatrix}
+$$
+
+Each entry represents the weight of a connection between an input neuron and an output neuron.
+
+Multiplying our input vector by this matrix calculates the weighted sums for all 10 output neurons simultaneously. We then add the bias vector, which contains one bias value for each output neuron.
 
 Consequently, the complete network has three weight matrices:
 
@@ -141,32 +159,7 @@ The network therefore contains 8,060 trainable parameters.
 
 Forward propagation is the process of passing an image through the network to obtain a prediction.
 
-Each layer performs two operations:
-
-1. Calculate a weighted sum of its inputs.
-2. Apply an activation function to the result.
-
-Consider a network with one input neuron, one hidden neuron and one output neuron.
-
-```mermaid
-flowchart LR
-    A["Input x"] --> B["Hidden neuron"]
-    B --> C["Output"]
-```
-
-The hidden neuron calculates:
-
-$$
-z_1=xw_1+b_1
-$$
-
-The output neuron then calculates:
-
-$$
-z_2=z_1w_2+b_2
-$$
-
-For larger networks, we can express the same operations using matrix multiplication.
+Each layer takes the values from the previous layer, calculates a weighted sum, and adds a bias.
 
 For our network, the calculations become:
 
@@ -182,15 +175,97 @@ $$
 z_3=a_2W_3+b_3
 $$
 
-Here, $a_1$ and $a_2$ represent the activations of the hidden layers.
+Here, \(a_1\) and \(a_2\) represent the output values of the two hidden layers, which are passed on to the next layer.
+
+We will see how these values are calculated in the next section.
 
 ## Activation functions
 
 So far, we have only calculated linear combinations of our inputs.
 
-This is a problem because stacking multiple linear transformations is still equivalent to a single linear transformation. Our network would therefore be unable to learn more complex relationships between its inputs.
+But why is that a problem?
 
-This is why we need activation functions. They introduce nonlinearities into the network, allowing it to learn more complex functions.
+Let's look at a very small feedforward neural network with one input neuron, one hidden neuron, and one output neuron.
+
+Without any additional operations between the layers, the network would perform the following calculations:
+
+$$
+z_1=xw_1+b_1
+$$
+
+$$
+z_2=z_1w_2+b_2
+$$
+
+By substituting the first equation into the second, we get:
+
+$$
+z_2=(xw_1+b_1)w_2+b_2
+$$
+
+Expanding the equation gives us:
+
+$$
+z_2=xw_1w_2+b_1w_2+b_2
+$$
+
+We can simplify this further by combining the weights and biases:
+
+$$
+z_2=xw'+b'
+$$
+
+As you can see, despite having two layers, the network is still just a simple linear function!
+
+Let's plot an example of such a function:
+
+```mermaid
+xychart-beta
+    title "A linear function"
+    x-axis [-4, -3, -2, -1, 0, 1, 2, 3, 4]
+    y-axis "Output" -8 --> 10
+    line [-7, -5, -3, -1, 1, 3, 5, 7, 9]
+```
+
+A linear function is pretty boring. No matter how many layers we stack together, without introducing something else, the network will always behave like a single linear transformation.
+
+This severely limits what the network can learn. Many interesting relationships in real-world data are nonlinear, meaning they cannot be represented by a simple straight line.
+
+So, how do we solve this problem?
+
+We need to introduce nonlinearities between our layers. These nonlinear operations allow the network to learn much more complex relationships between its inputs.
+
+Let's return to our small 1–1–1 network and introduce a nonlinearity after the hidden neuron.
+
+For simplicity, assume that all weights are 1 and all biases are 0. The calculations now become:
+
+$$
+a_1=\operatorname{ReLU}(x)
+$$
+
+$$
+z_2=a_1
+$$
+
+Combining both equations gives us:
+
+$$
+z_2=\operatorname{ReLU}(x)
+$$
+
+Unlike before, the resulting function is no longer a single straight line. Instead, it consists of two linear segments:
+
+```mermaid
+xychart-beta
+    title "A piecewise linear function"
+    x-axis [-4, -3, -2, -1, 0, 1, 2, 3, 4]
+    y-axis "Output" 0 --> 4
+    line [0, 0, 0, 0, 0, 1, 2, 3, 4]
+```
+
+This is an example of a piecewise linear function. By combining multiple neurons and layers with nonlinear operations, a neural network can construct increasingly complex functions.
+
+Let's look at the nonlinear operations we are going to use in our classifier.
 
 ### ReLU activation
 
@@ -201,6 +276,8 @@ $$
 $$
 
 Negative values become zero, while positive values remain unchanged.
+
+We can implement it using NumPy:
 
 ```python
 def relu(x):
@@ -347,9 +424,9 @@ $$
 
 Where:
 
-- $p_i$ is the predicted output.
-- $y_i$ is the expected one-hot value.
-- $L$ is the resulting loss.
+- \(p_i\) is the predicted output.
+- \(y_i\) is the expected one-hot value.
+- \(L\) is the resulting loss.
 
 Because our expected output is a one-hot vector, only the term corresponding to the correct digit contributes to the loss.
 
@@ -379,7 +456,7 @@ It determines how much each weight and bias contributed to the prediction error.
 
 Starting at the output layer, the algorithm calculates gradients and propagates them backwards through the hidden layers.
 
-For a weight matrix $W$, the gradient describes how the loss changes when the corresponding weights change:
+For a weight matrix \(W\), the gradient describes how the loss changes when the corresponding weights change:
 
 $$
 \frac{\partial L}{\partial W}
@@ -394,10 +471,12 @@ An important detail concerns the derivative of the softmax function.
 The complete softmax Jacobian is:
 
 $$
-\frac{\partial p_i}{\partial z_j} = p_i(\delta_{ij}-p_j)
+\frac{\partial p_i}{\partial z_j}
+=
+p_i(\delta_{ij}-p_j)
 $$
 
-Where $\delta_{ij}$ is 1 when the indices are equal and 0 otherwise.
+Where \(\delta_{ij}\) is 1 when the indices are equal and 0 otherwise.
 
 This means that the outputs are coupled: changing one logit affects all the softmax probabilities.
 
@@ -413,7 +492,7 @@ This allows us to calculate the output gradients without explicitly constructing
 
 For the hidden layers, we propagate the gradients backwards using the weights of the following layer.
 
-For a layer with a ReLU activation, the gradient is multiplied by the derivative of ReLU. This means that neurons with negative pre-activation values block the gradient, while positive values allow it to pass through.
+For a layer with a ReLU operation, the gradient is multiplied by the derivative of ReLU. This means that neurons with negative pre-activation values block the gradient, while positive values allow it to pass through.
 
 The process can be illustrated as follows:
 
@@ -476,7 +555,7 @@ W_{\text{old}}-
 \eta\frac{\partial L}{\partial W}
 $$
 
-Here, $\eta$ represents the learning rate.
+Here, \(\eta\) represents the learning rate.
 
 A learning rate controls the size of each update. If it is too large, training can become unstable. If it is too small, learning can take a long time.
 
