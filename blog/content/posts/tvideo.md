@@ -7,7 +7,7 @@ summary: "A video player that draws frames inside a terminal with ANSI colours."
 
 Ever tried playing a video from your terminal? Well, the terminal supports 24 bit colour escapes and half block characters, so it is definitely possible. TVideo was my attempt at creating a simple video player for the terminal in C. It is actually not that difficult.
 
-<img src="/blog/images/tvideo.webp" alt="TVideo rendering a pixelated video frame in a terminal" />
+<img class="no-border" src="/blog/images/tvideo.webp" alt="TVideo rendering a pixelated video frame in a terminal" />
 
 ## Painting a frame
 

@@ -363,6 +363,10 @@ a:hover {
   cursor: zoom-in;
 }
 
+.prose img.no-border {
+  border: 0;
+}
+
 .mermaid {
   position: relative;
   max-width: 100%;
