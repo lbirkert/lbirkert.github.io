@@ -1,6 +1,6 @@
 ---
 title: "digit-recognition"
-date: 2024-03-01
+date: 2024-06-29
 category: "Machine learning"
 summary: "A neural network digit classifier implemented from scratch with NumPy, covering forward propagation, backpropagation and gradient descent."
 ---

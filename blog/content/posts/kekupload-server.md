@@ -1,6 +1,6 @@
 ---
 title: "KekUpload Server"
-date: 2022-02-19
+date: 2022-02-06
 category: "Rust backend"
 summary: "A chunked HTTP upload backend in Rust with embeds, hashing and a small REST API."
 ---

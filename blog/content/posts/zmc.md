@@ -1,6 +1,6 @@
 ---
 title: "ZMC - Asynchronous Minecraft Reverse Proxy in Zig"
-date: 2023-06-26
+date: 2023-02-05
 category: "Systems"
 summary: "An asynchronous Minecraft reverse proxy in Zig for hosting several Minecraft servers behind a single IP address."
 ---

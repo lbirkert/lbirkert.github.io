@@ -1,6 +1,6 @@
 ---
 title: "UnicodeExplorer – Exploring the magic of Unicode"
-date: 2023-01-01
+date: 2022-10-31
 category: "Web toy"
 summary: "An almost infinite scroller through the Unicode spectrum."
 ---

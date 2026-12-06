@@ -1,6 +1,6 @@
 ---
 title: "DCS - Making load carrying decentralized"
-date: 2024-02-01
+date: 2024-02-29
 category: "Robotics"
 summary: "Designing a robot that carries loads alone or coupled to another unit."
 ---

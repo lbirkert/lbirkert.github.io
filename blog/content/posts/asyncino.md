@@ -1,6 +1,6 @@
 ---
 title: "asyncino: Non-blocking operations for Arduino"
-date: 2023-10-02
+date: 2023-09-30
 category: "Arduino library"
 summary: "Exploring non-blocking delays, pulseIn and pin listeners for Arduino sketches."
 ---

@@ -1,6 +1,6 @@
 ---
 title: "The Alchemist Assistant"
-date: 2026-11-13
+date: 2026-11-01
 category: "Game dev"
 summary: "A Bevy game jam game about brewing potions and getting employee of the month back."
 ---

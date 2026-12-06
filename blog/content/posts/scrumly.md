@@ -1,6 +1,6 @@
 ---
 title: "Scrumly"
-date: 2025-10-21
+date: 2023-03-02
 category: "Web app"
 summary: "A small self hostable SCRUM board for teams without a GitHub account."
 ---

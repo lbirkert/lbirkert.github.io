@@ -1,6 +1,6 @@
 ---
 title: "TVideo: Video Player for your Terminal written in C"
-date: 2023-04-01
+date: 2021-11-06
 category: "Systems"
 summary: "A video player that draws frames inside a terminal with ANSI colours."
 ---

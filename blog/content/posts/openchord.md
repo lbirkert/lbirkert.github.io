@@ -1,6 +1,6 @@
 ---
 title: "OpenChord"
-date: 2026-05-20
+date: 2025-03-09
 category: "Web app"
 summary: "An offline first app for importing PDF song sheets and transposing them."
 ---
