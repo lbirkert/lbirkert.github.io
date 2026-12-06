@@ -328,7 +328,7 @@
   }
 
   .selecting .word.a .typed {
-    color: #fff;
+    color: #ffff20;
   }
 
   .selection {
