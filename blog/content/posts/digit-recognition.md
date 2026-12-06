@@ -80,6 +80,8 @@ The test dataset remains untouched during training and validation. This is impor
 
 The classifier architecture we are going to use is called a fully connected feedforward neural network.
 
+<img src="/blog/images/network-architecture.svg" alt="Fully connected network with an input, hidden and output layer" />
+
 Such a feedforward neural network is built with interconnected layers. Every neuron in one layer connects to every neuron in the following layer.
 
 Information flows in one direction, from the input layer towards the output layer.
@@ -102,10 +104,6 @@ flowchart LR
     style C fill:#fff,stroke:#000,color:#000
     style D fill:#fff,stroke:#000,color:#000
 ```
-
-<img src="/blog/images/network-architecture.svg" alt="Fully connected network with an input, hidden and output layer" />
-
-*The network architecture: 3 input neurons, 5 hidden neurons, and 3 output neurons.*
 
 ## Weights & biases
 
