@@ -357,16 +357,16 @@ a:hover {
   width: auto;
   max-width: 100%;
   height: auto;
-  max-height: 50vh;
+  max-height: 70vh;
   border: var(--line) solid var(--ink);
-  margin: 28px auto;
+  margin: 28px 0;
   cursor: zoom-in;
 }
 
 .mermaid {
   position: relative;
   max-width: 100%;
-  max-height: 50vh;
+  max-height: 70vh;
   border: var(--line) solid var(--ink);
   padding: 14px;
   overflow: hidden;
@@ -375,7 +375,7 @@ a:hover {
 }
 
 .mermaid.pannable {
-  height: 50vh;
+  height: 70vh;
   cursor: grab;
 }
 
@@ -436,7 +436,7 @@ a:hover {
   right: 16px;
   z-index: 10;
   border: 1px solid var(--ink);
-  background: transparent;
+  background: #fff;
   color: var(--ink);
   padding: 4px 10px;
   font-family: var(--mono);

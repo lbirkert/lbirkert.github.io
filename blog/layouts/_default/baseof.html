@@ -227,7 +227,7 @@
         document.querySelectorAll(".mermaid svg").forEach((svg) => {
           const bounds = svg.getBoundingClientRect();
           const overflow =
-            bounds.height > window.innerHeight * 0.5 || bounds.width > window.innerWidth;
+            bounds.height > window.innerHeight * 0.7 || bounds.width > window.innerWidth;
           if (!overflow) return;
 
           const container = svg.closest(".mermaid");
