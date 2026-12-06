@@ -36,9 +36,9 @@ train_x, train_y = load_dataset("datasets/mnist_train.csv")
 test_x, test_y = load_dataset("datasets/mnist_test.csv")
 ```
 
-Each image is labeled by an integer \(i\) in the [0, 9] range specifying which digit it shows.
+Each image is labeled by an integer $i$ in the [0, 9] range specifying which digit it shows.
 
-We convert these integer labels into so-called one-hot vectors, where the \(i+1\)-th number is one and all other numbers are zero.
+We convert these integer labels into so-called one-hot vectors, where the $i+1$-th number is one and all other numbers are zero.
 
 For example, the digit 3 becomes:
 
@@ -113,19 +113,19 @@ Each connection has an associated weight, and each neuron has a bias. These para
 
 For a neuron with three inputs, the resulting value is calculated as follows:
 
-\[
+$$
 z=x_1w_1+x_2w_2+x_3w_3+b
-\]
+$$
 
-Here, \(x_i\) represents an input, \(w_i\) its corresponding weight, and \(b\) the bias.
+Here, $x_i$ represents an input, $w_i$ its corresponding weight, and $b$ the bias.
 
 For an entire layer, we can express the same calculation using matrix multiplication:
 
-\[
+$$
 z=xW+b
-\]
+$$
 
-For a layer with \(n\) input neurons and \(m\) output neurons, its weight matrix has dimensions \(n \times m\). The bias is represented by a separate vector containing one value for each output neuron.
+For a layer with $n$ input neurons and $m$ output neurons, its weight matrix has dimensions $n \times m$. The bias is represented by a separate vector containing one value for each output neuron.
 
 Consequently, the complete network has three weight matrices:
 
@@ -156,33 +156,33 @@ flowchart LR
 
 The hidden neuron calculates:
 
-\[
+$$
 z_1=xw_1+b_1
-\]
+$$
 
 The output neuron then calculates:
 
-\[
+$$
 z_2=z_1w_2+b_2
-\]
+$$
 
 For larger networks, we can express the same operations using matrix multiplication.
 
 For our network, the calculations become:
 
-\[
+$$
 z_1=xW_1+b_1
-\]
+$$
 
-\[
+$$
 z_2=a_1W_2+b_2
-\]
+$$
 
-\[
+$$
 z_3=a_2W_3+b_3
-\]
+$$
 
-Here, \(a_1\) and \(a_2\) represent the activations of the hidden layers.
+Here, $a_1$ and $a_2$ represent the activations of the hidden layers.
 
 ## Activation functions
 
@@ -196,9 +196,9 @@ This is why we need activation functions. They introduce nonlinearities into the
 
 The hidden layers use the Rectified Linear Unit (ReLU) activation function:
 
-\[
+$$
 \operatorname{ReLU}(x)=\max(0,x)
-\]
+$$
 
 Negative values become zero, while positive values remain unchanged.
 
@@ -219,13 +219,13 @@ xychart-beta
 
 ReLU is computationally inexpensive and has a particularly simple derivative:
 
-\[
+$$
 \operatorname{ReLU}'(x)=
 \begin{cases}
 0 & x \leq 0\\
 1 & x > 0
 \end{cases}
-\]
+$$
 
 In NumPy:
 
@@ -246,10 +246,10 @@ Unlike ReLU, softmax operates on the complete vector of output values. It transf
 
 Its mathematical definition is:
 
-\[
+$$
 \operatorname{softmax}(z_i)=
 \frac{e^{z_i}}{\sum_{j=1}^{10}e^{z_j}}
-\]
+$$
 
 We implement it as follows:
 
@@ -341,23 +341,23 @@ For classification problems using softmax, categorical cross-entropy is a natura
 
 Its definition for one example is:
 
-\[
+$$
 L=-\sum_{i=1}^{10}y_i\log(p_i)
-\]
+$$
 
 Where:
 
-- \(p_i\) is the predicted output.
-- \(y_i\) is the expected one-hot value.
-- \(L\) is the resulting loss.
+- $p_i$ is the predicted output.
+- $y_i$ is the expected one-hot value.
+- $L$ is the resulting loss.
 
 Because our expected output is a one-hot vector, only the term corresponding to the correct digit contributes to the loss.
 
 For example, if the correct digit is 3 and the network predicts a probability of 0.82 for that digit:
 
-\[
+$$
 L=-\log(0.82)
-\]
+$$
 
 A higher probability for the correct digit results in a smaller loss.
 
@@ -379,11 +379,11 @@ It determines how much each weight and bias contributed to the prediction error.
 
 Starting at the output layer, the algorithm calculates gradients and propagates them backwards through the hidden layers.
 
-For a weight matrix \(W\), the gradient describes how the loss changes when the corresponding weights change:
+For a weight matrix $W$, the gradient describes how the loss changes when the corresponding weights change:
 
-\[
+$$
 \frac{\partial L}{\partial W}
-\]
+$$
 
 The chain rule allows these derivatives to be calculated layer by layer.
 
@@ -393,21 +393,19 @@ An important detail concerns the derivative of the softmax function.
 
 The complete softmax Jacobian is:
 
-\[
-\frac{\partial p_i}{\partial z_j}
-=
-p_i(\delta_{ij}-p_j)
-\]
+$$
+\frac{\partial p_i}{\partial z_j} = p_i(\delta_{ij}-p_j)
+$$
 
-Where \(\delta_{ij}\) is 1 when the indices are equal and 0 otherwise.
+Where $\delta_{ij}$ is 1 when the indices are equal and 0 otherwise.
 
 This means that the outputs are coupled: changing one logit affects all the softmax probabilities.
 
 However, when softmax is combined with categorical cross-entropy, the derivatives simplify to:
 
-\[
+$$
 \frac{\partial L}{\partial z}=p-y
-\]
+$$
 
 This allows us to calculate the output gradients without explicitly constructing the softmax Jacobian.
 
@@ -472,13 +470,13 @@ Once the gradients have been calculated, we can update the network's parameters.
 
 The standard gradient descent update is:
 
-\[
+$$
 W_{\text{new}}=
 W_{\text{old}}-
 \eta\frac{\partial L}{\partial W}
-\]
+$$
 
-Here, \(\eta\) represents the learning rate.
+Here, $\eta$ represents the learning rate.
 
 A learning rate controls the size of each update. If it is too large, training can become unstable. If it is too small, learning can take a long time.
 
@@ -542,9 +540,9 @@ def initialize_network():
 
 The standard deviation is proportional to the inverse square root of the number of input neurons:
 
-\[
+$$
 \sigma=\frac{1}{\sqrt{n_{\text{in}}}}
-\]
+$$
 
 This helps maintain a reasonable scale for the signals as they propagate through the network.
 
