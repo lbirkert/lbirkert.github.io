@@ -58,6 +58,8 @@ To check the estimate, ArUco markers go on the floor and on the vehicle. A camer
 
 <img src="/blog/images/dcs-tracking.webp" alt="Camera setup with ArUco markers used to track the robot" />
 
+<img src="/blog/images/dcs-test-area.webp" alt="Wide view of the test area with the camera tripod and ArUco markers" />
+
 ## Logging what happens
 
 Every message has a scope such as `COMM` or `NAVG`, a level, a timestamp and a short description. Messages go over serial USB and into a ring buffer on an 8 MByte flash chip. Old messages make room for new ones.
