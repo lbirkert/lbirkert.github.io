@@ -5,39 +5,54 @@ category: "Arduino library"
 summary: "Exploring non-blocking delays, pulseIn and pin listeners for Arduino sketches."
 ---
 
-I started working on asyncino to experiment with non-blocking operations in Arduino sketches. The first goal was to implement a way to schedule delayed callbacks without interrupting the execution of the main loop.
-
-Here's a sneak peek at what we're going to build:
+Everyone is familiar with the classic "Oops I used delay, now my code doesn't work correctly anymore!" issue in Arduino. Let's picture this example: We are trying to read a button and blink an LED at the same time.
 
 ```cpp
-#define ASYNCINO_DELAY
-
-#include "asyncino.h"
-
-void setup() {
-    Serial.println("Hello World");
-
-    delay([]() {
-        Serial.println("1s later: Hello World");
-
-        delay([]() {
-            Serial.println("1.5s later: Hello World");
-        }, 500);
-    }, 1000);
-
-    delay([]() {
-        Serial.println("0.5s later: Hello World");
-    }, 500);
+void loop() {
+    // read the button
+    if(digitalRead(BTN) == LOW) {
+        Serial.println!("Button pressed!");
+    }
+    // blink the LED
+    blink();
 }
 
-void loop() {
-    asyncino();
+void blink() {
+    digitalWrite(LED, HIGH);
+    delay(1000);
+    digitalWrite(LED, LOW);
+    delay(1000);
 }
 ```
 
-The example schedules three callbacks. The first runs after 500 ms, the second after 1000 ms, and the third after another 500 ms. The nested callback also demonstrates that we can schedule additional operations from within an existing callback.
+Should work right? Well, actually the button does not detect presses reliably since we only read every two seconds. We could use a socalled "Blink without delay" here. But this makes our code wayy more complex and is prone to bugs.
 
-Let's look at how the scheduler works.
+This is why I wanted to experiment with non-blocking operations in Arduino sketches.
+Here's a sneak peek of what we're going to build:
+
+```cpp
+void setup() {
+    // ...
+
+    blink();
+}
+
+void loop() {
+    // read the button
+    if(digitalRead(BTN) == LOW) {
+        Serial.println!("Button pressed!");
+    }
+    asyncino();
+}
+
+void blink() {
+    digitalWrite(LED, HIGH);
+    delay([]() {
+        digitalWrite(LED, LOW);
+        delay(blink, 1000);
+    }, 1000);
+}
+```
 
 ## Starting with the event loop
 
