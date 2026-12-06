@@ -54,16 +54,18 @@
       const stage = document.createElement("div");
       stage.className = "lightbox-stage";
 
-      overlay.appendChild(closeButton);
       overlay.appendChild(stage);
+      overlay.appendChild(closeButton);
       overlay.addEventListener("dragstart", (event) => event.preventDefault());
       document.body.appendChild(overlay);
 
       let cleanups = [];
+      let zoomTarget = null;
 
       const closeLightbox = () => {
         cleanups.forEach((cleanup) => cleanup());
         cleanups = [];
+        zoomTarget = null;
         stage.replaceChildren();
         overlay.hidden = true;
       };
@@ -76,14 +78,42 @@
         if (event.key === "Escape" && !overlay.hidden) closeLightbox();
       });
 
+      const isTrackpadPan = (event) =>
+        !event.ctrlKey &&
+        event.deltaMode === 0 &&
+        Math.abs(event.deltaY) < 100;
+
+      const wheel = (event) => {
+        if (!zoomTarget || overlay.hidden) return;
+        event.preventDefault();
+
+        if (event.ctrlKey) {
+          const delta = Math.max(-20, Math.min(20, event.deltaY));
+          zoomTarget.zoomBy(Math.exp(-delta * 0.01), event);
+        } else if (isTrackpadPan(event)) {
+          zoomTarget.panBy(-event.deltaX, -event.deltaY);
+        } else {
+          zoomTarget.zoomBy(event.deltaY < 0 ? 1.12 : 1 / 1.12, event);
+        }
+      };
+
+      stage.addEventListener("wheel", wheel, { passive: false });
+
       const openImageLightbox = (source) => {
         const image = source.cloneNode(true);
         image.className = "lightbox-image";
         image.draggable = false;
         image.style.transformOrigin = "center center";
+        overlay.hidden = false;
         stage.appendChild(image);
 
-        let scale = 1;
+        const bounds = stage.getBoundingClientRect();
+        let scale = Math.min(
+          (bounds.width * 0.7) / image.naturalWidth,
+          (bounds.height * 0.7) / image.naturalHeight,
+          1
+        );
+        if (!Number.isFinite(scale) || scale <= 0) scale = 1;
         let x = 0;
         let y = 0;
         let dragging = false;
@@ -93,6 +123,7 @@
         const apply = () => {
           image.style.transform = `translate(${x}px, ${y}px) scale(${scale})`;
         };
+        apply();
 
         const down = (event) => {
           dragging = true;
@@ -108,39 +139,61 @@
           apply();
         };
         const up = () => (dragging = false);
-        const wheel = (event) => {
-          event.preventDefault();
-          scale = Math.min(4, Math.max(0.5, scale * (event.deltaY < 0 ? 1.1 : 0.9)));
-          apply();
-        };
 
         stage.addEventListener("pointerdown", down);
         window.addEventListener("pointermove", move);
         window.addEventListener("pointerup", up);
-        stage.addEventListener("wheel", wheel, { passive: false });
+
+        zoomTarget = {
+          zoomBy(factor, event) {
+            const rect = stage.getBoundingClientRect();
+            const px = event.clientX - rect.left - rect.width / 2;
+            const py = event.clientY - rect.top - rect.height / 2;
+            const next = Math.min(8, Math.max(0.1, scale * factor));
+            const applied = next / scale;
+            x = px - (px - x) * applied;
+            y = py - (py - y) * applied;
+            scale = next;
+            apply();
+          },
+          panBy(dx, dy) {
+            x += dx;
+            y += dy;
+            apply();
+          }
+        };
 
         cleanups = [
           () => stage.removeEventListener("pointerdown", down),
           () => window.removeEventListener("pointermove", move),
-          () => window.removeEventListener("pointerup", up),
-          () => stage.removeEventListener("wheel", wheel)
+          () => window.removeEventListener("pointerup", up)
         ];
-
-        overlay.hidden = false;
       };
 
       const openSvgLightbox = (source) => {
         const svg = source.cloneNode(true);
+        overlay.hidden = false;
         stage.appendChild(svg);
-        svgPanZoom(svg, {
+        const instance = svgPanZoom(svg, {
           zoomEnabled: true,
+          mouseWheelZoomEnabled: false,
           controlIconsEnabled: false,
           fit: true,
           center: true,
-          minZoom: 0.5,
-          maxZoom: 4
+          minZoom: 0.2,
+          maxZoom: 8
         });
-        overlay.hidden = false;
+        instance.zoom(0.75);
+
+        zoomTarget = {
+          zoomBy(factor, event) {
+            instance.zoomAtPointBy(factor, { x: event.clientX, y: event.clientY });
+          },
+          panBy(dx, dy) {
+            instance.panBy({ x: dx, y: dy });
+          }
+        };
+        cleanups = [() => instance.destroy()];
       };
 
       const bindMermaidClicks = () => {
