@@ -39,6 +39,10 @@ html {
   scroll-behavior: smooth;
 }
 
+.hero {
+  container-type: inline-size;
+}
+
 body {
   background: var(--paper);
   color: var(--ink);

@@ -1,99 +1,13 @@
 <script lang="ts">
-  import { onMount, tick } from "svelte";
+  import { onMount } from "svelte";
   import ProjectGallery from "$lib/ProjectGallery.svelte";
   import WaveTransition from "$lib/WaveTransition.svelte";
   import { reveal } from "$lib/reveal";
 
   const word = "LUCAS BIRKERT";
-  const titleGap = 0;
 
   let typed = 0;
   let phase: "waiting" | "typing" | "back1" | "back2" | "selecting" = "waiting";
-  let cursorX = 0;
-  let cursorY = 0;
-  let cursorHeight = 0;
-  let selectionWidth = 0;
-  let selectionHeight = 0;
-  let titleEl: HTMLHeadingElement;
-
-  type Marker = { x: number; y: number; height: number };
-
-  async function measure(index: number): Promise<Marker> {
-    await tick();
-    if (!titleEl) return { x: 0, y: 0, height: 0 };
-
-    const inA = index <= 5;
-    const word = titleEl.querySelector(inA ? ".word.a" : ".word.b") as HTMLElement | null;
-    if (!word) return { x: 0, y: 0, height: 0 };
-
-    const typed = word.querySelector(".typed") as HTMLElement | null;
-    const titleRect = titleEl.getBoundingClientRect();
-    const wordRect = word.getBoundingClientRect();
-    const fontSize = parseFloat(getComputedStyle(titleEl).fontSize) || 100;
-    const y = wordRect.top - titleRect.top;
-    const height = wordRect.height || fontSize * 0.9;
-    const base = wordRect.left - titleRect.left;
-    const local = inA ? Math.min(index, 5) : Math.min(index - 6, 7);
-    const node = typed?.firstChild as Text | null;
-
-    if (!node || local === 0 || !node.textContent) {
-      return { x: base, y, height };
-    }
-
-    const range = document.createRange();
-    range.setStart(node, Math.min(local, node.textContent.length));
-    range.collapse(true);
-
-    const rect = range.getBoundingClientRect();
-    return { x: rect.left - titleRect.left || base, y, height };
-  }
-
-  function placeCursor(marker: Marker) {
-    cursorX = marker.x;
-    cursorY = marker.y;
-    cursorHeight = marker.height;
-  }
-
-  async function measureSelection() {
-    await tick();
-    const typed = titleEl.querySelector(".word.a .typed") as HTMLElement | null;
-    if (!typed) return { width: 0, height: 0 };
-
-    const node = typed.firstChild as Text | null;
-    if (!node) return { width: 0, height: 0 };
-
-    const range = document.createRange();
-    range.selectNodeContents(node);
-    const rect = range.getBoundingClientRect();
-    const wordRect = typed.getBoundingClientRect();
-
-    return { width: rect.width + 16, height: wordRect.height };
-  }
-
-  function setSelection(marker: { width: number; height: number }) {
-    selectionWidth = marker.width;
-    selectionHeight = marker.height;
-  }
-
-  async function fitTitle() {
-    await tick();
-    if (!titleEl) return;
-
-    const a = titleEl.querySelector(".word.a .ghost") as HTMLElement | null;
-    const b = titleEl.querySelector(".word.b .ghost") as HTMLElement | null;
-    if (!a || !b) return;
-
-    titleEl.style.fontSize = "100px";
-    await tick();
-
-    const stacked = window.matchMedia("(max-width: 640px)").matches;
-    const aWidth = a.getBoundingClientRect().width;
-    const bWidth = b.getBoundingClientRect().width;
-    const total = stacked ? Math.max(aWidth, bWidth) : aWidth + bWidth + titleGap;
-    const size = Math.max(32, ((100 * titleEl.clientWidth) / total) * 0.966);
-
-    titleEl.style.fontSize = `${size}px`;
-  }
 
   onMount(() => {
     const timers: ReturnType<typeof setTimeout>[] = [];
@@ -130,50 +44,23 @@
     updateNav();
     window.addEventListener("scroll", updateNav, { passive: true });
 
-    const refreshMarkers = async () => {
-      if (phase === "selecting") {
-        setSelection(await measureSelection());
-      } else {
-        placeCursor(await measure(typed));
-      }
-    };
-
-    const onResize = () => fitTitle().then(refreshMarkers);
-
-    fitTitle().then(refreshMarkers);
-    document.fonts?.ready.then(onResize);
-    window.addEventListener("resize", onResize);
-
     if (reduced) {
       typed = word.length;
       phase = "selecting";
-      measureSelection().then(setSelection);
     } else {
-      measure(0).then(placeCursor);
-
-      const type = async () => {
+      const type = () => {
         typed += 1;
-        placeCursor(await measure(typed));
 
         if (typed < word.length) {
           timers.push(setTimeout(type, 45 + Math.random() * 110));
         } else {
           timers.push(
-            setTimeout(async () => {
+            setTimeout(() => {
               phase = "back1";
-              placeCursor(await measure(6));
-
               timers.push(
-                setTimeout(async () => {
+                setTimeout(() => {
                   phase = "back2";
-                  placeCursor(await measure(0));
-
-                  timers.push(
-                    setTimeout(async () => {
-                      phase = "selecting";
-                      setSelection(await measureSelection());
-                    }, 420)
-                  );
+                  timers.push(setTimeout(() => (phase = "selecting"), 420));
                 }, 420)
               );
             }, 280)
@@ -187,7 +74,6 @@
     return () => {
       timers.forEach(clearTimeout);
       window.removeEventListener("scroll", updateNav);
-      window.removeEventListener("resize", onResize);
       root.style.removeProperty("--nav-bg");
       root.style.removeProperty("--nav-fg");
       root.style.removeProperty("--logo-filter");
@@ -204,16 +90,14 @@
 <main>
   <span id="top"></span>
 
-  <header class="hero">
-    <h1
-      class="title"
-      class:selecting={phase === "selecting"}
-      bind:this={titleEl}
-      aria-label="Lucas Birkert"
-      style={`--cursor-x: ${cursorX}px; --cursor-y: ${cursorY}px; ${
-        cursorHeight ? `--cursor-height: ${cursorHeight}px;` : ""
-      }`}
-    >
+  <header
+    class="hero"
+    class:typing-b={typed > 5}
+    class:back1={phase === "back1"}
+    class:back2={phase === "back2"}
+    class:selecting={phase === "selecting"}
+  >
+    <h1 class="title" aria-label="Lucas Birkert" style={`--typed: ${typed};`}>
       <span class="word a">
         <span class="ghost">LUCAS</span>
         <span class="typed">{word.slice(0, Math.min(typed, 5))}</span>
@@ -222,16 +106,12 @@
         <span class="ghost">BIRKERT</span>
         <span class="typed">{typed > 5 ? word.slice(6, typed) : ""}</span>
       </span>
+      <span class="selection" aria-hidden="true"></span>
       <span
         class="cursor"
         class:blink={phase === "waiting"}
         class:hidden={phase === "selecting"}
         aria-hidden="true"
-      ></span>
-      <span
-        class="selection"
-        aria-hidden="true"
-        style={`width: ${selectionWidth}px; height: ${selectionHeight}px;`}
       ></span>
     </h1>
 
@@ -378,10 +258,9 @@
   }
 
   .title {
-    --cursor-x: 0px;
-    --cursor-y: 0px;
     --cursor-width: 3px;
-    --cursor-height: 1em;
+    --cursor-height: 0.9em;
+    --advance: calc(1ch - 0.06em);
 
     position: relative;
     display: flex;
@@ -392,7 +271,7 @@
     margin: 0;
     color: var(--ink);
     font-family: var(--mono);
-    font-size: 100px;
+    font-size: 15cqw;
     font-weight: 700;
     line-height: 0.9;
     letter-spacing: -0.06em;
@@ -419,13 +298,25 @@
 
   .cursor {
     position: absolute;
-    left: var(--cursor-x);
-    top: var(--cursor-y);
+    left: calc(var(--typed) * var(--advance));
+    top: 0;
     width: var(--cursor-width);
     height: var(--cursor-height);
     background: var(--ink);
     transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
-      top 0.2s ease, opacity 0.15s ease;
+      opacity 0.15s ease;
+  }
+
+  .typing-b .cursor {
+    left: calc(100% - (13 - var(--typed)) * var(--advance));
+  }
+
+  .back1 .cursor {
+    left: calc(100% - 7 * var(--advance));
+  }
+
+  .back2 .cursor {
+    left: 0;
   }
 
   .cursor.blink {
@@ -445,11 +336,15 @@
     left: -0.35%;
     top: 3%;
     width: 0;
-    height: 100%;
+    height: 0.9em;
     background: var(--ink);
     z-index: 0;
     pointer-events: none;
     transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .selecting .selection {
+    width: calc(5 * var(--advance) + 10px);
   }
 
   @keyframes blink {
@@ -608,11 +503,21 @@
     .title {
       flex-direction: column;
       gap: 0;
+      font-size: 25.5cqw;
     }
 
     .word.a,
     .word.b {
       width: 100%;
+    }
+
+    .typing-b .cursor {
+      left: calc((var(--typed) - 6) * var(--advance));
+    }
+
+    .back1 .cursor,
+    .back2 .cursor {
+      left: 0;
     }
 
     .about-body {
