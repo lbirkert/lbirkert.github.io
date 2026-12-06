@@ -408,6 +408,16 @@ a:hover {
   cursor: grab;
 }
 
+.lightbox-stage.image-mode {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.image-mode .lightbox-image {
+  flex: none;
+}
+
 .lightbox-stage:active {
   cursor: grabbing;
 }

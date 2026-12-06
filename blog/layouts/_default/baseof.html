@@ -67,6 +67,7 @@
         cleanups = [];
         zoomTarget = null;
         stage.replaceChildren();
+        stage.classList.remove("image-mode");
         overlay.hidden = true;
       };
 
@@ -105,6 +106,7 @@
         image.draggable = false;
         image.style.transformOrigin = "center center";
         overlay.hidden = false;
+        stage.classList.add("image-mode");
         stage.appendChild(image);
 
         const bounds = stage.getBoundingClientRect();
