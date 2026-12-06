@@ -105,6 +105,10 @@ flowchart LR
     style D fill:#fff,stroke:#000,color:#000
 ```
 
+<img src="/blog/images/network-architecture.svg" alt="Fully connected network with an input, hidden and output layer" />
+
+*The network architecture: 3 input neurons, 5 hidden neurons, and 3 output neurons.*
+
 ## Weights & biases
 
 The network contains three trainable layers. The input layer simply provides the pixel values; it does not perform any trainable computation.
