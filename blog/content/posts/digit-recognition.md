@@ -46,14 +46,6 @@ flowchart LR
     style D fill:#fef3c7,stroke:#d97706,color:#78350f
 ```
 
-### Network visualization
-
-The following diagram illustrates the structure of the neural network, including its fully connected layers and activation functions. Each circle represents a neuron, while the connecting lines represent the weights that determine how information travels between layers.
-
-The colors distinguish the different stages of computation: blue represents the input layer, green represents the ReLU-activated hidden layers, and orange represents the Softmax output layer.
-
-For readability, only a subset of neurons and connections is displayed.
-
 The network contains three trainable layers. The input layer simply provides the pixel values; it does not perform any trainable computation.
 
 Each connection has an associated weight, and each neuron has a bias. These parameters determine how strongly information from previous neurons influences the next layer.
