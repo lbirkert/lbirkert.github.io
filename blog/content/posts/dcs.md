@@ -168,11 +168,11 @@ For analyzing the accuracy of the position approximation I built a quick test se
 - Print four ArUco marker stands arranged in a rectangle.
 - Place a camera at the top.
 
-<img src="/blog/images/dcs-tracking.webp" alt="Camera setup with ArUco markers used to track the robot" />
+<img src="/blog/images/dcs-test-area.webp" alt="Wide view of the test area with the camera tripod and ArUco markers" />
 
 This allows us to query the exact position and rotation of the robot, which we can then compare to the approximation algorithm.
 
-<img src="/blog/images/dcs-test-area.webp" alt="Wide view of the test area with the camera tripod and ArUco markers" />
+<img src="/blog/images/dcs-tracking.webp" alt="Camera setup with ArUco markers used to track the robot" />
 
 The camera tracking gives us an external reference for the robot's actual position, allowing us to measure how much error accumulates during movement.
 
