@@ -7,6 +7,8 @@ summary: "A small self hostable SCRUM board for teams without a GitHub account."
 
 Some teams work together without living in GitHub. Let's look at Scrumly: a self hostable SCRUM board with one shared password, small enough to start using in an afternoon.
 
+<img src="/blog/images/scrumly.webp" alt="Scrumly board with story, todo and doing columns" />
+
 ## Data first
 
 First, we have to look at the data. Markdown specs come first for Comment, Login, Member, Project, Role, Team and Issue. Prisma follows, the login field gets a unique constraint and the login and issue routes arrive. The template demo pages go away so the app has only one purpose.
@@ -64,4 +66,5 @@ Finally, an experimental light theme arrives with white mode fixes, a member pag
 
 ## Links
 
+- [Demo project](https://scrumly.lbirkert.com/snapshots/view?4dhfxEKHZLDWRePF1HKC0betLyso2382)
 - [Source](https://github.com/lbirkert/scrumly)
