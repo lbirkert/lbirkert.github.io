@@ -56,6 +56,7 @@
 
       overlay.appendChild(closeButton);
       overlay.appendChild(stage);
+      overlay.addEventListener("dragstart", (event) => event.preventDefault());
       document.body.appendChild(overlay);
 
       let cleanups = [];
@@ -78,6 +79,7 @@
       const openImageLightbox = (source) => {
         const image = source.cloneNode(true);
         image.className = "lightbox-image";
+        image.draggable = false;
         image.style.transformOrigin = "center center";
         stage.appendChild(image);
 
@@ -146,6 +148,7 @@
           let startX = 0;
           let startY = 0;
 
+          container.addEventListener("dragstart", (event) => event.preventDefault());
           container.addEventListener("pointerdown", (event) => {
             startX = event.clientX;
             startY = event.clientY;

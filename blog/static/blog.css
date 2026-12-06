@@ -415,6 +415,7 @@ a:hover {
   max-width: none;
   max-height: none;
   user-select: none;
+  -webkit-user-drag: none;
 }
 
 .lightbox-close {
