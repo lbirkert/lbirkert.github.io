@@ -34,6 +34,7 @@ export const projects: Project[] = [
     category: "Web app",
     summary: "An offline first app for importing PDF song sheets and transposing them.",
     href: "/blog/posts/openchord/",
+    image: "/images/openchord.webp",
 
   },
   {
@@ -108,6 +109,7 @@ export const projects: Project[] = [
     category: "Systems",
     summary: "A video player that draws frames inside a terminal with ANSI colours.",
     href: "/blog/posts/tvideo/",
+    image: "/images/tvideo.webp",
 
   },
   {
