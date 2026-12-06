@@ -172,6 +172,10 @@
 
       const openSvgLightbox = (source) => {
         const svg = source.cloneNode(true);
+        svg.setAttribute("width", "100%");
+        svg.setAttribute("height", "100%");
+        svg.style.maxWidth = "none";
+        svg.style.maxHeight = "none";
         overlay.hidden = false;
         stage.appendChild(svg);
         const instance = svgPanZoom(svg, {
@@ -183,7 +187,6 @@
           minZoom: 0.2,
           maxZoom: 8
         });
-        instance.zoom(0.75);
 
         zoomTarget = {
           zoomBy(factor, event) {
@@ -208,7 +211,7 @@
           });
           container.addEventListener("pointerup", (event) => {
             const moved = Math.hypot(event.clientX - startX, event.clientY - startY);
-            const svg = container.querySelector("svg");
+            const svg = container._sourceSvg || container.querySelector("svg");
             if (moved < 5 && svg) openSvgLightbox(svg);
           });
         });
@@ -224,15 +227,31 @@
           const container = svg.closest(".mermaid");
           if (!container) return;
 
+          container._sourceSvg = svg.cloneNode(true);
           container.classList.add("pannable");
-          svgPanZoom(svg, {
+
+          const viewBox = (svg.getAttribute("viewBox") || "")
+            .trim()
+            .split(/[\s,]+/)
+            .map(Number);
+          const width = viewBox.length === 4 && viewBox[2] > 0 ? viewBox[2] : bounds.width;
+          const height = viewBox.length === 4 && viewBox[3] > 0 ? viewBox[3] : bounds.height;
+          const viewHeight = Math.min(height, container.clientHeight - 28);
+
+          svg.style.width = `${width}px`;
+          svg.style.height = `${viewHeight}px`;
+
+          const instance = svgPanZoom(svg, {
             zoomEnabled: false,
             controlIconsEnabled: false,
             fit: true,
             center: true,
             minZoom: 1,
-            maxZoom: 1
+            maxZoom: 10
           });
+          const fit = viewHeight / height;
+          if (fit > 0 && fit < 1) instance.zoom(1 / fit);
+          instance.pan({ x: 0, y: 0 });
         });
 
         bindMermaidClicks();
