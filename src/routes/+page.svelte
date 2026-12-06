@@ -422,7 +422,7 @@
   }
 
   .selecting .word.a .typed {
-    color: #ffff20;
+    color: #fff;
   }
 
   .selection {

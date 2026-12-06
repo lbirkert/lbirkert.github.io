@@ -1,11 +1,6 @@
 export function reveal(node: HTMLElement) {
-  const items = Array.from(node.querySelectorAll("[data-reveal]")) as HTMLElement[];
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  if (reduced) {
-    items.forEach((item) => item.classList.add("revealed"));
-    return {};
-  }
+  const observed = new Set<Element>();
 
   const observer = new IntersectionObserver(
     (entries) => {
@@ -18,10 +13,26 @@ export function reveal(node: HTMLElement) {
     { threshold: 0 }
   );
 
-  items.forEach((item) => observer.observe(item));
+  const observeItems = () => {
+    node.querySelectorAll("[data-reveal]").forEach((item) => {
+      if (observed.has(item)) return;
+      observed.add(item);
+
+      if (reduced) {
+        item.classList.add("revealed");
+      } else {
+        observer.observe(item);
+      }
+    });
+  };
+
+  const mutations = new MutationObserver(observeItems);
+  mutations.observe(node, { childList: true, subtree: true });
+  observeItems();
 
   return {
     destroy() {
+      mutations.disconnect();
       observer.disconnect();
     }
   };

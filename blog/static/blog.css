@@ -358,18 +358,78 @@ a:hover {
   height: auto;
   border: var(--line) solid var(--ink);
   margin: 28px 0;
+  cursor: zoom-in;
 }
 
 .mermaid {
+  position: relative;
+  max-width: 100%;
+  max-height: 50vh;
   border: var(--line) solid var(--ink);
   padding: 14px;
-  overflow-x: auto;
+  overflow: hidden;
   margin: 28px 0;
+  cursor: zoom-in;
+}
+
+.mermaid.pannable {
+  height: 50vh;
+  cursor: grab;
+}
+
+.mermaid.pannable:active {
+  cursor: grabbing;
 }
 
 .mermaid svg {
   max-width: 100%;
+  max-height: none;
   height: auto;
+}
+
+.media-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.96);
+}
+
+.media-lightbox[hidden] {
+  display: none;
+}
+
+.lightbox-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.lightbox-stage:active {
+  cursor: grabbing;
+}
+
+.lightbox-stage svg,
+.lightbox-image {
+  max-width: none;
+  max-height: none;
+  user-select: none;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
 }
 
 .prose table {
