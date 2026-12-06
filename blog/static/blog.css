@@ -354,10 +354,12 @@ a:hover {
 
 .prose img {
   display: block;
-  width: 100%;
+  width: auto;
+  max-width: 100%;
   height: auto;
+  max-height: 50vh;
   border: var(--line) solid var(--ink);
-  margin: 28px 0;
+  margin: 28px auto;
   cursor: zoom-in;
 }
 
