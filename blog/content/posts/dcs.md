@@ -204,12 +204,7 @@ Classical Abbe error specifically describes positional errors caused by angular 
 
 The following diagram illustrates the effect of a small heading error over a long distance:
 
-```mermaid
-flowchart TD
-    A["Small heading error<br/>0.1°"] --> B["Robot drives<br/>100 meters"]
-    B --> C["Estimated trajectory<br/>deviates from actual trajectory"]
-    C --> D["Approximately 17.5 cm<br/>lateral deviation"]
-```
+<img src="/blog/images/dcs-abbe-error.svg" alt="A 0.1° heading error over 100 meters leaves a 17.45 cm lateral deviation between the actual and estimated trajectories" />
 
 Solutions to these issues would have been to add an absolute positioning system instead of relying exclusively on a relative one. For example, we could have used the camera-based tracking system from our test setup to periodically correct the estimated position.
 
