@@ -81,13 +81,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Physik GFS: Coulomb Gesetz",
-    date: "2024-01-01",
-    category: "School project",
-    summary: "A Manim starting point for a physics presentation about Coulomb's law.",
-    href: "/blog/posts/physik-gfs-coulomb-gesetz/"
-  },
-  {
     title: "asyncino",
     date: "2023-10-02",
     category: "Arduino library",
