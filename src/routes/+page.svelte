@@ -333,7 +333,7 @@
 
   .selection {
     position: absolute;
-    left: -0.35%;
+    left: -0.75%;
     top: 3%;
     width: 0;
     height: 0.9em;
@@ -344,7 +344,7 @@
   }
 
   .selecting .selection {
-    width: calc(5 * var(--advance) + 10px);
+    width: calc(5.3 * var(--advance));
   }
 
   @keyframes blink {
