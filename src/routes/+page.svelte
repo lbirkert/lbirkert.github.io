@@ -205,7 +205,15 @@
   <span id="top"></span>
 
   <header class="hero">
-    <h1 class="title" class:selecting={phase === "selecting"} bind:this={titleEl} aria-label="Lucas Birkert">
+    <h1
+      class="title"
+      class:selecting={phase === "selecting"}
+      bind:this={titleEl}
+      aria-label="Lucas Birkert"
+      style={`--cursor-x: ${cursorX}px; --cursor-y: ${cursorY}px; ${
+        cursorHeight ? `--cursor-height: ${cursorHeight}px;` : ""
+      }`}
+    >
       <span class="word a">
         <span class="ghost">LUCAS</span>
         <span class="typed">{word.slice(0, Math.min(typed, 5))}</span>
@@ -218,7 +226,6 @@
         class="cursor"
         class:blink={phase === "waiting"}
         class:hidden={phase === "selecting"}
-        style={`left: ${cursorX}px; top: ${cursorY}px; height: ${cursorHeight}px;`}
         aria-hidden="true"
       ></span>
       <span
@@ -371,6 +378,11 @@
   }
 
   .title {
+    --cursor-x: 0px;
+    --cursor-y: 0px;
+    --cursor-width: 3px;
+    --cursor-height: 1em;
+
     position: relative;
     display: flex;
     flex-wrap: wrap;
@@ -407,7 +419,10 @@
 
   .cursor {
     position: absolute;
-    width: 3px;
+    left: var(--cursor-x);
+    top: var(--cursor-y);
+    width: var(--cursor-width);
+    height: var(--cursor-height);
     background: var(--ink);
     transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
       top 0.2s ease, opacity 0.15s ease;
