@@ -388,9 +388,11 @@ a:hover {
 }
 
 .mermaid svg {
+  display: block;
   max-width: 100%;
   max-height: none;
   height: auto;
+  margin: 0 auto;
 }
 
 .media-lightbox {
