@@ -13,8 +13,6 @@ Can a group of small robots coordinate to carry a load together? This is the que
 
 Since we had a limited time budget it was important to move quickly. Using [scrumly](https://lbirkert.com/blog/posts/scrumly) we assigned tasks to everyone. The robot parts were first designed in Onshape and then cut using a wood router and 3D printed.
 
-<img src="/blog/images/dcs.webp" alt="DCS G0 unit seen from above" />
-
 I also made this exploded graphic, which I was quite proud of at the time:
 
 <img src="/blog/images/dcs-exploded.webp" alt="Exploded view of a DCS unit with the top plate, load tray and sensor base" />
