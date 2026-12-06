@@ -5,8 +5,6 @@ category: "Arduino library"
 summary: "Exploring non-blocking delays, pulseIn and pin listeners for Arduino sketches."
 ---
 
-# Exploring asyncino: Non-blocking operations for Arduino
-
 I started working on asyncino to experiment with non-blocking operations in Arduino sketches. The first goal was to implement a way to schedule delayed callbacks without interrupting the execution of the main loop.
 
 Here's a sneak peek at what we're going to build:
