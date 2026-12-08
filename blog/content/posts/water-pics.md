@@ -141,20 +141,20 @@ The smallest event that needs to be identified is the valve opening process. Its
 
 The maximum window duration is therefore defined as:
 
-\[
+$$
 T_{\mathrm{window}} \leq
 \frac{\Delta p_{\mathrm{valve}}}
 {\langle \dot p \rangle}
-\]
+$$
 
 The corresponding number of samples is:
 
-\[
+$$
 n_{\mathrm{window}} =
 T_{\mathrm{window}} \cdot f_s
-\]
+$$
 
-where \(f_s\) is the sampling frequency.
+where $f_s$ is the sampling frequency.
 
 ### Identifying the switching events
 
@@ -164,23 +164,17 @@ The algorithm distinguishes between two main types of changes.
 
 The comparison pressure values on either side of the centre are compared. If their difference exceeds 40% of the expected valve pressure drop, the algorithm identifies a closing event.
 
-\[
-|p_{\mathrm{right}}-p_{\mathrm{left}}|
->
-0.4 \cdot \Delta p_{\mathrm{valve}}
-\]
+$$
+|p_{\mathrm{right}}-p_{\mathrm{left}}| > 0.4 \cdot \Delta p_{\mathrm{valve}}
+$$
 
 **2. Changes in pressure slope**
 
 The difference between the average slopes is compared against a threshold of 70% of the average pressure ramp rate.
 
-\[
-|\langle\dot p\rangle_{\mathrm{right}}
--
-\langle\dot p\rangle_{\mathrm{left}}|
->
-0.7 \cdot \langle\dot p\rangle
-\]
+$$
+|\langle\dot p\rangle_{\mathrm{right}} - \langle\dot p\rangle_{\mathrm{left}}| > 0.7 \cdot \langle\dot p\rangle
+$$
 
 The direction of the slope change determines the event:
 
