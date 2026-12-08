@@ -5,8 +5,6 @@ category: "Embedded systems"
 summary: "An automated water pressure management system for controlling remote irrigation valves without batteries or separate control lines."
 ---
 
-# Water-PICS: Controlling irrigation valves with water pressure
-
 In precision irrigation, different parts of a field often need different amounts of water. Controlling these areas individually usually requires electrically operated valves. However, when irrigation stations are located far away from the central water supply, providing electricity becomes difficult. Batteries are a common solution, but they consume resources and eventually need to be replaced and disposed of.
 
 What if the water itself could carry the control signal?
