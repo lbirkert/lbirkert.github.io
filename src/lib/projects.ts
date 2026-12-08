@@ -51,6 +51,7 @@ export const projects: Project[] = [
     category: "Machine learning",
     summary: "A neural network digit classifier implemented from scratch with NumPy, covering forward propagation, backpropagation and gradient descent.",
     href: "/blog/posts/digit-recognition/",
+    image: "/images/network-architecture.svg",
     featured: true
   },
   {

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="620" height="340"
+     viewBox="0 0 620 340">
+
+  <style>
+    .connection {
+      stroke: #222;
+      stroke-width: 1.2;
+      fill: none;
+    }
+    .neuron {
+      fill: white;
+      stroke: #111;
+      stroke-width: 1.8;
+    }
+    .layer-label {
+      font: 15px sans-serif;
+      fill: #111;
+      text-anchor: middle;
+    }
+    .layer-size {
+      font: 12px sans-serif;
+      fill: #555;
+      text-anchor: middle;
+    }
+  </style>
+
+  <!-- Connections: input to hidden -->
+  <g class="connection">
+    <path d="M100 90 L300 50"/>
+    <path d="M100 90 L300 110"/>
+    <path d="M100 90 L300 170"/>
+    <path d="M100 90 L300 230"/>
+    <path d="M100 90 L300 290"/>
+
+    <path d="M100 170 L300 50"/>
+    <path d="M100 170 L300 110"/>
+    <path d="M100 170 L300 170"/>
+    <path d="M100 170 L300 230"/>
+    <path d="M100 170 L300 290"/>
+
+    <path d="M100 250 L300 50"/>
+    <path d="M100 250 L300 110"/>
+    <path d="M100 250 L300 170"/>
+    <path d="M100 250 L300 230"/>
+    <path d="M100 250 L300 290"/>
+  </g>
+
+  <!-- Connections: hidden to output -->
+  <g class="connection">
+    <path d="M300 50 L500 90"/>
+    <path d="M300 50 L500 170"/>
+    <path d="M300 50 L500 250"/>
+
+    <path d="M300 110 L500 90"/>
+    <path d="M300 110 L500 170"/>
+    <path d="M300 110 L500 250"/>
+
+    <path d="M300 170 L500 90"/>
+    <path d="M300 170 L500 170"/>
+    <path d="M300 170 L500 250"/>
+
+    <path d="M300 230 L500 90"/>
+    <path d="M300 230 L500 170"/>
+    <path d="M300 230 L500 250"/>
+
+    <path d="M300 290 L500 90"/>
+    <path d="M300 290 L500 170"/>
+    <path d="M300 290 L500 250"/>
+  </g>
+
+  <!-- Input neurons -->
+  <g class="neuron">
+    <circle cx="100" cy="90" r="13"/>
+    <circle cx="100" cy="170" r="13"/>
+    <circle cx="100" cy="250" r="13"/>
+  </g>
+
+  <!-- Hidden neurons -->
+  <g class="neuron">
+    <circle cx="300" cy="50" r="13"/>
+    <circle cx="300" cy="110" r="13"/>
+    <circle cx="300" cy="170" r="13"/>
+    <circle cx="300" cy="230" r="13"/>
+    <circle cx="300" cy="290" r="13"/>
+  </g>
+
+  <!-- Output neurons -->
+  <g class="neuron">
+    <circle cx="500" cy="90" r="13"/>
+    <circle cx="500" cy="170" r="13"/>
+    <circle cx="500" cy="250" r="13"/>
+  </g>
+
+  <!-- Labels -->
+  <text x="100" y="320" class="layer-label">Input</text>
+  <text x="100" y="336" class="layer-size">3 neurons</text>
+
+  <text x="300" y="320" class="layer-label">Hidden</text>
+  <text x="300" y="336" class="layer-size">5 neurons</text>
+
+  <text x="500" y="320" class="layer-label">Output</text>
+  <text x="500" y="336" class="layer-size">3 neurons</text>
+</svg>

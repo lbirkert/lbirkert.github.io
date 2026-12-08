@@ -38,9 +38,9 @@ train_x, train_y = load_dataset("datasets/mnist_train.csv")
 test_x, test_y = load_dataset("datasets/mnist_test.csv")
 ```
 
-Each image is labeled by an integer \(i\) in the [0, 9] range specifying which digit it shows.
+Each image is labeled by an integer $i$ in the [0, 9] range specifying which digit it shows.
 
-We convert these integer labels into so-called one-hot vectors, where the element at index \(i\) is one and all other elements are zero.
+We convert these integer labels into so-called one-hot vectors, where the element at index $i$ is one and all other elements are zero.
 
 For example, the digit 3 becomes:
 
@@ -119,7 +119,7 @@ $$
 z=x_1w_1+x_2w_2+x_3w_3+b
 $$
 
-Here, \(x_i\) represents an input, \(w_i\) its corresponding weight, and \(b\) the bias.
+Here, $x_i$ represents an input, $w_i$ its corresponding weight, and $b$ the bias.
 
 For an entire layer, we can express the same calculation using matrix multiplication:
 
@@ -127,7 +127,7 @@ $$
 z=xW+b
 $$
 
-For a layer with \(n\) input neurons and \(m\) output neurons, its weight matrix has dimensions \(n \times m\). The bias is represented by a separate vector containing one value for each output neuron.
+For a layer with $n$ input neurons and $m$ output neurons, its weight matrix has dimensions $n \times m$. The bias is represented by a separate vector containing one value for each output neuron.
 
 For example, consider the connection between our input layer and the first hidden layer. We have 784 input neurons and 10 output neurons, so the weight matrix looks like this:
 
@@ -175,7 +175,7 @@ $$
 z_3=a_2W_3+b_3
 $$
 
-Here, \(a_1\) and \(a_2\) represent the output values of the two hidden layers, which are passed on to the next layer.
+Here, $a_1$ and $a_2$ represent the output values of the two hidden layers, which are passed on to the next layer.
 
 We will see how these values are calculated in the next section.
 
@@ -424,9 +424,9 @@ $$
 
 Where:
 
-- \(p_i\) is the predicted output.
-- \(y_i\) is the expected one-hot value.
-- \(L\) is the resulting loss.
+- $p_i$ is the predicted output.
+- $y_i$ is the expected one-hot value.
+- $L$ is the resulting loss.
 
 Because our expected output is a one-hot vector, only the term corresponding to the correct digit contributes to the loss.
 
@@ -456,7 +456,7 @@ It determines how much each weight and bias contributed to the prediction error.
 
 Starting at the output layer, the algorithm calculates gradients and propagates them backwards through the hidden layers.
 
-For a weight matrix \(W\), the gradient describes how the loss changes when the corresponding weights change:
+For a weight matrix $W$, the gradient describes how the loss changes when the corresponding weights change:
 
 $$
 \frac{\partial L}{\partial W}
@@ -471,12 +471,10 @@ An important detail concerns the derivative of the softmax function.
 The complete softmax Jacobian is:
 
 $$
-\frac{\partial p_i}{\partial z_j}
-=
-p_i(\delta_{ij}-p_j)
+\frac{\partial p_i}{\partial z_j} = p_i(\delta_{ij}-p_j)
 $$
 
-Where \(\delta_{ij}\) is 1 when the indices are equal and 0 otherwise.
+Where $\delta_{ij}$ is 1 when the indices are equal and 0 otherwise.
 
 This means that the outputs are coupled: changing one logit affects all the softmax probabilities.
 
@@ -555,7 +553,7 @@ W_{\text{old}}-
 \eta\frac{\partial L}{\partial W}
 $$
 
-Here, \(\eta\) represents the learning rate.
+Here, $\eta$ represents the learning rate.
 
 A learning rate controls the size of each update. If it is too large, training can become unstable. If it is too small, learning can take a long time.
 
