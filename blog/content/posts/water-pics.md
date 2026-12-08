@@ -255,5 +255,3 @@ The next major step is to build a functional controller and test the concept in 
 If the measured pressure behavior differs significantly from the model, the detection algorithms may need to be adjusted or redesigned.
 
 The concept is therefore a promising starting point, but its final validation depends on a practical implementation.
-
-The goal remains simple: **use the water not only to irrigate the field, but also to control where and when irrigation takes place.**
