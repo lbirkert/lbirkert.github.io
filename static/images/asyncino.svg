@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#fff" />
+
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#000" />
+    </marker>
+  </defs>
+
+  <style>
+    text {
+      font-family: ui-monospace, monospace;
+      fill: #000;
+      font-size: 13px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .box {
+      fill: #fff;
+      stroke: #000;
+      stroke-width: 2;
+    }
+    .wire {
+      stroke: #000;
+      stroke-width: 2;
+      fill: none;
+      marker-end: url(#arrow);
+    }
+  </style>
+
+  <rect class="box" x="40" y="185" width="130" height="80" />
+  <text x="105" y="233">loop()</text>
+
+  <rect x="240" y="185" width="150" height="80" fill="#ffff20" stroke="#000" stroke-width="2" />
+  <text x="315" y="233">millis()</text>
+
+  <polygon points="515,165 600,225 515,285 430,225" fill="#fff" stroke="#000" stroke-width="2" />
+  <text x="515" y="230">elapsed?</text>
+
+  <rect class="box" x="635" y="90" width="125" height="70" />
+  <text x="697" y="133">run task</text>
+
+  <rect class="box" x="635" y="290" width="125" height="70" />
+  <text x="697" y="333">keep going</text>
+
+  <path class="wire" d="M170 225 L235 225" />
+  <path class="wire" d="M390 225 L425 225" />
+  <path class="wire" d="M600 205 C 620 190, 620 145, 630 130" />
+  <path class="wire" d="M600 245 C 620 260, 620 305, 630 320" />
+  <path class="wire" d="M635 325 C 400 400, 180 360, 105 270" />
+</svg>

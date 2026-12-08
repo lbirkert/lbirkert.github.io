@@ -69,6 +69,7 @@ export const projects: Project[] = [
     category: "Arduino library",
     summary: "Exploring non-blocking delays, pulseIn and pin listeners for Arduino sketches.",
     href: "/blog/posts/asyncino/",
+    image: "/images/asyncino.svg",
 
   },
   {
@@ -76,7 +77,8 @@ export const projects: Project[] = [
     date: "2023-03-02",
     category: "Web app",
     summary: "A small self hostable SCRUM board for teams without a GitHub account.",
-    href: "/blog/posts/scrumly/"
+    href: "/blog/posts/scrumly/",
+    image: "/images/scrumly.webp"
   },
   {
     title: "UnicodeExplorer",
