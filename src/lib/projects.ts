@@ -65,15 +65,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "OpenChord",
-    date: "2025-03-09",
-    category: "Web app",
-    summary: "An offline first app for importing PDF song sheets and transposing them.",
-    href: "/blog/posts/openchord/",
-    image: "/images/openchord.webp",
-
-  },
-  {
     title: "asyncino",
     date: "2023-09-30",
     category: "Arduino library",
@@ -104,13 +95,6 @@ export const projects: Project[] = [
     href: "/blog/posts/unicodeexplorer/",
     image: "/images/unicodeexplorer.webp",
 
-  },
-  {
-    title: "KekUpload Server",
-    date: "2022-02-06",
-    category: "Rust backend",
-    summary: "A chunked HTTP upload backend in Rust with embeds, hashing and a small REST API.",
-    href: "/blog/posts/kekupload-server/"
   },
   {
     title: "TVideo",
