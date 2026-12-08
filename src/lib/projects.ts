@@ -60,6 +60,7 @@ export const projects: Project[] = [
     category: "Systems",
     summary: "An asynchronous Minecraft reverse proxy in Zig for hosting several Minecraft servers behind a single IP address.",
     href: "/blog/posts/zmc/",
+    image: "/images/zmc.svg",
     featured: true
   },
   {

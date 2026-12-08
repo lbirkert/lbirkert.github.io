@@ -2,6 +2,8 @@
      width="620" height="340"
      viewBox="0 0 620 340">
 
+  <rect width="620" height="340" fill="#fff" />
+
   <style>
     .connection {
       stroke: #222;
