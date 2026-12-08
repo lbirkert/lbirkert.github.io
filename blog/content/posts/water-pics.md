@@ -1,5 +1,5 @@
 ---
-title: "Water-PICS"
+title: "Water-PICS - Dynamic Precision Irrigation without Batteries"
 date: 2026-05-24
 category: "Embedded systems"
 summary: "An automated water pressure management system for controlling remote irrigation valves without batteries or separate control lines."
@@ -29,7 +29,6 @@ Before designing the controller, it was necessary to understand what happens to 
 
 The first step was therefore to develop a functional model of the pressure dynamics during a continuous and uniform pressure increase.
 
-<!-- Source: PDF page 4, Figure 1 (printed page 3): Functional model of pressure dynamics -->
 <img src="/blog/images/water-pics-p4-fig1.png" alt="Functional model showing pressure changes when a pressure-dependent valve opens and closes." />
 
 The lower boundary of a valve's operating range is called the **threshold pressure**. The upper boundary is called the **closing pressure**.
@@ -51,7 +50,6 @@ The WMS consists of four main components:
 3. A pressure release valve
 4. A central control unit
 
-<!-- Source: PDF page 5, Figure 2 (printed page 4): Water Pressure Management System architecture -->
 <img src="/blog/images/water-pics-p5-fig1.png" alt="Water Pressure Management System showing the pressure sensors, pressure build-up valve, release valve and controller." />
 
 The pressure build-up valve is a conventional solenoid valve. By opening and closing it in short, periodic pulses, the controller can gradually increase the pressure in the irrigation line.
@@ -109,10 +107,8 @@ The controller adjusts the pressure to a value within the operating range of the
 
 The following diagrams illustrate the overall control logic.
 
-<!-- Source: PDF page 7, Figure 3 (printed page 6): Idle and flooding mode flowcharts -->
 <img src="/blog/images/water-pics-p7-fig1.png" alt="Program flowcharts for idle mode and flooding mode." />
 
-<!-- Source: PDF page 7, Figure 4 (printed page 6): Calibration and irrigation mode flowcharts -->
 <img src="/blog/images/water-pics-p7-fig2.png" alt="Program flowcharts for calibration mode and irrigation mode." />
 
 The four operating modes can also be summarized as follows:
@@ -146,7 +142,6 @@ The detection algorithm uses the last 200 pressure measurements stored in the mi
 
 These measurements are divided into two consecutive windows, with their boundary at the centre of the measurement history.
 
-<!-- Source: PDF page 8, Figure 5 (printed page 7): Measurement windows for valve parameter detection -->
 <img src="/blog/images/water-pics-p8-fig1.png" alt="Measurement windows showing the left and right regression windows and their comparison values." />
 
 For each window, a linear least-squares regression calculates the average pressure slope.
@@ -238,7 +233,6 @@ The remaining simulation parameters are:
 
 The measurement window was set to its maximum permitted size.
 
-<!-- Source: PDF page 11, Figure 7 (printed page 10): Simulated valve parameter detection for three valves -->
 <img src="/blog/images/water-pics-p11-fig1.png" alt="Simulation results showing the pressure curve and detected opening and closing events of three pressure-dependent valves." />
 
 The figure shows the simulated pressure curve and the detected valve events. It also displays the differences between the average slopes and the comparison pressures used by the detection algorithm.
