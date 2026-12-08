@@ -1,106 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg"
-     width="620" height="340"
-     viewBox="0 0 620 340">
-
-  <rect width="620" height="340" fill="#fff" />
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <rect width="800" height="450" fill="#fff" />
 
   <style>
-    .connection {
-      stroke: #222;
+    text {
+      font-family: ui-monospace, monospace;
+      fill: #000;
+    }
+    .label {
+      font-size: 13px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
+    .small {
+      font-size: 12px;
+      text-anchor: middle;
+    }
+    .wire {
+      stroke: #000;
       stroke-width: 1.2;
       fill: none;
     }
     .neuron {
-      fill: white;
-      stroke: #111;
-      stroke-width: 1.8;
+      stroke: #000;
+      stroke-width: 2;
+      fill: #fff;
     }
-    .layer-label {
-      font: 15px sans-serif;
-      fill: #111;
-      text-anchor: middle;
-    }
-    .layer-size {
-      font: 12px sans-serif;
-      fill: #555;
-      text-anchor: middle;
+    .hidden {
+      fill: #ffff20;
     }
   </style>
 
-  <!-- Connections: input to hidden -->
-  <g class="connection">
-    <path d="M100 90 L300 50"/>
-    <path d="M100 90 L300 110"/>
-    <path d="M100 90 L300 170"/>
-    <path d="M100 90 L300 230"/>
-    <path d="M100 90 L300 290"/>
+  <text x="40" y="56" font-size="28" font-weight="700">digit-recognition</text>
+  <text x="40" y="80" font-size="13">fully connected feedforward network</text>
 
-    <path d="M100 170 L300 50"/>
-    <path d="M100 170 L300 110"/>
-    <path d="M100 170 L300 170"/>
-    <path d="M100 170 L300 230"/>
-    <path d="M100 170 L300 290"/>
+  <g class="wire">
+    <path d="M150 160 L400 100" />
+    <path d="M150 160 L400 162" />
+    <path d="M150 160 L400 225" />
+    <path d="M150 160 L400 287" />
+    <path d="M150 160 L400 350" />
 
-    <path d="M100 250 L300 50"/>
-    <path d="M100 250 L300 110"/>
-    <path d="M100 250 L300 170"/>
-    <path d="M100 250 L300 230"/>
-    <path d="M100 250 L300 290"/>
+    <path d="M150 225 L400 100" />
+    <path d="M150 225 L400 162" />
+    <path d="M150 225 L400 225" />
+    <path d="M150 225 L400 287" />
+    <path d="M150 225 L400 350" />
+
+    <path d="M150 290 L400 100" />
+    <path d="M150 290 L400 162" />
+    <path d="M150 290 L400 225" />
+    <path d="M150 290 L400 287" />
+    <path d="M150 290 L400 350" />
+
+    <path d="M400 100 L650 160" />
+    <path d="M400 100 L650 225" />
+    <path d="M400 100 L650 290" />
+
+    <path d="M400 162 L650 160" />
+    <path d="M400 162 L650 225" />
+    <path d="M400 162 L650 290" />
+
+    <path d="M400 225 L650 160" />
+    <path d="M400 225 L650 225" />
+    <path d="M400 225 L650 290" />
+
+    <path d="M400 287 L650 160" />
+    <path d="M400 287 L650 225" />
+    <path d="M400 287 L650 290" />
+
+    <path d="M400 350 L650 160" />
+    <path d="M400 350 L650 225" />
+    <path d="M400 350 L650 290" />
   </g>
 
-  <!-- Connections: hidden to output -->
-  <g class="connection">
-    <path d="M300 50 L500 90"/>
-    <path d="M300 50 L500 170"/>
-    <path d="M300 50 L500 250"/>
-
-    <path d="M300 110 L500 90"/>
-    <path d="M300 110 L500 170"/>
-    <path d="M300 110 L500 250"/>
-
-    <path d="M300 170 L500 90"/>
-    <path d="M300 170 L500 170"/>
-    <path d="M300 170 L500 250"/>
-
-    <path d="M300 230 L500 90"/>
-    <path d="M300 230 L500 170"/>
-    <path d="M300 230 L500 250"/>
-
-    <path d="M300 290 L500 90"/>
-    <path d="M300 290 L500 170"/>
-    <path d="M300 290 L500 250"/>
-  </g>
-
-  <!-- Input neurons -->
   <g class="neuron">
-    <circle cx="100" cy="90" r="13"/>
-    <circle cx="100" cy="170" r="13"/>
-    <circle cx="100" cy="250" r="13"/>
+    <circle cx="150" cy="160" r="14" />
+    <circle cx="150" cy="225" r="14" />
+    <circle cx="150" cy="290" r="14" />
   </g>
 
-  <!-- Hidden neurons -->
+  <g class="neuron hidden">
+    <circle cx="400" cy="100" r="14" />
+    <circle cx="400" cy="162" r="14" />
+    <circle cx="400" cy="225" r="14" />
+    <circle cx="400" cy="287" r="14" />
+    <circle cx="400" cy="350" r="14" />
+  </g>
+
   <g class="neuron">
-    <circle cx="300" cy="50" r="13"/>
-    <circle cx="300" cy="110" r="13"/>
-    <circle cx="300" cy="170" r="13"/>
-    <circle cx="300" cy="230" r="13"/>
-    <circle cx="300" cy="290" r="13"/>
+    <circle cx="650" cy="160" r="14" />
+    <circle cx="650" cy="225" r="14" />
+    <circle cx="650" cy="290" r="14" />
   </g>
 
-  <!-- Output neurons -->
-  <g class="neuron">
-    <circle cx="500" cy="90" r="13"/>
-    <circle cx="500" cy="170" r="13"/>
-    <circle cx="500" cy="250" r="13"/>
-  </g>
+  <text class="label" x="150" y="370">Input</text>
+  <text class="small" x="150" y="390">3 neurons</text>
 
-  <!-- Labels -->
-  <text x="100" y="320" class="layer-label">Input</text>
-  <text x="100" y="336" class="layer-size">3 neurons</text>
+  <text class="label" x="400" y="370">Hidden</text>
+  <text class="small" x="400" y="390">5 neurons</text>
 
-  <text x="300" y="320" class="layer-label">Hidden</text>
-  <text x="300" y="336" class="layer-size">5 neurons</text>
+  <text class="label" x="650" y="370">Output</text>
+  <text class="small" x="650" y="390">3 neurons</text>
 
-  <text x="500" y="320" class="layer-label">Output</text>
-  <text x="500" y="336" class="layer-size">3 neurons</text>
+  <text x="40" y="425" font-size="13">every neuron connects to every neuron in the next layer</text>
 </svg>

@@ -34,8 +34,7 @@
     }
   </style>
 
-  <text x="40" y="56" font-size="28" font-weight="700">ZMC</text>
-  <text x="40" y="80" font-size="13">one address, many servers</text>
+  <text x="40" y="60" font-size="13">one address, many servers</text>
 
   <rect class="box" x="40" y="170" width="150" height="100" />
   <text class="label" x="115" y="210">Clients</text>
