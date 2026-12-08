@@ -10,14 +10,22 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    title: "The Alchemist Assistant",
-    date: "2026-11-01",
-    category: "Game dev",
-    summary: "A Bevy game jam game about brewing potions and getting employee of the month back.",
-    href: "/blog/posts/the-alchemists-assistant/",
-    image: "/images/alchemists.webp",
-    featured: true
-
+    title: "Distributed Carrying System",
+    date: "2024-02-29",
+    category: "Robotics",
+    summary: "Designing a robot that carries loads alone or coupled to another unit.",
+    href: "/blog/posts/dcs/",
+    image: "/images/dcs.webp",
+    featured: true,
+  },
+  {
+    title: "Ackerduino",
+    date: "2025-07-01",
+    category: "IoT",
+    summary: "Cheap soil monitoring stations that share measurements over a mesh network.",
+    href: "/blog/posts/ackerduino/",
+    image: "/images/ackerduino.webp",
+    featured: true,
   },
   {
     title: "Water-PICS",
@@ -38,31 +46,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    title: "Ackerduino",
-    date: "2025-07-01",
-    category: "IoT",
-    summary: "Cheap soil monitoring stations that share measurements over a mesh network.",
-    href: "/blog/posts/ackerduino/",
-    image: "/images/ackerduino.webp",
-    featured: true,
-  },
-  {
     title: "digit-recognition",
     date: "2024-06-29",
     category: "Machine learning",
     summary: "A neural network digit classifier implemented from scratch with NumPy, covering forward propagation, backpropagation and gradient descent.",
     href: "/blog/posts/digit-recognition/",
     featured: true
-
   },
   {
-    title: "Distributed Carrying System",
-    date: "2024-02-29",
-    category: "Robotics",
-    summary: "Designing a robot that carries loads alone or coupled to another unit.",
-    href: "/blog/posts/dcs/",
-    image: "/images/dcs.webp",
-    featured: true,
+    title: "ZMC",
+    date: "2023-02-05",
+    category: "Systems",
+    summary: "An asynchronous Minecraft reverse proxy in Zig for hosting several Minecraft servers behind a single IP address.",
+    href: "/blog/posts/zmc/",
+    featured: true
   },
   {
     title: "asyncino",
@@ -78,14 +75,6 @@ export const projects: Project[] = [
     category: "Web app",
     summary: "A small self hostable SCRUM board for teams without a GitHub account.",
     href: "/blog/posts/scrumly/"
-  },
-  {
-    title: "ZMC",
-    date: "2023-02-05",
-    category: "Systems",
-    summary: "An asynchronous Minecraft reverse proxy in Zig for hosting several Minecraft servers behind a single IP address.",
-    href: "/blog/posts/zmc/",
-
   },
   {
     title: "UnicodeExplorer",
