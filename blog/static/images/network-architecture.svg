@@ -2,6 +2,18 @@
   <rect width="800" height="450" fill="#fff" />
 
   <style>
+    text {
+      font-family: ui-monospace, monospace;
+      fill: #000;
+      text-anchor: middle;
+    }
+    .label {
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .small {
+      font-size: 12px;
+    }
     .wire {
       stroke: #000;
       stroke-width: 1.2;
@@ -76,4 +88,13 @@
     <circle cx="650" cy="225" r="14" />
     <circle cx="650" cy="290" r="14" />
   </g>
+
+  <text class="label" x="150" y="370">Input</text>
+  <text class="small" x="150" y="390">3 neurons</text>
+
+  <text class="label" x="400" y="370">Hidden</text>
+  <text class="small" x="400" y="390">5 neurons</text>
+
+  <text class="label" x="650" y="370">Output</text>
+  <text class="small" x="650" y="390">3 neurons</text>
 </svg>

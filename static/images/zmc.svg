@@ -8,6 +8,13 @@
   </defs>
 
   <style>
+    text {
+      font-family: ui-monospace, monospace;
+      fill: #000;
+      font-size: 13px;
+      font-weight: 700;
+      text-anchor: middle;
+    }
     .box {
       fill: #fff;
       stroke: #000;
@@ -22,12 +29,19 @@
   </style>
 
   <rect class="box" x="40" y="170" width="150" height="100" />
+  <text x="115" y="228">Clients</text>
 
   <rect x="310" y="150" width="170" height="140" fill="#ffff20" stroke="#000" stroke-width="2" />
+  <text x="395" y="228">ZMC</text>
 
   <rect class="box" x="620" y="60" width="150" height="80" />
+  <text x="695" y="108">Survival</text>
+
   <rect class="box" x="620" y="185" width="150" height="80" />
+  <text x="695" y="233">Creative</text>
+
   <rect class="box" x="620" y="310" width="150" height="80" />
+  <text x="695" y="358">Modded</text>
 
   <path class="wire" d="M190 220 L305 220" />
   <path class="wire" d="M480 200 C 550 200, 560 100, 615 100" />
