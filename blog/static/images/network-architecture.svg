@@ -2,19 +2,6 @@
   <rect width="800" height="450" fill="#fff" />
 
   <style>
-    text {
-      font-family: ui-monospace, monospace;
-      fill: #000;
-    }
-    .label {
-      font-size: 13px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-    .small {
-      font-size: 12px;
-      text-anchor: middle;
-    }
     .wire {
       stroke: #000;
       stroke-width: 1.2;
@@ -29,9 +16,6 @@
       fill: #ffff20;
     }
   </style>
-
-  <text x="40" y="56" font-size="28" font-weight="700">digit-recognition</text>
-  <text x="40" y="80" font-size="13">fully connected feedforward network</text>
 
   <g class="wire">
     <path d="M150 160 L400 100" />
@@ -92,15 +76,4 @@
     <circle cx="650" cy="225" r="14" />
     <circle cx="650" cy="290" r="14" />
   </g>
-
-  <text class="label" x="150" y="370">Input</text>
-  <text class="small" x="150" y="390">3 neurons</text>
-
-  <text class="label" x="400" y="370">Hidden</text>
-  <text class="small" x="400" y="390">5 neurons</text>
-
-  <text class="label" x="650" y="370">Output</text>
-  <text class="small" x="650" y="390">3 neurons</text>
-
-  <text x="40" y="425" font-size="13">every neuron connects to every neuron in the next layer</text>
 </svg>
