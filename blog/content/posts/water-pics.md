@@ -109,23 +109,6 @@ The following diagrams illustrate the overall control logic.
 
 <img src="/blog/images/water-pics-p7-fig2.png" alt="Program flowcharts for calibration mode and irrigation mode." />
 
-The four operating modes can also be summarized as follows:
-
-```mermaid
-flowchart TD
-    A([Start]) --> B[Idle mode]
-    B --> C{Line pressure below 0.5 bar?}
-    C -->|Yes| D[Flooding mode]
-    D --> B
-    C -->|No| E{Calibration overdue?}
-    E -->|Yes| F[Calibration mode]
-    F --> B
-    E -->|No| G{Irrigation requested?}
-    G -->|Yes| H[Irrigation mode]
-    H --> B
-    G -->|No| B
-```
-
 ## Detecting valve events from noisy pressure measurements
 
 One of the biggest challenges in developing the WMS was detecting valve switching events reliably.
