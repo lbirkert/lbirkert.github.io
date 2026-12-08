@@ -8,19 +8,6 @@
   </defs>
 
   <style>
-    text {
-      font-family: ui-monospace, monospace;
-      fill: #000;
-    }
-    .label {
-      font-size: 13px;
-      font-weight: 700;
-      text-anchor: middle;
-    }
-    .small {
-      font-size: 12px;
-      text-anchor: middle;
-    }
     .box {
       fill: #fff;
       stroke: #000;
@@ -34,30 +21,16 @@
     }
   </style>
 
-  <text x="40" y="60" font-size="13">one address, many servers</text>
-
   <rect class="box" x="40" y="170" width="150" height="100" />
-  <text class="label" x="115" y="210">Clients</text>
-  <text class="small" x="115" y="235">one IP:port</text>
 
   <rect x="310" y="150" width="170" height="140" fill="#ffff20" stroke="#000" stroke-width="2" />
-  <text class="label" x="395" y="205" font-size="20">ZMC</text>
-  <text class="small" x="395" y="235">async proxy in Zig</text>
-  <text class="small" x="395" y="260">no extra port</text>
 
   <rect class="box" x="620" y="60" width="150" height="80" />
-  <text class="label" x="695" y="108">Survival</text>
-
   <rect class="box" x="620" y="185" width="150" height="80" />
-  <text class="label" x="695" y="233">Creative</text>
-
   <rect class="box" x="620" y="310" width="150" height="80" />
-  <text class="label" x="695" y="358">Modded</text>
 
   <path class="wire" d="M190 220 L305 220" />
   <path class="wire" d="M480 200 C 550 200, 560 100, 615 100" />
   <path class="wire" d="M480 220 L615 225" />
   <path class="wire" d="M480 240 C 550 240, 560 350, 615 350" />
-
-  <text x="40" y="410" font-size="13">host several Minecraft servers behind a single address</text>
 </svg>
