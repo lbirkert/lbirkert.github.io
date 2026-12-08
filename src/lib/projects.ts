@@ -20,7 +20,7 @@ export const projects: Project[] = [
 
   },
   {
-    title: "Water-PICS - Dynamic Precision Irrigation without Batteries",
+    title: "Water-PICS",
     date: "2026-05-24",
     category: "Embedded systems",
     summary: "Controlling irrigation valves with water pressure instead of batteries in the field.",
